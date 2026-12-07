@@ -1,0 +1,43 @@
+# The same stack as scripts/up.sh, for people who prefer compose:
+#   docker compose up -d && node standins/server.mjs & node scripts/provision.mjs
+# up.sh does all of that in one command and also works without the compose plugin.
+name: returns
+
+services:
+  n8n:
+    image: n8nio/n8n:3.4.4
+    container_name: returns-n8n
+    ports: ["45678:5678"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: [returns-n8n-data:/home/node/.n8n]
+    environment:
+      GENERIC_TIMEZONE: America/Phoenix
+      TZ: America/Phoenix
+      WEBHOOK_URL: http://localhost:45678/
+      DB_SQLITE_POOL_SIZE: "3"
+      N8N_RUNNERS_MAX_CONCURRENCY: "32"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_SECURE_COOKIE: "false"
+      NODE_FUNCTION_ALLOW_BUILTIN: crypto
+      SHOPIFY_ADMIN_BASE: http://host.docker.internal:45710/shopify/admin/api/2026-10
+      LABELS_BASE: http://host.docker.internal:45710/easypost
+      RETURNS_FROM: Hearthwood Coffee <returns@example.com>
+      RETURNS_STAFF_TO: orders@example.com
+      KIT_ALERT_TO: orders@example.com
+      KIT_ALERT_FROM: returns@example.com
+      KIT_SELF_BASE: http://localhost:5678
+      KIT_PUBLIC_BASE: http://localhost:45678
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    container_name: returns-mailpit
+    ports: ["45725:8025"]
+
+volumes:
+  returns-n8n-data:
+
+networks:
+  default:
+    name: returns
