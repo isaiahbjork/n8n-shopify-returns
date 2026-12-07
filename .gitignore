@@ -1,0 +1,6 @@
+.run/
+node_modules/
+.env
+*.log
+.DS_Store
+executions/e2e-report.json

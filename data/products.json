@@ -1,0 +1,213 @@
+{
+  "source": "Hearthwood Coffee dev store (hearthwood-coffee-demo.myshopify.com), Admin GraphQL API, read-only",
+  "read_at": "2026-12-07",
+  "shop": {
+    "name": "Hearthwood Coffee",
+    "currencyCode": "USD",
+    "ianaTimezone": "America/Phoenix"
+  },
+  "products": [
+    {
+      "title": "Ethiopia Guji Hambela",
+      "handle": "ethiopia-guji-hambela",
+      "productType": "Single Origin",
+      "variants": [
+        {
+          "title": "12 oz / Whole bean",
+          "sku": "HW-ETH-12OZ-WH",
+          "price": "22.00"
+        },
+        {
+          "title": "12 oz / Pour-over grind",
+          "sku": "HW-ETH-12OZ-PO",
+          "price": "22.00"
+        },
+        {
+          "title": "12 oz / Espresso grind",
+          "sku": "HW-ETH-12OZ-ES",
+          "price": "22.00"
+        }
+      ]
+    },
+    {
+      "title": "Kenya Nyeri Gatomboya AA",
+      "handle": "kenya-nyeri-gatomboya",
+      "productType": "Single Origin",
+      "variants": [
+        {
+          "title": "12 oz / Whole bean",
+          "sku": "HW-KEN-12OZ-WH",
+          "price": "24.00"
+        },
+        {
+          "title": "12 oz / Pour-over grind",
+          "sku": "HW-KEN-12OZ-PO",
+          "price": "24.00"
+        },
+        {
+          "title": "12 oz / Espresso grind",
+          "sku": "HW-KEN-12OZ-ES",
+          "price": "24.00"
+        }
+      ]
+    },
+    {
+      "title": "Colombia Huila El Mirador",
+      "handle": "colombia-huila-el-mirador",
+      "productType": "Single Origin",
+      "variants": [
+        {
+          "title": "12 oz / Whole bean",
+          "sku": "HW-COL-12OZ-WH",
+          "price": "19.00"
+        },
+        {
+          "title": "12 oz / Pour-over grind",
+          "sku": "HW-COL-12OZ-PO",
+          "price": "19.00"
+        },
+        {
+          "title": "12 oz / Espresso grind",
+          "sku": "HW-COL-12OZ-ES",
+          "price": "19.00"
+        }
+      ]
+    },
+    {
+      "title": "Guatemala Huehuetenango La Libertad",
+      "handle": "guatemala-huehuetenango",
+      "productType": "Single Origin",
+      "variants": [
+        {
+          "title": "12 oz / Whole bean",
+          "sku": "HW-GUA-12OZ-WH",
+          "price": "18.00"
+        },
+        {
+          "title": "12 oz / Pour-over grind",
+          "sku": "HW-GUA-12OZ-PO",
+          "price": "18.00"
+        },
+        {
+          "title": "12 oz / Espresso grind",
+          "sku": "HW-GUA-12OZ-ES",
+          "price": "18.00"
+        }
+      ]
+    },
+    {
+      "title": "Hearthside House Blend",
+      "handle": "hearthside-house-blend",
+      "productType": "Blend",
+      "variants": [
+        {
+          "title": "12 oz / Whole bean",
+          "sku": "HW-HEA-12OZ-WH",
+          "price": "17.00"
+        },
+        {
+          "title": "12 oz / Pour-over grind",
+          "sku": "HW-HEA-12OZ-PO",
+          "price": "17.00"
+        },
+        {
+          "title": "12 oz / Espresso grind",
+          "sku": "HW-HEA-12OZ-ES",
+          "price": "17.00"
+        }
+      ]
+    },
+    {
+      "title": "The Pour-Over Kit",
+      "handle": "pour-over-kit",
+      "productType": "Brew Gear",
+      "variants": [
+        {
+          "title": "Ethiopia Guji Hambela",
+          "sku": "HW-KIT-ETH",
+          "price": "64.00"
+        },
+        {
+          "title": "Kenya Nyeri Gatomboya AA",
+          "sku": "HW-KIT-KEN",
+          "price": "64.00"
+        },
+        {
+          "title": "Colombia Huila El Mirador",
+          "sku": "HW-KIT-COL",
+          "price": "64.00"
+        }
+      ]
+    },
+    {
+      "title": "The Tasting Flight",
+      "handle": "tasting-flight",
+      "productType": "Sampler",
+      "variants": [
+        {
+          "title": "Whole bean",
+          "sku": "HW-FLIGHT-WH",
+          "price": "24.00"
+        },
+        {
+          "title": "Pour-over grind",
+          "sku": "HW-FLIGHT-PO",
+          "price": "24.00"
+        },
+        {
+          "title": "Espresso grind",
+          "sku": "HW-FLIGHT-ES",
+          "price": "24.00"
+        }
+      ]
+    },
+    {
+      "title": "Hand Burr Grinder",
+      "handle": "hand-burr-grinder",
+      "productType": "Brew Gear",
+      "variants": [
+        {
+          "title": "Default Title",
+          "sku": "HW-GRINDER",
+          "price": "65.00"
+        }
+      ]
+    },
+    {
+      "title": "Unbleached Cone Filters, 100",
+      "handle": "cone-filters",
+      "productType": "Brew Gear",
+      "variants": [
+        {
+          "title": "Default Title",
+          "sku": "HW-FILTERS",
+          "price": "8.00"
+        }
+      ]
+    },
+    {
+      "title": "Fern Hill Stoneware Mug",
+      "handle": "stoneware-mug",
+      "productType": "Brew Gear",
+      "variants": [
+        {
+          "title": "Default Title",
+          "sku": "HW-MUG",
+          "price": "22.00"
+        }
+      ]
+    },
+    {
+      "title": "Roaster's Choice, 2 oz",
+      "handle": "roasters-choice-sample",
+      "productType": "Gift",
+      "variants": [
+        {
+          "title": "Default Title",
+          "sku": "HW-GIFT-2OZ",
+          "price": "0.00"
+        }
+      ]
+    }
+  ]
+}

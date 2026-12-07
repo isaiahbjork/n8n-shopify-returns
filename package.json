@@ -1,0 +1,19 @@
+{
+  "name": "n8n-shopify-returns",
+  "version": "1.0.0",
+  "description": "n8n workflows that turn carrier tracking into return labels with exact deadlines, late-parcel alerts and a daily staff digest, for a Shopify store.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.js && python3 test/check_deadlines.py",
+    "build": "node scripts/build-workflows.mjs",
+    "up": "bash scripts/up.sh",
+    "down": "bash scripts/down.sh",
+    "provision": "node scripts/provision.mjs",
+    "simulate": "node scripts/simulate.mjs",
+    "test:e2e": "node scripts/simulate.mjs --fast --assert",
+    "export": "node scripts/export-executions.mjs"
+  }
+}

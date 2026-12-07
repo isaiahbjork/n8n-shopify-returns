@@ -1,0 +1,2760 @@
+{
+  "note": "What each USPS tracker reports, and when, in the 21 simulated days. scripts/simulate.mjs plays it.",
+  "start": "2026-12-14",
+  "days": 21,
+  "trackers": {
+    "9400111899201001047231": {
+      "order": "#1001",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010010",
+      "timezone": "America/Los_Angeles",
+      "events": [
+        {
+          "datetime": "2026-12-17T18:52:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-18T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-18T13:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-19T15:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Los Angeles"
+          }
+        },
+        {
+          "datetime": "2026-12-20T02:40:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Los Angeles"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-20T02:40:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": "Saturday evening in Los Angeles is already Sunday in UTC; the deadline must come from the local date"
+    },
+    "9400111899201002000384": {
+      "order": "#1002",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010020",
+      "timezone": "America/Chicago",
+      "events": [
+        {
+          "datetime": "2026-12-14T19:50:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-15T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-15T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-16T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-17T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-18T13:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Chicago"
+          }
+        },
+        {
+          "datetime": "2026-12-18T20:05:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Chicago"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-18T20:05:00.000Z",
+      "returnPlan": {
+        "requestDays": 2,
+        "ship": false
+      },
+      "labelFails": false,
+      "note": "day 7 is Christmas Day; moves to Saturday, Dec 26"
+    },
+    "9400111899201003078354": {
+      "order": "#1003",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010030",
+      "timezone": "America/New_York",
+      "events": [
+        {
+          "datetime": "2026-12-15T20:01:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-16T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-16T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-17T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-18T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-19T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-20T12:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Brooklyn"
+          }
+        },
+        {
+          "datetime": "2026-12-20T16:15:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Brooklyn"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-20T16:15:00.000Z",
+      "returnPlan": {
+        "requestDays": 1,
+        "acceptDays": 3,
+        "backDays": 4
+      },
+      "labelFails": false,
+      "note": "Sunday delivery; day 7 is a Sunday, moves to Monday"
+    },
+    "9400111899201004003743": {
+      "order": "#1004",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010040",
+      "timezone": "America/Denver",
+      "events": [
+        {
+          "datetime": "2026-12-21T17:33:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-22T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-22T12:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-23T12:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-24T14:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Denver"
+          }
+        },
+        {
+          "datetime": "2026-12-24T20:30:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Denver"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-24T20:30:00.000Z",
+      "returnPlan": {
+        "requestDays": 3,
+        "acceptAt": [
+          "2027-01-02",
+          "10:20"
+        ],
+        "backDays": 2
+      },
+      "labelFails": false,
+      "note": "the window spans Christmas; holidays inside it change nothing"
+    },
+    "9400111899201005028420": {
+      "order": "#1005",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010050",
+      "timezone": "America/Los_Angeles",
+      "events": [
+        {
+          "datetime": "2026-12-22T18:04:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-23T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-23T13:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-24T13:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-25T13:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-26T15:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Seattle"
+          }
+        },
+        {
+          "datetime": "2026-12-26T20:10:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Seattle"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-26T20:10:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": "the window spans New Year’s Day"
+    },
+    "9400111899201006011094": {
+      "order": "#1006",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010060",
+      "timezone": "Pacific/Honolulu",
+      "events": [
+        {
+          "datetime": "2026-12-23T17:21:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-24T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-24T15:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-25T15:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-26T15:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-27T15:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-28T15:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-29T15:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-30T15:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-31T17:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Honolulu"
+          }
+        },
+        {
+          "datetime": "2027-01-01T08:30:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Honolulu"
+          }
+        }
+      ],
+      "delivered_at": "2027-01-01T08:30:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": "10:30 pm on New Year’s Eve in Honolulu is Jan 1 in UTC"
+    },
+    "9400111899201007052031": {
+      "order": "#1007",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010070",
+      "timezone": "America/Chicago",
+      "events": [
+        {
+          "datetime": "2026-12-14T21:07:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-15T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-15T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-16T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-17T13:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Austin"
+          }
+        },
+        {
+          "datetime": "2026-12-17T18:20:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Austin"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-17T18:20:00.000Z",
+      "returnPlan": {
+        "requestDays": 2,
+        "acceptDays": 3,
+        "backDays": 3
+      },
+      "labelFails": false,
+      "note": "split shipment: two packages, two deadlines"
+    },
+    "9400111899201007199563": {
+      "order": "#1007",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010071",
+      "timezone": "America/Chicago",
+      "events": [
+        {
+          "datetime": "2026-12-18T20:54:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-19T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-19T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-20T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-22T13:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Austin"
+          }
+        },
+        {
+          "datetime": "2026-12-22T21:40:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Austin"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-22T21:40:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": "split shipment: two packages, two deadlines"
+    },
+    "9400111899201008029520": {
+      "order": "#1008",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010080",
+      "timezone": "America/Phoenix",
+      "events": [
+        {
+          "datetime": "2026-12-17T19:50:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-18T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-18T14:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-18T22:00:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-18T22:00:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": "Arizona keeps standard time; day 7 is Christmas Day"
+    },
+    "9400111899201009078594": {
+      "order": "#1009",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010090",
+      "timezone": "America/New_York",
+      "events": [
+        {
+          "datetime": "2026-12-14T22:05:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-15T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-15T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-16T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-17T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-18T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-18T21:20:00.000Z",
+          "status": "failure",
+          "message": "Delivery attempted: insufficient address",
+          "tracking_location": {
+            "city": "Miami"
+          }
+        },
+        {
+          "datetime": "2026-12-19T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-19T14:00:00.000Z",
+          "status": "in_transit",
+          "message": "Address confirmed, redelivery scheduled",
+          "tracking_location": {
+            "city": "Miami"
+          }
+        },
+        {
+          "datetime": "2026-12-20T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T12:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Miami"
+          }
+        },
+        {
+          "datetime": "2026-12-21T18:45:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Miami"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-21T18:45:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": "delivery exception, then delivered after the address was confirmed"
+    },
+    "9400111899201010069969": {
+      "order": "#1010",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010100",
+      "timezone": "America/New_York",
+      "events": [
+        {
+          "datetime": "2026-12-14T18:24:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-15T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-15T11:10:00.000Z",
+          "status": "in_transit",
+          "message": "Departed USPS regional facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-16T14:12:00.000Z",
+          "status": "in_transit",
+          "message": "Arrived at USPS regional facility",
+          "tracking_location": {
+            "city": "Springfield"
+          }
+        }
+      ],
+      "delivered_at": null,
+      "returnPlan": null,
+      "labelFails": false,
+      "note": "lost: no scan after Dec 16"
+    },
+    "9400111899201011000952": {
+      "order": "#1011",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010110",
+      "timezone": "America/Chicago",
+      "events": [
+        {
+          "datetime": "2026-12-14T21:38:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-15T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-15T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit, arriving late",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-17T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit, arriving late",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-19T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit, arriving late",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit, arriving late",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-23T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit, arriving late",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-24T13:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Minneapolis"
+          }
+        },
+        {
+          "datetime": "2026-12-24T22:50:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Minneapolis"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-24T22:50:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": "promised by Dec 21, delivered Dec 24"
+    },
+    "9400111899201012004747": {
+      "order": "#1012",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010120",
+      "timezone": "America/New_York",
+      "events": [
+        {
+          "datetime": "2026-12-15T21:42:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-16T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-16T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-17T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-18T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-19T12:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Knoxville"
+          }
+        },
+        {
+          "datetime": "2026-12-19T16:05:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Knoxville"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-19T16:05:00.000Z",
+      "returnPlan": null,
+      "labelFails": true,
+      "note": "the return label fails until the address is fixed; Knoxville is Eastern time, unlike most of Tennessee"
+    },
+    "9400111899201013098856": {
+      "order": "#1013",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010130",
+      "timezone": "America/Los_Angeles",
+      "events": [
+        {
+          "datetime": "2026-12-16T17:10:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-17T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-17T13:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-18T15:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Los Angeles"
+          }
+        },
+        {
+          "datetime": "2026-12-18T20:23:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Los Angeles"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-18T20:23:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201014049526": {
+      "order": "#1014",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010140",
+      "timezone": "America/Phoenix",
+      "events": [
+        {
+          "datetime": "2026-12-19T20:32:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-20T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-20T12:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T14:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-21T18:19:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-21T18:19:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201015012491": {
+      "order": "#1015",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010150",
+      "timezone": "America/Chicago",
+      "events": [
+        {
+          "datetime": "2026-12-19T18:02:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-20T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-20T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-22T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-23T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-24T13:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Pensacola"
+          }
+        },
+        {
+          "datetime": "2026-12-24T17:28:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Pensacola"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-24T17:28:00.000Z",
+      "returnPlan": {
+        "requestDays": 1,
+        "acceptDays": 2,
+        "backDays": 4
+      },
+      "labelFails": false,
+      "note": "Pensacola is Central time, unlike most of Florida"
+    },
+    "9400111899201016045010": {
+      "order": "#1016",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010160",
+      "timezone": "America/Denver",
+      "events": [
+        {
+          "datetime": "2026-12-21T17:37:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-22T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-22T12:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-23T14:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Salt Lake City"
+          }
+        },
+        {
+          "datetime": "2026-12-23T18:23:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Salt Lake City"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-23T18:23:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201017067665": {
+      "order": "#1017",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010170",
+      "timezone": "America/Chicago",
+      "events": [
+        {
+          "datetime": "2026-12-17T21:59:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-18T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-18T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-19T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-20T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-22T13:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Pensacola"
+          }
+        },
+        {
+          "datetime": "2026-12-22T21:50:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Pensacola"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-22T21:50:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201018093753": {
+      "order": "#1018",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010180",
+      "timezone": "America/Boise",
+      "events": [
+        {
+          "datetime": "2026-12-16T20:19:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-17T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-17T12:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-18T12:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-19T14:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Boise"
+          }
+        },
+        {
+          "datetime": "2026-12-19T18:21:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Boise"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-19T18:21:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201019013913": {
+      "order": "#1019",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010190",
+      "timezone": "Pacific/Honolulu",
+      "events": [
+        {
+          "datetime": "2026-12-19T17:17:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-20T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-20T15:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T15:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-22T15:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-23T15:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-24T17:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Honolulu"
+          }
+        },
+        {
+          "datetime": "2026-12-25T00:42:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Honolulu"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-25T00:42:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201020030759": {
+      "order": "#1020",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010200",
+      "timezone": "America/Denver",
+      "events": [
+        {
+          "datetime": "2026-12-15T17:30:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-16T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-16T12:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-17T12:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-18T14:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "El Paso"
+          }
+        },
+        {
+          "datetime": "2026-12-18T21:32:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "El Paso"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-18T21:32:00.000Z",
+      "returnPlan": {
+        "requestDays": 2,
+        "acceptDays": 4,
+        "backDays": 2
+      },
+      "labelFails": false,
+      "note": "El Paso is Mountain time, unlike the rest of Texas"
+    },
+    "9400111899201021087065": {
+      "order": "#1021",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010210",
+      "timezone": "America/Los_Angeles",
+      "events": [
+        {
+          "datetime": "2026-12-15T19:30:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-16T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-16T13:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-17T13:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-18T15:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "San Diego"
+          }
+        },
+        {
+          "datetime": "2026-12-19T00:03:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "San Diego"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-19T00:03:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201022080484": {
+      "order": "#1022",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010220",
+      "timezone": "America/New_York",
+      "events": [
+        {
+          "datetime": "2026-12-19T20:10:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-20T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-20T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-22T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-23T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-24T12:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Nashville"
+          }
+        },
+        {
+          "datetime": "2026-12-24T15:03:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Nashville"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-24T15:03:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201023053667": {
+      "order": "#1023",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010230",
+      "timezone": "America/New_York",
+      "events": [
+        {
+          "datetime": "2026-12-19T18:56:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-20T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-20T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-22T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-23T12:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Columbus"
+          }
+        },
+        {
+          "datetime": "2026-12-23T17:31:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Columbus"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-23T17:31:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201024055428": {
+      "order": "#1024",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010240",
+      "timezone": "America/Denver",
+      "events": [
+        {
+          "datetime": "2026-12-19T20:58:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-20T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-20T12:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T14:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Denver"
+          }
+        },
+        {
+          "datetime": "2026-12-21T23:18:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Denver"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-21T23:18:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201025041324": {
+      "order": "#1025",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010250",
+      "timezone": "America/Chicago",
+      "events": [
+        {
+          "datetime": "2026-12-20T19:31:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-21T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-21T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-22T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-23T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-24T13:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Minneapolis"
+          }
+        },
+        {
+          "datetime": "2026-12-24T20:52:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Minneapolis"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-24T20:52:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201026018588": {
+      "order": "#1026",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010260",
+      "timezone": "America/Chicago",
+      "events": [
+        {
+          "datetime": "2026-12-16T22:54:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-17T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-17T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-18T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-19T13:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Dallas"
+          }
+        },
+        {
+          "datetime": "2026-12-19T19:04:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Dallas"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-19T19:04:00.000Z",
+      "returnPlan": {
+        "requestDays": 1,
+        "acceptDays": 1,
+        "backDays": 3
+      },
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201027051786": {
+      "order": "#1027",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010270",
+      "timezone": "America/New_York",
+      "events": [
+        {
+          "datetime": "2026-12-19T17:10:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-20T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-20T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-22T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-23T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-24T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-25T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-26T12:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Raleigh"
+          }
+        },
+        {
+          "datetime": "2026-12-26T15:22:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Raleigh"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-26T15:22:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201028026967": {
+      "order": "#1028",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010280",
+      "timezone": "America/Chicago",
+      "events": [
+        {
+          "datetime": "2026-12-19T22:37:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-20T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-20T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-22T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-23T13:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Chicago"
+          }
+        },
+        {
+          "datetime": "2026-12-23T23:20:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Chicago"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-23T23:20:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201029051904": {
+      "order": "#1029",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010290",
+      "timezone": "America/New_York",
+      "events": [
+        {
+          "datetime": "2026-12-15T19:35:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-16T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-16T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-17T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-18T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-19T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-20T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T12:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Miami"
+          }
+        },
+        {
+          "datetime": "2026-12-21T21:41:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Miami"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-21T21:41:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201030099038": {
+      "order": "#1030",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010300",
+      "timezone": "America/Phoenix",
+      "events": [
+        {
+          "datetime": "2026-12-14T20:50:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-15T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-15T14:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Tucson"
+          }
+        },
+        {
+          "datetime": "2026-12-15T22:01:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Tucson"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-15T22:01:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201031008249": {
+      "order": "#1031",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010310",
+      "timezone": "America/New_York",
+      "events": [
+        {
+          "datetime": "2026-12-17T21:25:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-18T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-18T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-19T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-20T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-22T12:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Philadelphia"
+          }
+        },
+        {
+          "datetime": "2026-12-22T21:29:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Philadelphia"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-22T21:29:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201032060278": {
+      "order": "#1032",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010320",
+      "timezone": "America/Chicago",
+      "events": [
+        {
+          "datetime": "2026-12-15T20:12:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-16T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-16T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-17T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-18T13:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Kansas City"
+          }
+        },
+        {
+          "datetime": "2026-12-18T20:44:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Kansas City"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-18T20:44:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201033076100": {
+      "order": "#1033",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010330",
+      "timezone": "America/Chicago",
+      "events": [
+        {
+          "datetime": "2026-12-18T18:51:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-19T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-19T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-20T11:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T13:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Austin"
+          }
+        },
+        {
+          "datetime": "2026-12-21T17:38:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Austin"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-21T17:38:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201034047158": {
+      "order": "#1034",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010340",
+      "timezone": "America/Los_Angeles",
+      "events": [
+        {
+          "datetime": "2026-12-20T20:37:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-21T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-21T13:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-22T13:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-23T15:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Portland"
+          }
+        },
+        {
+          "datetime": "2026-12-23T23:09:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Portland"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-23T23:09:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201035048517": {
+      "order": "#1035",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010350",
+      "timezone": "America/New_York",
+      "events": [
+        {
+          "datetime": "2026-12-16T18:29:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-17T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-17T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-18T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-19T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-20T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T12:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Atlanta"
+          }
+        },
+        {
+          "datetime": "2026-12-21T21:21:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Atlanta"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-21T21:21:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201036076318": {
+      "order": "#1036",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010360",
+      "timezone": "America/Anchorage",
+      "events": [
+        {
+          "datetime": "2026-12-18T20:48:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-19T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-19T14:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-20T14:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T14:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-22T14:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-23T14:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-24T16:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Anchorage"
+          }
+        },
+        {
+          "datetime": "2026-12-24T23:32:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Anchorage"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-24T23:32:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201037000370": {
+      "order": "#1037",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010370",
+      "timezone": "America/Los_Angeles",
+      "events": [
+        {
+          "datetime": "2026-12-17T21:10:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-18T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-18T13:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-19T13:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-20T13:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-21T15:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Seattle"
+          }
+        },
+        {
+          "datetime": "2026-12-21T23:55:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Seattle"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-21T23:55:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201038044201": {
+      "order": "#1038",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010380",
+      "timezone": "America/New_York",
+      "events": [
+        {
+          "datetime": "2026-12-21T19:45:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-22T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-22T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-23T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-24T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-25T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-26T12:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Knoxville"
+          }
+        },
+        {
+          "datetime": "2026-12-26T20:35:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Knoxville"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-26T20:35:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201039048679": {
+      "order": "#1039",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010390",
+      "timezone": "America/Denver",
+      "events": [
+        {
+          "datetime": "2026-12-17T21:33:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-18T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-18T12:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-19T14:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "El Paso"
+          }
+        },
+        {
+          "datetime": "2026-12-19T23:39:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "El Paso"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-19T23:39:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    },
+    "9400111899201040049115": {
+      "order": "#1040",
+      "fulfillment_id": "gid://shopify/Fulfillment/6100010400",
+      "timezone": "America/Detroit",
+      "events": [
+        {
+          "datetime": "2026-12-21T22:40:00.000Z",
+          "status": "pre_transit",
+          "message": "Shipping label created, USPS awaiting item",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-22T01:40:00.000Z",
+          "status": "in_transit",
+          "message": "Accepted at USPS origin facility",
+          "tracking_location": {
+            "city": "Phoenix"
+          }
+        },
+        {
+          "datetime": "2026-12-22T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-23T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-24T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-25T10:30:00.000Z",
+          "status": "in_transit",
+          "message": "In transit to next facility",
+          "tracking_location": {
+            "city": "en route"
+          }
+        },
+        {
+          "datetime": "2026-12-26T12:25:00.000Z",
+          "status": "out_for_delivery",
+          "message": "Out for delivery",
+          "tracking_location": {
+            "city": "Detroit"
+          }
+        },
+        {
+          "datetime": "2026-12-26T17:50:00.000Z",
+          "status": "delivered",
+          "message": "Delivered, front door or porch",
+          "tracking_location": {
+            "city": "Detroit"
+          }
+        }
+      ],
+      "delivered_at": "2026-12-26T17:50:00.000Z",
+      "returnPlan": null,
+      "labelFails": false,
+      "note": ""
+    }
+  }
+}

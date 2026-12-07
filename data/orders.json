@@ -1,0 +1,2323 @@
+{
+  "note": "Sample orders in the shape the Shopify Admin GraphQL API returns. Products are from the Hearthwood store; customers and addresses are sample data.",
+  "orders": [
+    {
+      "id": "gid://shopify/Order/7300001001",
+      "name": "#1001",
+      "createdAt": "2026-12-17T02:30:00.000Z",
+      "email": "hana.kowalski.1001@example.com",
+      "customer": {
+        "firstName": "Hana",
+        "lastName": "Kowalski"
+      },
+      "shippingAddress": {
+        "firstName": "Hana",
+        "lastName": "Kowalski",
+        "address1": "1820 Echo Park Ave",
+        "city": "Los Angeles",
+        "provinceCode": "CA",
+        "zip": "90026",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-24",
+      "lineItems": [
+        {
+          "title": "The Tasting Flight",
+          "variantTitle": "Whole bean",
+          "sku": "HW-FLIGHT-WH",
+          "quantity": 2,
+          "price": "24.00"
+        },
+        {
+          "title": "Colombia Huila El Mirador",
+          "variantTitle": "12 oz / Pour-over grind",
+          "sku": "HW-COL-12OZ-PO",
+          "quantity": 2,
+          "price": "19.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010010",
+          "name": "#1001.1",
+          "createdAt": "2026-12-17T18:52:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201001047231",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201001047231"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "The Tasting Flight",
+              "variantTitle": "Whole bean",
+              "sku": "HW-FLIGHT-WH",
+              "quantity": 2,
+              "price": "24.00"
+            },
+            {
+              "title": "Colombia Huila El Mirador",
+              "variantTitle": "12 oz / Pour-over grind",
+              "sku": "HW-COL-12OZ-PO",
+              "quantity": 2,
+              "price": "19.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001002",
+      "name": "#1002",
+      "createdAt": "2026-12-14T02:30:00.000Z",
+      "email": "amara.sato.1002@example.com",
+      "customer": {
+        "firstName": "Amara",
+        "lastName": "Sato"
+      },
+      "shippingAddress": {
+        "firstName": "Amara",
+        "lastName": "Sato",
+        "address1": "2231 N Clark St",
+        "city": "Chicago",
+        "provinceCode": "IL",
+        "zip": "60614",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-21",
+      "lineItems": [
+        {
+          "title": "The Pour-Over Kit",
+          "variantTitle": "Colombia Huila El Mirador",
+          "sku": "HW-KIT-COL",
+          "quantity": 2,
+          "price": "64.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010020",
+          "name": "#1002.1",
+          "createdAt": "2026-12-14T19:50:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201002000384",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201002000384"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "The Pour-Over Kit",
+              "variantTitle": "Colombia Huila El Mirador",
+              "sku": "HW-KIT-COL",
+              "quantity": 2,
+              "price": "64.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001003",
+      "name": "#1003",
+      "createdAt": "2026-12-15T02:30:00.000Z",
+      "email": "elliot.nakamura.1003@example.com",
+      "customer": {
+        "firstName": "Elliot",
+        "lastName": "Nakamura"
+      },
+      "shippingAddress": {
+        "firstName": "Elliot",
+        "lastName": "Nakamura",
+        "address1": "118 Grand St",
+        "city": "Brooklyn",
+        "provinceCode": "NY",
+        "zip": "11211",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-22",
+      "lineItems": [
+        {
+          "title": "Colombia Huila El Mirador",
+          "variantTitle": "12 oz / Whole bean",
+          "sku": "HW-COL-12OZ-WH",
+          "quantity": 1,
+          "price": "19.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010030",
+          "name": "#1003.1",
+          "createdAt": "2026-12-15T20:01:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201003078354",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201003078354"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Colombia Huila El Mirador",
+              "variantTitle": "12 oz / Whole bean",
+              "sku": "HW-COL-12OZ-WH",
+              "quantity": 1,
+              "price": "19.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001004",
+      "name": "#1004",
+      "createdAt": "2026-12-21T02:30:00.000Z",
+      "email": "jonah.rasmussen.1004@example.com",
+      "customer": {
+        "firstName": "Jonah",
+        "lastName": "Rasmussen"
+      },
+      "shippingAddress": {
+        "firstName": "Jonah",
+        "lastName": "Rasmussen",
+        "address1": "2930 Larimer St",
+        "city": "Denver",
+        "provinceCode": "CO",
+        "zip": "80205",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-29",
+      "lineItems": [
+        {
+          "title": "Unbleached Cone Filters, 100",
+          "variantTitle": "Default Title",
+          "sku": "HW-FILTERS",
+          "quantity": 1,
+          "price": "8.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010040",
+          "name": "#1004.1",
+          "createdAt": "2026-12-21T17:33:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201004003743",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201004003743"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Unbleached Cone Filters, 100",
+              "variantTitle": "Default Title",
+              "sku": "HW-FILTERS",
+              "quantity": 1,
+              "price": "8.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001005",
+      "name": "#1005",
+      "createdAt": "2026-12-22T02:30:00.000Z",
+      "email": "callum.brennan.1005@example.com",
+      "customer": {
+        "firstName": "Callum",
+        "lastName": "Brennan"
+      },
+      "shippingAddress": {
+        "firstName": "Callum",
+        "lastName": "Brennan",
+        "address1": "3410 Fremont Ave N",
+        "city": "Seattle",
+        "provinceCode": "WA",
+        "zip": "98103",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-30",
+      "lineItems": [
+        {
+          "title": "Colombia Huila El Mirador",
+          "variantTitle": "12 oz / Whole bean",
+          "sku": "HW-COL-12OZ-WH",
+          "quantity": 2,
+          "price": "19.00"
+        },
+        {
+          "title": "Unbleached Cone Filters, 100",
+          "variantTitle": "Default Title",
+          "sku": "HW-FILTERS",
+          "quantity": 1,
+          "price": "8.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010050",
+          "name": "#1005.1",
+          "createdAt": "2026-12-22T18:04:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201005028420",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201005028420"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Colombia Huila El Mirador",
+              "variantTitle": "12 oz / Whole bean",
+              "sku": "HW-COL-12OZ-WH",
+              "quantity": 2,
+              "price": "19.00"
+            },
+            {
+              "title": "Unbleached Cone Filters, 100",
+              "variantTitle": "Default Title",
+              "sku": "HW-FILTERS",
+              "quantity": 1,
+              "price": "8.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001006",
+      "name": "#1006",
+      "createdAt": "2026-12-23T02:30:00.000Z",
+      "email": "felix.delacroix.1006@example.com",
+      "customer": {
+        "firstName": "Felix",
+        "lastName": "Delacroix"
+      },
+      "shippingAddress": {
+        "firstName": "Felix",
+        "lastName": "Delacroix",
+        "address1": "1450 Ala Moana Blvd",
+        "city": "Honolulu",
+        "provinceCode": "HI",
+        "zip": "96814",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-31",
+      "lineItems": [
+        {
+          "title": "Fern Hill Stoneware Mug",
+          "variantTitle": "Default Title",
+          "sku": "HW-MUG",
+          "quantity": 2,
+          "price": "22.00"
+        },
+        {
+          "title": "Hearthside House Blend",
+          "variantTitle": "12 oz / Espresso grind",
+          "sku": "HW-HEA-12OZ-ES",
+          "quantity": 1,
+          "price": "17.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010060",
+          "name": "#1006.1",
+          "createdAt": "2026-12-23T17:21:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201006011094",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201006011094"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Fern Hill Stoneware Mug",
+              "variantTitle": "Default Title",
+              "sku": "HW-MUG",
+              "quantity": 2,
+              "price": "22.00"
+            },
+            {
+              "title": "Hearthside House Blend",
+              "variantTitle": "12 oz / Espresso grind",
+              "sku": "HW-HEA-12OZ-ES",
+              "quantity": 1,
+              "price": "17.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001007",
+      "name": "#1007",
+      "createdAt": "2026-12-14T02:30:00.000Z",
+      "email": "owen.ashworth.1007@example.com",
+      "customer": {
+        "firstName": "Owen",
+        "lastName": "Ashworth"
+      },
+      "shippingAddress": {
+        "firstName": "Owen",
+        "lastName": "Ashworth",
+        "address1": "1600 S Congress Ave",
+        "city": "Austin",
+        "provinceCode": "TX",
+        "zip": "78704",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-21",
+      "lineItems": [
+        {
+          "title": "Ethiopia Guji Hambela",
+          "variantTitle": "12 oz / Espresso grind",
+          "sku": "HW-ETH-12OZ-ES",
+          "quantity": 2,
+          "price": "22.00"
+        },
+        {
+          "title": "Colombia Huila El Mirador",
+          "variantTitle": "12 oz / Espresso grind",
+          "sku": "HW-COL-12OZ-ES",
+          "quantity": 1,
+          "price": "19.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010070",
+          "name": "#1007.1",
+          "createdAt": "2026-12-14T21:07:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201007052031",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201007052031"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Ethiopia Guji Hambela",
+              "variantTitle": "12 oz / Espresso grind",
+              "sku": "HW-ETH-12OZ-ES",
+              "quantity": 2,
+              "price": "22.00"
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/Fulfillment/6100010071",
+          "name": "#1007.2",
+          "createdAt": "2026-12-18T20:54:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201007199563",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201007199563"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Hand Burr Grinder",
+              "variantTitle": "Default Title",
+              "sku": "",
+              "quantity": 1,
+              "price": "65.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001008",
+      "name": "#1008",
+      "createdAt": "2026-12-17T02:30:00.000Z",
+      "email": "nadia.nakamura.1008@example.com",
+      "customer": {
+        "firstName": "Nadia",
+        "lastName": "Nakamura"
+      },
+      "shippingAddress": {
+        "firstName": "Nadia",
+        "lastName": "Nakamura",
+        "address1": "702 N 1st St",
+        "city": "Phoenix",
+        "provinceCode": "AZ",
+        "zip": "85004",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-24",
+      "lineItems": [
+        {
+          "title": "The Pour-Over Kit",
+          "variantTitle": "Ethiopia Guji Hambela",
+          "sku": "HW-KIT-ETH",
+          "quantity": 2,
+          "price": "64.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010080",
+          "name": "#1008.1",
+          "createdAt": "2026-12-17T19:50:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201008029520",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201008029520"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "The Pour-Over Kit",
+              "variantTitle": "Ethiopia Guji Hambela",
+              "sku": "HW-KIT-ETH",
+              "quantity": 2,
+              "price": "64.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001009",
+      "name": "#1009",
+      "createdAt": "2026-12-14T02:30:00.000Z",
+      "email": "felix.whitfield.1009@example.com",
+      "customer": {
+        "firstName": "Felix",
+        "lastName": "Whitfield"
+      },
+      "shippingAddress": {
+        "firstName": "Felix",
+        "lastName": "Whitfield",
+        "address1": "1424 Alton Rd",
+        "city": "Miami",
+        "provinceCode": "FL",
+        "zip": "33139",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-21",
+      "lineItems": [
+        {
+          "title": "Hearthside House Blend",
+          "variantTitle": "12 oz / Pour-over grind",
+          "sku": "HW-HEA-12OZ-PO",
+          "quantity": 1,
+          "price": "17.00"
+        },
+        {
+          "title": "Kenya Nyeri Gatomboya AA",
+          "variantTitle": "12 oz / Espresso grind",
+          "sku": "HW-KEN-12OZ-ES",
+          "quantity": 1,
+          "price": "24.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010090",
+          "name": "#1009.1",
+          "createdAt": "2026-12-14T22:05:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201009078594",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201009078594"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Hearthside House Blend",
+              "variantTitle": "12 oz / Pour-over grind",
+              "sku": "HW-HEA-12OZ-PO",
+              "quantity": 1,
+              "price": "17.00"
+            },
+            {
+              "title": "Kenya Nyeri Gatomboya AA",
+              "variantTitle": "12 oz / Espresso grind",
+              "sku": "HW-KEN-12OZ-ES",
+              "quantity": 1,
+              "price": "24.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001010",
+      "name": "#1010",
+      "createdAt": "2026-12-14T02:30:00.000Z",
+      "email": "owen.quinlan.1010@example.com",
+      "customer": {
+        "firstName": "Owen",
+        "lastName": "Quinlan"
+      },
+      "shippingAddress": {
+        "firstName": "Owen",
+        "lastName": "Quinlan",
+        "address1": "3710 Washington St",
+        "city": "Boston",
+        "provinceCode": "MA",
+        "zip": "02130",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-21",
+      "lineItems": [
+        {
+          "title": "Fern Hill Stoneware Mug",
+          "variantTitle": "Default Title",
+          "sku": "HW-MUG",
+          "quantity": 2,
+          "price": "22.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010100",
+          "name": "#1010.1",
+          "createdAt": "2026-12-14T18:24:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201010069969",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201010069969"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Fern Hill Stoneware Mug",
+              "variantTitle": "Default Title",
+              "sku": "HW-MUG",
+              "quantity": 2,
+              "price": "22.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001011",
+      "name": "#1011",
+      "createdAt": "2026-12-14T02:30:00.000Z",
+      "email": "lena.ashworth.1011@example.com",
+      "customer": {
+        "firstName": "Lena",
+        "lastName": "Ashworth"
+      },
+      "shippingAddress": {
+        "firstName": "Lena",
+        "lastName": "Ashworth",
+        "address1": "3001 Hennepin Ave",
+        "city": "Minneapolis",
+        "provinceCode": "MN",
+        "zip": "55408",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-21",
+      "lineItems": [
+        {
+          "title": "Guatemala Huehuetenango La Libertad",
+          "variantTitle": "12 oz / Espresso grind",
+          "sku": "HW-GUA-12OZ-ES",
+          "quantity": 1,
+          "price": "18.00"
+        },
+        {
+          "title": "Kenya Nyeri Gatomboya AA",
+          "variantTitle": "12 oz / Espresso grind",
+          "sku": "HW-KEN-12OZ-ES",
+          "quantity": 1,
+          "price": "24.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010110",
+          "name": "#1011.1",
+          "createdAt": "2026-12-14T21:38:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201011000952",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201011000952"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Guatemala Huehuetenango La Libertad",
+              "variantTitle": "12 oz / Espresso grind",
+              "sku": "HW-GUA-12OZ-ES",
+              "quantity": 1,
+              "price": "18.00"
+            },
+            {
+              "title": "Kenya Nyeri Gatomboya AA",
+              "variantTitle": "12 oz / Espresso grind",
+              "sku": "HW-KEN-12OZ-ES",
+              "quantity": 1,
+              "price": "24.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001012",
+      "name": "#1012",
+      "createdAt": "2026-12-15T02:30:00.000Z",
+      "email": "ravi.patel.1012@example.com",
+      "customer": {
+        "firstName": "Ravi",
+        "lastName": "Patel"
+      },
+      "shippingAddress": {
+        "firstName": "Ravi",
+        "lastName": "Patel",
+        "address1": "Market Square",
+        "city": "Knoxville",
+        "provinceCode": "TN",
+        "zip": "37902",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-22",
+      "lineItems": [
+        {
+          "title": "The Tasting Flight",
+          "variantTitle": "Pour-over grind",
+          "sku": "HW-FLIGHT-PO",
+          "quantity": 1,
+          "price": "24.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010120",
+          "name": "#1012.1",
+          "createdAt": "2026-12-15T21:42:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201012004747",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201012004747"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "The Tasting Flight",
+              "variantTitle": "Pour-over grind",
+              "sku": "HW-FLIGHT-PO",
+              "quantity": 1,
+              "price": "24.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001013",
+      "name": "#1013",
+      "createdAt": "2026-12-16T02:30:00.000Z",
+      "email": "marcus.brennan.1013@example.com",
+      "customer": {
+        "firstName": "Marcus",
+        "lastName": "Brennan"
+      },
+      "shippingAddress": {
+        "firstName": "Marcus",
+        "lastName": "Brennan",
+        "address1": "1820 Echo Park Ave",
+        "city": "Los Angeles",
+        "provinceCode": "CA",
+        "zip": "90026",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-23",
+      "lineItems": [
+        {
+          "title": "Colombia Huila El Mirador",
+          "variantTitle": "12 oz / Espresso grind",
+          "sku": "HW-COL-12OZ-ES",
+          "quantity": 2,
+          "price": "19.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010130",
+          "name": "#1013.1",
+          "createdAt": "2026-12-16T17:10:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201013098856",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201013098856"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Colombia Huila El Mirador",
+              "variantTitle": "12 oz / Espresso grind",
+              "sku": "HW-COL-12OZ-ES",
+              "quantity": 2,
+              "price": "19.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001014",
+      "name": "#1014",
+      "createdAt": "2026-12-19T02:30:00.000Z",
+      "email": "nadia.adeyemi.1014@example.com",
+      "customer": {
+        "firstName": "Nadia",
+        "lastName": "Adeyemi"
+      },
+      "shippingAddress": {
+        "firstName": "Nadia",
+        "lastName": "Adeyemi",
+        "address1": "702 N 1st St",
+        "city": "Phoenix",
+        "provinceCode": "AZ",
+        "zip": "85004",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-28",
+      "lineItems": [
+        {
+          "title": "Guatemala Huehuetenango La Libertad",
+          "variantTitle": "12 oz / Espresso grind",
+          "sku": "HW-GUA-12OZ-ES",
+          "quantity": 1,
+          "price": "18.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010140",
+          "name": "#1014.1",
+          "createdAt": "2026-12-19T20:32:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201014049526",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201014049526"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Guatemala Huehuetenango La Libertad",
+              "variantTitle": "12 oz / Espresso grind",
+              "sku": "HW-GUA-12OZ-ES",
+              "quantity": 1,
+              "price": "18.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001015",
+      "name": "#1015",
+      "createdAt": "2026-12-19T02:30:00.000Z",
+      "email": "marcus.sato.1015@example.com",
+      "customer": {
+        "firstName": "Marcus",
+        "lastName": "Sato"
+      },
+      "shippingAddress": {
+        "firstName": "Marcus",
+        "lastName": "Sato",
+        "address1": "400 S Palafox St",
+        "city": "Pensacola",
+        "provinceCode": "FL",
+        "zip": "32501",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-28",
+      "lineItems": [
+        {
+          "title": "Kenya Nyeri Gatomboya AA",
+          "variantTitle": "12 oz / Espresso grind",
+          "sku": "HW-KEN-12OZ-ES",
+          "quantity": 1,
+          "price": "24.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010150",
+          "name": "#1015.1",
+          "createdAt": "2026-12-19T18:02:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201015012491",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201015012491"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Kenya Nyeri Gatomboya AA",
+              "variantTitle": "12 oz / Espresso grind",
+              "sku": "HW-KEN-12OZ-ES",
+              "quantity": 1,
+              "price": "24.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001016",
+      "name": "#1016",
+      "createdAt": "2026-12-21T02:30:00.000Z",
+      "email": "theo.delacroix.1016@example.com",
+      "customer": {
+        "firstName": "Theo",
+        "lastName": "Delacroix"
+      },
+      "shippingAddress": {
+        "firstName": "Theo",
+        "lastName": "Delacroix",
+        "address1": "1050 E 900 S",
+        "city": "Salt Lake City",
+        "provinceCode": "UT",
+        "zip": "84102",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-29",
+      "lineItems": [
+        {
+          "title": "Hearthside House Blend",
+          "variantTitle": "12 oz / Whole bean",
+          "sku": "HW-HEA-12OZ-WH",
+          "quantity": 2,
+          "price": "17.00"
+        },
+        {
+          "title": "The Pour-Over Kit",
+          "variantTitle": "Colombia Huila El Mirador",
+          "sku": "HW-KIT-COL",
+          "quantity": 2,
+          "price": "64.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010160",
+          "name": "#1016.1",
+          "createdAt": "2026-12-21T17:37:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201016045010",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201016045010"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Hearthside House Blend",
+              "variantTitle": "12 oz / Whole bean",
+              "sku": "HW-HEA-12OZ-WH",
+              "quantity": 2,
+              "price": "17.00"
+            },
+            {
+              "title": "The Pour-Over Kit",
+              "variantTitle": "Colombia Huila El Mirador",
+              "sku": "HW-KIT-COL",
+              "quantity": 2,
+              "price": "64.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001017",
+      "name": "#1017",
+      "createdAt": "2026-12-17T02:30:00.000Z",
+      "email": "rosa.whitfield.1017@example.com",
+      "customer": {
+        "firstName": "Rosa",
+        "lastName": "Whitfield"
+      },
+      "shippingAddress": {
+        "firstName": "Rosa",
+        "lastName": "Whitfield",
+        "address1": "400 S Palafox St",
+        "city": "Pensacola",
+        "provinceCode": "FL",
+        "zip": "32501",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-24",
+      "lineItems": [
+        {
+          "title": "Unbleached Cone Filters, 100",
+          "variantTitle": "Default Title",
+          "sku": "HW-FILTERS",
+          "quantity": 1,
+          "price": "8.00"
+        },
+        {
+          "title": "Ethiopia Guji Hambela",
+          "variantTitle": "12 oz / Whole bean",
+          "sku": "HW-ETH-12OZ-WH",
+          "quantity": 2,
+          "price": "22.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010170",
+          "name": "#1017.1",
+          "createdAt": "2026-12-17T21:59:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201017067665",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201017067665"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Unbleached Cone Filters, 100",
+              "variantTitle": "Default Title",
+              "sku": "HW-FILTERS",
+              "quantity": 1,
+              "price": "8.00"
+            },
+            {
+              "title": "Ethiopia Guji Hambela",
+              "variantTitle": "12 oz / Whole bean",
+              "sku": "HW-ETH-12OZ-WH",
+              "quantity": 2,
+              "price": "22.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001018",
+      "name": "#1018",
+      "createdAt": "2026-12-16T02:30:00.000Z",
+      "email": "ravi.nakamura.1018@example.com",
+      "customer": {
+        "firstName": "Ravi",
+        "lastName": "Nakamura"
+      },
+      "shippingAddress": {
+        "firstName": "Ravi",
+        "lastName": "Nakamura",
+        "address1": "1010 W Jefferson St",
+        "city": "Boise",
+        "provinceCode": "ID",
+        "zip": "83702",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-23",
+      "lineItems": [
+        {
+          "title": "Unbleached Cone Filters, 100",
+          "variantTitle": "Default Title",
+          "sku": "HW-FILTERS",
+          "quantity": 1,
+          "price": "8.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010180",
+          "name": "#1018.1",
+          "createdAt": "2026-12-16T20:19:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201018093753",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201018093753"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Unbleached Cone Filters, 100",
+              "variantTitle": "Default Title",
+              "sku": "HW-FILTERS",
+              "quantity": 1,
+              "price": "8.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001019",
+      "name": "#1019",
+      "createdAt": "2026-12-19T02:30:00.000Z",
+      "email": "maya.lindqvist.1019@example.com",
+      "customer": {
+        "firstName": "Maya",
+        "lastName": "Lindqvist"
+      },
+      "shippingAddress": {
+        "firstName": "Maya",
+        "lastName": "Lindqvist",
+        "address1": "1450 Ala Moana Blvd",
+        "city": "Honolulu",
+        "provinceCode": "HI",
+        "zip": "96814",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-28",
+      "lineItems": [
+        {
+          "title": "Fern Hill Stoneware Mug",
+          "variantTitle": "Default Title",
+          "sku": "HW-MUG",
+          "quantity": 1,
+          "price": "22.00"
+        },
+        {
+          "title": "Hand Burr Grinder",
+          "variantTitle": "Default Title",
+          "sku": "HW-GRINDER",
+          "quantity": 1,
+          "price": "65.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010190",
+          "name": "#1019.1",
+          "createdAt": "2026-12-19T17:17:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201019013913",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201019013913"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Fern Hill Stoneware Mug",
+              "variantTitle": "Default Title",
+              "sku": "HW-MUG",
+              "quantity": 1,
+              "price": "22.00"
+            },
+            {
+              "title": "Hand Burr Grinder",
+              "variantTitle": "Default Title",
+              "sku": "HW-GRINDER",
+              "quantity": 1,
+              "price": "65.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001020",
+      "name": "#1020",
+      "createdAt": "2026-12-15T02:30:00.000Z",
+      "email": "silas.quinlan.1020@example.com",
+      "customer": {
+        "firstName": "Silas",
+        "lastName": "Quinlan"
+      },
+      "shippingAddress": {
+        "firstName": "Silas",
+        "lastName": "Quinlan",
+        "address1": "1100 N Mesa St",
+        "city": "El Paso",
+        "provinceCode": "TX",
+        "zip": "79902",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-22",
+      "lineItems": [
+        {
+          "title": "The Pour-Over Kit",
+          "variantTitle": "Kenya Nyeri Gatomboya AA",
+          "sku": "HW-KIT-KEN",
+          "quantity": 1,
+          "price": "64.00"
+        },
+        {
+          "title": "Hearthside House Blend",
+          "variantTitle": "12 oz / Pour-over grind",
+          "sku": "HW-HEA-12OZ-PO",
+          "quantity": 1,
+          "price": "17.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010200",
+          "name": "#1020.1",
+          "createdAt": "2026-12-15T17:30:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201020030759",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201020030759"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "The Pour-Over Kit",
+              "variantTitle": "Kenya Nyeri Gatomboya AA",
+              "sku": "HW-KIT-KEN",
+              "quantity": 1,
+              "price": "64.00"
+            },
+            {
+              "title": "Hearthside House Blend",
+              "variantTitle": "12 oz / Pour-over grind",
+              "sku": "HW-HEA-12OZ-PO",
+              "quantity": 1,
+              "price": "17.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001021",
+      "name": "#1021",
+      "createdAt": "2026-12-15T02:30:00.000Z",
+      "email": "hana.adeyemi.1021@example.com",
+      "customer": {
+        "firstName": "Hana",
+        "lastName": "Adeyemi"
+      },
+      "shippingAddress": {
+        "firstName": "Hana",
+        "lastName": "Adeyemi",
+        "address1": "3015 University Ave",
+        "city": "San Diego",
+        "provinceCode": "CA",
+        "zip": "92104",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-22",
+      "lineItems": [
+        {
+          "title": "Kenya Nyeri Gatomboya AA",
+          "variantTitle": "12 oz / Espresso grind",
+          "sku": "HW-KEN-12OZ-ES",
+          "quantity": 1,
+          "price": "24.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010210",
+          "name": "#1021.1",
+          "createdAt": "2026-12-15T19:30:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201021087065",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201021087065"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Kenya Nyeri Gatomboya AA",
+              "variantTitle": "12 oz / Espresso grind",
+              "sku": "HW-KEN-12OZ-ES",
+              "quantity": 1,
+              "price": "24.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001022",
+      "name": "#1022",
+      "createdAt": "2026-12-19T02:30:00.000Z",
+      "email": "theo.brennan.1022@example.com",
+      "customer": {
+        "firstName": "Theo",
+        "lastName": "Brennan"
+      },
+      "shippingAddress": {
+        "firstName": "Theo",
+        "lastName": "Brennan",
+        "address1": "1006 Fatherland St",
+        "city": "Nashville",
+        "provinceCode": "TN",
+        "zip": "37206",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-28",
+      "lineItems": [
+        {
+          "title": "Ethiopia Guji Hambela",
+          "variantTitle": "12 oz / Espresso grind",
+          "sku": "HW-ETH-12OZ-ES",
+          "quantity": 2,
+          "price": "22.00"
+        },
+        {
+          "title": "The Tasting Flight",
+          "variantTitle": "Espresso grind",
+          "sku": "HW-FLIGHT-ES",
+          "quantity": 2,
+          "price": "24.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010220",
+          "name": "#1022.1",
+          "createdAt": "2026-12-19T20:10:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201022080484",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201022080484"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Ethiopia Guji Hambela",
+              "variantTitle": "12 oz / Espresso grind",
+              "sku": "HW-ETH-12OZ-ES",
+              "quantity": 2,
+              "price": "22.00"
+            },
+            {
+              "title": "The Tasting Flight",
+              "variantTitle": "Espresso grind",
+              "sku": "HW-FLIGHT-ES",
+              "quantity": 2,
+              "price": "24.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001023",
+      "name": "#1023",
+      "createdAt": "2026-12-19T02:30:00.000Z",
+      "email": "marcus.delacroix.1023@example.com",
+      "customer": {
+        "firstName": "Marcus",
+        "lastName": "Delacroix"
+      },
+      "shippingAddress": {
+        "firstName": "Marcus",
+        "lastName": "Delacroix",
+        "address1": "493 N High St",
+        "city": "Columbus",
+        "provinceCode": "OH",
+        "zip": "43215",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-28",
+      "lineItems": [
+        {
+          "title": "Fern Hill Stoneware Mug",
+          "variantTitle": "Default Title",
+          "sku": "HW-MUG",
+          "quantity": 1,
+          "price": "22.00"
+        },
+        {
+          "title": "Guatemala Huehuetenango La Libertad",
+          "variantTitle": "12 oz / Whole bean",
+          "sku": "HW-GUA-12OZ-WH",
+          "quantity": 2,
+          "price": "18.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010230",
+          "name": "#1023.1",
+          "createdAt": "2026-12-19T18:56:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201023053667",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201023053667"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Fern Hill Stoneware Mug",
+              "variantTitle": "Default Title",
+              "sku": "HW-MUG",
+              "quantity": 1,
+              "price": "22.00"
+            },
+            {
+              "title": "Guatemala Huehuetenango La Libertad",
+              "variantTitle": "12 oz / Whole bean",
+              "sku": "HW-GUA-12OZ-WH",
+              "quantity": 2,
+              "price": "18.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001024",
+      "name": "#1024",
+      "createdAt": "2026-12-19T02:30:00.000Z",
+      "email": "ravi.patel.1024@example.com",
+      "customer": {
+        "firstName": "Ravi",
+        "lastName": "Patel"
+      },
+      "shippingAddress": {
+        "firstName": "Ravi",
+        "lastName": "Patel",
+        "address1": "2930 Larimer St",
+        "city": "Denver",
+        "provinceCode": "CO",
+        "zip": "80205",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-28",
+      "lineItems": [
+        {
+          "title": "Unbleached Cone Filters, 100",
+          "variantTitle": "Default Title",
+          "sku": "HW-FILTERS",
+          "quantity": 1,
+          "price": "8.00"
+        },
+        {
+          "title": "Hand Burr Grinder",
+          "variantTitle": "Default Title",
+          "sku": "HW-GRINDER",
+          "quantity": 2,
+          "price": "65.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010240",
+          "name": "#1024.1",
+          "createdAt": "2026-12-19T20:58:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201024055428",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201024055428"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Unbleached Cone Filters, 100",
+              "variantTitle": "Default Title",
+              "sku": "HW-FILTERS",
+              "quantity": 1,
+              "price": "8.00"
+            },
+            {
+              "title": "Hand Burr Grinder",
+              "variantTitle": "Default Title",
+              "sku": "HW-GRINDER",
+              "quantity": 2,
+              "price": "65.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001025",
+      "name": "#1025",
+      "createdAt": "2026-12-20T02:30:00.000Z",
+      "email": "hana.delacroix.1025@example.com",
+      "customer": {
+        "firstName": "Hana",
+        "lastName": "Delacroix"
+      },
+      "shippingAddress": {
+        "firstName": "Hana",
+        "lastName": "Delacroix",
+        "address1": "3001 Hennepin Ave",
+        "city": "Minneapolis",
+        "provinceCode": "MN",
+        "zip": "55408",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-28",
+      "lineItems": [
+        {
+          "title": "Unbleached Cone Filters, 100",
+          "variantTitle": "Default Title",
+          "sku": "HW-FILTERS",
+          "quantity": 2,
+          "price": "8.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010250",
+          "name": "#1025.1",
+          "createdAt": "2026-12-20T19:31:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201025041324",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201025041324"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Unbleached Cone Filters, 100",
+              "variantTitle": "Default Title",
+              "sku": "HW-FILTERS",
+              "quantity": 2,
+              "price": "8.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001026",
+      "name": "#1026",
+      "createdAt": "2026-12-16T02:30:00.000Z",
+      "email": "felix.moreau.1026@example.com",
+      "customer": {
+        "firstName": "Felix",
+        "lastName": "Moreau"
+      },
+      "shippingAddress": {
+        "firstName": "Felix",
+        "lastName": "Moreau",
+        "address1": "1920 McKinney Ave",
+        "city": "Dallas",
+        "provinceCode": "TX",
+        "zip": "75201",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-23",
+      "lineItems": [
+        {
+          "title": "Hearthside House Blend",
+          "variantTitle": "12 oz / Whole bean",
+          "sku": "HW-HEA-12OZ-WH",
+          "quantity": 2,
+          "price": "17.00"
+        },
+        {
+          "title": "Hand Burr Grinder",
+          "variantTitle": "Default Title",
+          "sku": "HW-GRINDER",
+          "quantity": 2,
+          "price": "65.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010260",
+          "name": "#1026.1",
+          "createdAt": "2026-12-16T22:54:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201026018588",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201026018588"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Hearthside House Blend",
+              "variantTitle": "12 oz / Whole bean",
+              "sku": "HW-HEA-12OZ-WH",
+              "quantity": 2,
+              "price": "17.00"
+            },
+            {
+              "title": "Hand Burr Grinder",
+              "variantTitle": "Default Title",
+              "sku": "HW-GRINDER",
+              "quantity": 2,
+              "price": "65.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001027",
+      "name": "#1027",
+      "createdAt": "2026-12-19T02:30:00.000Z",
+      "email": "owen.patel.1027@example.com",
+      "customer": {
+        "firstName": "Owen",
+        "lastName": "Patel"
+      },
+      "shippingAddress": {
+        "firstName": "Owen",
+        "lastName": "Patel",
+        "address1": "327 W Davie St",
+        "city": "Raleigh",
+        "provinceCode": "NC",
+        "zip": "27601",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-28",
+      "lineItems": [
+        {
+          "title": "Hearthside House Blend",
+          "variantTitle": "12 oz / Pour-over grind",
+          "sku": "HW-HEA-12OZ-PO",
+          "quantity": 2,
+          "price": "17.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010270",
+          "name": "#1027.1",
+          "createdAt": "2026-12-19T17:10:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201027051786",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201027051786"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Hearthside House Blend",
+              "variantTitle": "12 oz / Pour-over grind",
+              "sku": "HW-HEA-12OZ-PO",
+              "quantity": 2,
+              "price": "17.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001028",
+      "name": "#1028",
+      "createdAt": "2026-12-19T02:30:00.000Z",
+      "email": "tessa.rasmussen.1028@example.com",
+      "customer": {
+        "firstName": "Tessa",
+        "lastName": "Rasmussen"
+      },
+      "shippingAddress": {
+        "firstName": "Tessa",
+        "lastName": "Rasmussen",
+        "address1": "2231 N Clark St",
+        "city": "Chicago",
+        "provinceCode": "IL",
+        "zip": "60614",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-28",
+      "lineItems": [
+        {
+          "title": "Ethiopia Guji Hambela",
+          "variantTitle": "12 oz / Whole bean",
+          "sku": "HW-ETH-12OZ-WH",
+          "quantity": 2,
+          "price": "22.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010280",
+          "name": "#1028.1",
+          "createdAt": "2026-12-19T22:37:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201028026967",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201028026967"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Ethiopia Guji Hambela",
+              "variantTitle": "12 oz / Whole bean",
+              "sku": "HW-ETH-12OZ-WH",
+              "quantity": 2,
+              "price": "22.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001029",
+      "name": "#1029",
+      "createdAt": "2026-12-15T02:30:00.000Z",
+      "email": "elliot.ashworth.1029@example.com",
+      "customer": {
+        "firstName": "Elliot",
+        "lastName": "Ashworth"
+      },
+      "shippingAddress": {
+        "firstName": "Elliot",
+        "lastName": "Ashworth",
+        "address1": "1424 Alton Rd",
+        "city": "Miami",
+        "provinceCode": "FL",
+        "zip": "33139",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-22",
+      "lineItems": [
+        {
+          "title": "Colombia Huila El Mirador",
+          "variantTitle": "12 oz / Whole bean",
+          "sku": "HW-COL-12OZ-WH",
+          "quantity": 2,
+          "price": "19.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010290",
+          "name": "#1029.1",
+          "createdAt": "2026-12-15T19:35:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201029051904",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201029051904"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Colombia Huila El Mirador",
+              "variantTitle": "12 oz / Whole bean",
+              "sku": "HW-COL-12OZ-WH",
+              "quantity": 2,
+              "price": "19.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001030",
+      "name": "#1030",
+      "createdAt": "2026-12-14T02:30:00.000Z",
+      "email": "june.moreau.1030@example.com",
+      "customer": {
+        "firstName": "June",
+        "lastName": "Moreau"
+      },
+      "shippingAddress": {
+        "firstName": "June",
+        "lastName": "Moreau",
+        "address1": "2526 E 6th St",
+        "city": "Tucson",
+        "provinceCode": "AZ",
+        "zip": "85719",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-21",
+      "lineItems": [
+        {
+          "title": "Guatemala Huehuetenango La Libertad",
+          "variantTitle": "12 oz / Whole bean",
+          "sku": "HW-GUA-12OZ-WH",
+          "quantity": 1,
+          "price": "18.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010300",
+          "name": "#1030.1",
+          "createdAt": "2026-12-14T20:50:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201030099038",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201030099038"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Guatemala Huehuetenango La Libertad",
+              "variantTitle": "12 oz / Whole bean",
+              "sku": "HW-GUA-12OZ-WH",
+              "quantity": 1,
+              "price": "18.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001031",
+      "name": "#1031",
+      "createdAt": "2026-12-17T02:30:00.000Z",
+      "email": "amara.quinlan.1031@example.com",
+      "customer": {
+        "firstName": "Amara",
+        "lastName": "Quinlan"
+      },
+      "shippingAddress": {
+        "firstName": "Amara",
+        "lastName": "Quinlan",
+        "address1": "1001 N 2nd St",
+        "city": "Philadelphia",
+        "provinceCode": "PA",
+        "zip": "19123",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-24",
+      "lineItems": [
+        {
+          "title": "Hand Burr Grinder",
+          "variantTitle": "Default Title",
+          "sku": "HW-GRINDER",
+          "quantity": 1,
+          "price": "65.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010310",
+          "name": "#1031.1",
+          "createdAt": "2026-12-17T21:25:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201031008249",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201031008249"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Hand Burr Grinder",
+              "variantTitle": "Default Title",
+              "sku": "HW-GRINDER",
+              "quantity": 1,
+              "price": "65.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001032",
+      "name": "#1032",
+      "createdAt": "2026-12-15T02:30:00.000Z",
+      "email": "bram.castellano.1032@example.com",
+      "customer": {
+        "firstName": "Bram",
+        "lastName": "Castellano"
+      },
+      "shippingAddress": {
+        "firstName": "Bram",
+        "lastName": "Castellano",
+        "address1": "3936 Main St",
+        "city": "Kansas City",
+        "provinceCode": "MO",
+        "zip": "64111",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-22",
+      "lineItems": [
+        {
+          "title": "The Tasting Flight",
+          "variantTitle": "Whole bean",
+          "sku": "HW-FLIGHT-WH",
+          "quantity": 2,
+          "price": "24.00"
+        },
+        {
+          "title": "Colombia Huila El Mirador",
+          "variantTitle": "12 oz / Whole bean",
+          "sku": "HW-COL-12OZ-WH",
+          "quantity": 2,
+          "price": "19.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010320",
+          "name": "#1032.1",
+          "createdAt": "2026-12-15T20:12:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201032060278",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201032060278"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "The Tasting Flight",
+              "variantTitle": "Whole bean",
+              "sku": "HW-FLIGHT-WH",
+              "quantity": 2,
+              "price": "24.00"
+            },
+            {
+              "title": "Colombia Huila El Mirador",
+              "variantTitle": "12 oz / Whole bean",
+              "sku": "HW-COL-12OZ-WH",
+              "quantity": 2,
+              "price": "19.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001033",
+      "name": "#1033",
+      "createdAt": "2026-12-18T02:30:00.000Z",
+      "email": "maya.whitfield.1033@example.com",
+      "customer": {
+        "firstName": "Maya",
+        "lastName": "Whitfield"
+      },
+      "shippingAddress": {
+        "firstName": "Maya",
+        "lastName": "Whitfield",
+        "address1": "1600 S Congress Ave",
+        "city": "Austin",
+        "provinceCode": "TX",
+        "zip": "78704",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-28",
+      "lineItems": [
+        {
+          "title": "Ethiopia Guji Hambela",
+          "variantTitle": "12 oz / Whole bean",
+          "sku": "HW-ETH-12OZ-WH",
+          "quantity": 2,
+          "price": "22.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010330",
+          "name": "#1033.1",
+          "createdAt": "2026-12-18T18:51:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201033076100",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201033076100"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Ethiopia Guji Hambela",
+              "variantTitle": "12 oz / Whole bean",
+              "sku": "HW-ETH-12OZ-WH",
+              "quantity": 2,
+              "price": "22.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001034",
+      "name": "#1034",
+      "createdAt": "2026-12-20T02:30:00.000Z",
+      "email": "rosa.castellano.1034@example.com",
+      "customer": {
+        "firstName": "Rosa",
+        "lastName": "Castellano"
+      },
+      "shippingAddress": {
+        "firstName": "Rosa",
+        "lastName": "Castellano",
+        "address1": "1028 SE Water Ave",
+        "city": "Portland",
+        "provinceCode": "OR",
+        "zip": "97214",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-28",
+      "lineItems": [
+        {
+          "title": "Kenya Nyeri Gatomboya AA",
+          "variantTitle": "12 oz / Espresso grind",
+          "sku": "HW-KEN-12OZ-ES",
+          "quantity": 1,
+          "price": "24.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010340",
+          "name": "#1034.1",
+          "createdAt": "2026-12-20T20:37:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201034047158",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201034047158"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Kenya Nyeri Gatomboya AA",
+              "variantTitle": "12 oz / Espresso grind",
+              "sku": "HW-KEN-12OZ-ES",
+              "quantity": 1,
+              "price": "24.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001035",
+      "name": "#1035",
+      "createdAt": "2026-12-16T02:30:00.000Z",
+      "email": "bram.quinlan.1035@example.com",
+      "customer": {
+        "firstName": "Bram",
+        "lastName": "Quinlan"
+      },
+      "shippingAddress": {
+        "firstName": "Bram",
+        "lastName": "Quinlan",
+        "address1": "1170 Euclid Ave NE",
+        "city": "Atlanta",
+        "provinceCode": "GA",
+        "zip": "30307",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-23",
+      "lineItems": [
+        {
+          "title": "The Pour-Over Kit",
+          "variantTitle": "Colombia Huila El Mirador",
+          "sku": "HW-KIT-COL",
+          "quantity": 1,
+          "price": "64.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010350",
+          "name": "#1035.1",
+          "createdAt": "2026-12-16T18:29:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201035048517",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201035048517"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "The Pour-Over Kit",
+              "variantTitle": "Colombia Huila El Mirador",
+              "sku": "HW-KIT-COL",
+              "quantity": 1,
+              "price": "64.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001036",
+      "name": "#1036",
+      "createdAt": "2026-12-18T02:30:00.000Z",
+      "email": "nadia.brennan.1036@example.com",
+      "customer": {
+        "firstName": "Nadia",
+        "lastName": "Brennan"
+      },
+      "shippingAddress": {
+        "firstName": "Nadia",
+        "lastName": "Brennan",
+        "address1": "601 W 4th Ave",
+        "city": "Anchorage",
+        "provinceCode": "AK",
+        "zip": "99501",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-28",
+      "lineItems": [
+        {
+          "title": "The Tasting Flight",
+          "variantTitle": "Whole bean",
+          "sku": "HW-FLIGHT-WH",
+          "quantity": 2,
+          "price": "24.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010360",
+          "name": "#1036.1",
+          "createdAt": "2026-12-18T20:48:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201036076318",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201036076318"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "The Tasting Flight",
+              "variantTitle": "Whole bean",
+              "sku": "HW-FLIGHT-WH",
+              "quantity": 2,
+              "price": "24.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001037",
+      "name": "#1037",
+      "createdAt": "2026-12-17T02:30:00.000Z",
+      "email": "owen.ferreira.1037@example.com",
+      "customer": {
+        "firstName": "Owen",
+        "lastName": "Ferreira"
+      },
+      "shippingAddress": {
+        "firstName": "Owen",
+        "lastName": "Ferreira",
+        "address1": "3410 Fremont Ave N",
+        "city": "Seattle",
+        "provinceCode": "WA",
+        "zip": "98103",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-24",
+      "lineItems": [
+        {
+          "title": "The Pour-Over Kit",
+          "variantTitle": "Ethiopia Guji Hambela",
+          "sku": "HW-KIT-ETH",
+          "quantity": 2,
+          "price": "64.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010370",
+          "name": "#1037.1",
+          "createdAt": "2026-12-17T21:10:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201037000370",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201037000370"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "The Pour-Over Kit",
+              "variantTitle": "Ethiopia Guji Hambela",
+              "sku": "HW-KIT-ETH",
+              "quantity": 2,
+              "price": "64.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001038",
+      "name": "#1038",
+      "createdAt": "2026-12-21T02:30:00.000Z",
+      "email": "marcus.ashworth.1038@example.com",
+      "customer": {
+        "firstName": "Marcus",
+        "lastName": "Ashworth"
+      },
+      "shippingAddress": {
+        "firstName": "Marcus",
+        "lastName": "Ashworth",
+        "address1": "Market Square",
+        "city": "Knoxville",
+        "provinceCode": "TN",
+        "zip": "37902",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-29",
+      "lineItems": [
+        {
+          "title": "Ethiopia Guji Hambela",
+          "variantTitle": "12 oz / Pour-over grind",
+          "sku": "HW-ETH-12OZ-PO",
+          "quantity": 1,
+          "price": "22.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010380",
+          "name": "#1038.1",
+          "createdAt": "2026-12-21T19:45:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201038044201",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201038044201"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Ethiopia Guji Hambela",
+              "variantTitle": "12 oz / Pour-over grind",
+              "sku": "HW-ETH-12OZ-PO",
+              "quantity": 1,
+              "price": "22.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001039",
+      "name": "#1039",
+      "createdAt": "2026-12-17T02:30:00.000Z",
+      "email": "june.quinlan.1039@example.com",
+      "customer": {
+        "firstName": "June",
+        "lastName": "Quinlan"
+      },
+      "shippingAddress": {
+        "firstName": "June",
+        "lastName": "Quinlan",
+        "address1": "1100 N Mesa St",
+        "city": "El Paso",
+        "provinceCode": "TX",
+        "zip": "79902",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-24",
+      "lineItems": [
+        {
+          "title": "Fern Hill Stoneware Mug",
+          "variantTitle": "Default Title",
+          "sku": "HW-MUG",
+          "quantity": 2,
+          "price": "22.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010390",
+          "name": "#1039.1",
+          "createdAt": "2026-12-17T21:33:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201039048679",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201039048679"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Fern Hill Stoneware Mug",
+              "variantTitle": "Default Title",
+              "sku": "HW-MUG",
+              "quantity": 2,
+              "price": "22.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Order/7300001040",
+      "name": "#1040",
+      "createdAt": "2026-12-21T02:30:00.000Z",
+      "email": "bram.whitfield.1040@example.com",
+      "customer": {
+        "firstName": "Bram",
+        "lastName": "Whitfield"
+      },
+      "shippingAddress": {
+        "firstName": "Bram",
+        "lastName": "Whitfield",
+        "address1": "4120 Woodward Ave",
+        "city": "Detroit",
+        "provinceCode": "MI",
+        "zip": "48201",
+        "countryCode": "US"
+      },
+      "promisedBy": "2026-12-29",
+      "lineItems": [
+        {
+          "title": "Fern Hill Stoneware Mug",
+          "variantTitle": "Default Title",
+          "sku": "HW-MUG",
+          "quantity": 1,
+          "price": "22.00"
+        },
+        {
+          "title": "Ethiopia Guji Hambela",
+          "variantTitle": "12 oz / Espresso grind",
+          "sku": "HW-ETH-12OZ-ES",
+          "quantity": 1,
+          "price": "22.00"
+        }
+      ],
+      "fulfillments": [
+        {
+          "id": "gid://shopify/Fulfillment/6100010400",
+          "name": "#1040.1",
+          "createdAt": "2026-12-21T22:40:00.000Z",
+          "trackingInfo": [
+            {
+              "company": "USPS",
+              "number": "9400111899201040049115",
+              "url": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899201040049115"
+            }
+          ],
+          "lineItems": [
+            {
+              "title": "Fern Hill Stoneware Mug",
+              "variantTitle": "Default Title",
+              "sku": "HW-MUG",
+              "quantity": 1,
+              "price": "22.00"
+            },
+            {
+              "title": "Ethiopia Guji Hambela",
+              "variantTitle": "12 oz / Espresso grind",
+              "sku": "HW-ETH-12OZ-ES",
+              "quantity": 1,
+              "price": "22.00"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
