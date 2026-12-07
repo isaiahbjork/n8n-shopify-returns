@@ -3,7 +3,7 @@
     "from": "2026-12-14T07:00:00.000Z",
     "to": "2027-01-04T07:00:00.000Z",
     "days": 21,
-    "real_seconds": 152
+    "real_seconds": 154
   },
   "sent": {
     "fulfillment_webhooks": 46,
@@ -42,7 +42,7 @@
     "printed_to_the_store": 40,
     "trackers_started": 41
   },
-  "stale_tracker_updates_ignored": 14,
+  "stale_tracker_updates_ignored": 13,
   "alerts": [
     {
       "order": "#1009",
@@ -69,7 +69,7 @@
       "action": "The return label could not be created. Fix the address in Shopify, then replay the dead letter."
     },
     {
-      "order": "#1007",
+      "order": "#1007 box 2/2",
       "kind": "late",
       "since": "2026-12-22T05:59:59.999Z",
       "listed_at": "2026-12-22T14:00:00.000Z",
@@ -316,7 +316,7 @@
           "detail": "Last scan Wed, Dec 16, 9:12 AM EST: Arrived at USPS regional facility"
         },
         {
-          "order": "#1007",
+          "order": "#1007 box 2/2",
           "package_id": "gid://shopify/Fulfillment/6100010071",
           "customer": "Owen Ashworth",
           "kind": "late",
@@ -423,7 +423,7 @@
           "detail": "Out for delivery"
         },
         {
-          "order": "#1007",
+          "order": "#1007 box 1/2",
           "package_id": "gid://shopify/Fulfillment/6100010070",
           "customer": "Owen Ashworth",
           "kind": "returned",
@@ -445,7 +445,7 @@
         "packages": 41,
         "in_transit": 13,
         "delivered": 28,
-        "windows_open": 27,
+        "windows_open": 25,
         "returns_in_progress": 3
       },
       "status": 200

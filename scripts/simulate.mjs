@@ -75,7 +75,7 @@ for (const o of orders) {
     const webhookId = crypto.randomUUID();
     const at = Date.parse(f.createdAt);
     // #1033's fulfillment webhook is slow, so its first scans arrive before its package exists.
-    queue.push({ at: o.name === '#1033' ? at + 4 * HOUR : at, kind: 'fulfillment', body, webhookId });
+    queue.push({ at: o.name === '#1033' ? at + 10 * HOUR : at, kind: 'fulfillment', body, webhookId });
     if (retriesLeft > 0 && rand() < 0.2) {
       retriesLeft--;
       queue.push({ at: at + (1 + Math.floor(rand() * 3)) * HOUR, kind: 'fulfillment', body, webhookId, retry: true });
