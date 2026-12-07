@@ -3,7 +3,7 @@
     "from": "2026-12-14T07:00:00.000Z",
     "to": "2027-01-04T07:00:00.000Z",
     "days": 21,
-    "real_seconds": 154
+    "real_seconds": 151
   },
   "sent": {
     "fulfillment_webhooks": 46,
@@ -445,7 +445,7 @@
         "packages": 41,
         "in_transit": 13,
         "delivered": 28,
-        "windows_open": 25,
+        "windows_open": 27,
         "returns_in_progress": 3
       },
       "status": 200
