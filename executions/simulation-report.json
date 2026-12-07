@@ -1,0 +1,882 @@
+{
+  "simulated": {
+    "from": "2026-12-14T07:00:00.000Z",
+    "to": "2027-01-04T07:00:00.000Z",
+    "days": 21,
+    "real_seconds": 157
+  },
+  "sent": {
+    "fulfillment_webhooks": 46,
+    "fulfillment_retries": 5,
+    "tracker_webhooks": 364,
+    "tracker_duplicates": 63,
+    "tracker_late": 29,
+    "return_requests": 7,
+    "watch_runs": 21
+  },
+  "packages": {
+    "total": 41,
+    "delivered": 40,
+    "labels": 40,
+    "returns_requested": 7,
+    "returned": 5
+  },
+  "deadlines": {
+    "checked": 40,
+    "correct": 40,
+    "wrong": []
+  },
+  "duplicates": {
+    "webhooks_sent_twice": 68,
+    "blocked_by_the_key": 68,
+    "label_emails": 40,
+    "duplicate_label_emails": 0,
+    "missing_label_emails": 0,
+    "return_received_emails": 5
+  },
+  "stale_tracker_updates_ignored": 13,
+  "alerts": [
+    {
+      "order": "#1009",
+      "kind": "exception",
+      "since": "2026-12-18T21:20:00.000Z",
+      "listed_at": "2026-12-19T14:00:00.000Z",
+      "hours": 16.7,
+      "action": "Call the customer to confirm the address, then ask the carrier to redeliver."
+    },
+    {
+      "order": "#1010",
+      "kind": "stuck",
+      "since": "2026-12-19T14:12:00.000Z",
+      "listed_at": "2026-12-20T14:00:00.000Z",
+      "hours": 23.8,
+      "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow."
+    },
+    {
+      "order": "#1012",
+      "kind": "label_failed",
+      "since": "2026-12-19T16:05:00.000Z",
+      "listed_at": "2026-12-20T14:00:00.000Z",
+      "hours": 21.9,
+      "action": "The return label could not be created. Fix the address, then replay the dead letter."
+    },
+    {
+      "order": "#1007",
+      "kind": "late",
+      "since": "2026-12-22T05:59:59.999Z",
+      "listed_at": "2026-12-22T14:00:00.000Z",
+      "hours": 8,
+      "action": "Promised by 2026-12-21. Email the customer with the new estimate (2026-12-22)."
+    },
+    {
+      "order": "#1010",
+      "kind": "late",
+      "since": "2026-12-22T04:59:59.999Z",
+      "listed_at": "2026-12-22T14:00:00.000Z",
+      "hours": 9,
+      "action": "Promised by 2026-12-21. Email the customer with the new estimate."
+    },
+    {
+      "order": "#1011",
+      "kind": "late",
+      "since": "2026-12-22T05:59:59.999Z",
+      "listed_at": "2026-12-22T14:00:00.000Z",
+      "hours": 8,
+      "action": "Promised by 2026-12-21. Email the customer with the new estimate (2026-12-24)."
+    },
+    {
+      "order": "#1002",
+      "kind": "return_overdue",
+      "since": "2026-12-27T05:59:59.999Z",
+      "listed_at": "2026-12-27T14:00:00.000Z",
+      "hours": 8,
+      "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return."
+    },
+    {
+      "order": "#1004",
+      "kind": "return_overdue",
+      "since": "2027-01-01T06:59:59.999Z",
+      "listed_at": "2027-01-01T14:00:00.000Z",
+      "hours": 7,
+      "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return."
+    },
+    {
+      "order": "#1004",
+      "kind": "late_return",
+      "since": "2027-01-02T17:20:00.000Z",
+      "listed_at": "2027-01-03T14:00:00.000Z",
+      "hours": 20.7,
+      "action": "Accepted after the deadline. Decide: refund as a courtesy, or store credit per policy."
+    }
+  ],
+  "label_failure": {
+    "dead_letters": [
+      {
+        "id": 1,
+        "node": "Send return label",
+        "error": "create return shipment failed after 1 attempt: HTTP 422 (Address not found: \"Market Square\" has no house number)",
+        "status": "replayed"
+      }
+    ],
+    "replay": {
+      "replayed": 1,
+      "still_open": 0,
+      "sent": [
+        {
+          "id": 1,
+          "key": "evt:evt_8ef05e68e4dc705ab52add0b",
+          "status": 200,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "watch_runs": 21,
+  "watch": [
+    {
+      "at": "2026-12-14T14:00:00.000Z",
+      "items": [],
+      "summary": {
+        "packages": 0,
+        "in_transit": 0,
+        "delivered": 0,
+        "windows_open": 0,
+        "returns_in_progress": 0
+      },
+      "status": 200
+    },
+    {
+      "at": "2026-12-15T14:00:00.000Z",
+      "items": [],
+      "summary": {
+        "packages": 6,
+        "in_transit": 6,
+        "delivered": 0,
+        "windows_open": 0,
+        "returns_in_progress": 0
+      },
+      "status": 200
+    },
+    {
+      "at": "2026-12-16T14:00:00.000Z",
+      "items": [],
+      "summary": {
+        "packages": 12,
+        "in_transit": 11,
+        "delivered": 1,
+        "windows_open": 1,
+        "returns_in_progress": 0
+      },
+      "status": 200
+    },
+    {
+      "at": "2026-12-17T14:00:00.000Z",
+      "items": [],
+      "summary": {
+        "packages": 16,
+        "in_transit": 15,
+        "delivered": 1,
+        "windows_open": 1,
+        "returns_in_progress": 0
+      },
+      "status": 200
+    },
+    {
+      "at": "2026-12-18T14:00:00.000Z",
+      "items": [],
+      "summary": {
+        "packages": 22,
+        "in_transit": 20,
+        "delivered": 2,
+        "windows_open": 2,
+        "returns_in_progress": 0
+      },
+      "status": 200
+    },
+    {
+      "at": "2026-12-19T14:00:00.000Z",
+      "items": [
+        {
+          "order": "#1009",
+          "package_id": "gid://shopify/Fulfillment/6100010090",
+          "customer": "Felix Whitfield",
+          "kind": "exception",
+          "since": "2026-12-18T21:20:00.000Z",
+          "action": "Call the customer to confirm the address, then ask the carrier to redeliver.",
+          "detail": "Address confirmed, redelivery scheduled"
+        }
+      ],
+      "summary": {
+        "packages": 25,
+        "in_transit": 17,
+        "delivered": 8,
+        "windows_open": 8,
+        "returns_in_progress": 0
+      },
+      "status": 200
+    },
+    {
+      "at": "2026-12-20T14:00:00.000Z",
+      "items": [
+        {
+          "order": "#1009",
+          "package_id": "gid://shopify/Fulfillment/6100010090",
+          "customer": "Felix Whitfield",
+          "kind": "exception",
+          "since": "2026-12-18T21:20:00.000Z",
+          "action": "Call the customer to confirm the address, then ask the carrier to redeliver.",
+          "detail": "In transit to next facility"
+        },
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "stuck",
+          "since": "2026-12-19T14:12:00.000Z",
+          "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
+          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1012",
+          "package_id": "gid://shopify/Fulfillment/6100010120",
+          "customer": "",
+          "kind": "label_failed",
+          "since": "2026-12-19T16:05:00.000Z",
+          "action": "The return label could not be created. Fix the address, then replay the dead letter.",
+          "detail": "create return shipment failed after 1 attempt: HTTP 422 (Address not found: \"Market Square\" has no house number)"
+        }
+      ],
+      "summary": {
+        "packages": 33,
+        "in_transit": 20,
+        "delivered": 13,
+        "windows_open": 12,
+        "returns_in_progress": 1
+      },
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T14:00:00.000Z",
+      "items": [
+        {
+          "order": "#1009",
+          "package_id": "gid://shopify/Fulfillment/6100010090",
+          "customer": "Felix Whitfield",
+          "kind": "exception",
+          "since": "2026-12-18T21:20:00.000Z",
+          "action": "Call the customer to confirm the address, then ask the carrier to redeliver.",
+          "detail": "Out for delivery"
+        },
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "stuck",
+          "since": "2026-12-19T14:12:00.000Z",
+          "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
+          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1012",
+          "package_id": "gid://shopify/Fulfillment/6100010120",
+          "customer": "",
+          "kind": "label_failed",
+          "since": "2026-12-19T16:05:00.000Z",
+          "action": "The return label could not be created. Fix the address, then replay the dead letter.",
+          "detail": "create return shipment failed after 1 attempt: HTTP 422 (Address not found: \"Market Square\" has no house number)"
+        }
+      ],
+      "summary": {
+        "packages": 35,
+        "in_transit": 21,
+        "delivered": 14,
+        "windows_open": 13,
+        "returns_in_progress": 5
+      },
+      "status": 200
+    },
+    {
+      "at": "2026-12-22T14:00:00.000Z",
+      "items": [
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "stuck",
+          "since": "2026-12-19T14:12:00.000Z",
+          "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
+          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1007",
+          "package_id": "gid://shopify/Fulfillment/6100010071",
+          "customer": "Owen Ashworth",
+          "kind": "late",
+          "since": "2026-12-22T05:59:59.999Z",
+          "action": "Promised by 2026-12-21. Email the customer with the new estimate (2026-12-22).",
+          "detail": "In transit to next facility"
+        },
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "late",
+          "since": "2026-12-22T04:59:59.999Z",
+          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "detail": "Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1011",
+          "package_id": "gid://shopify/Fulfillment/6100010110",
+          "customer": "Lena Ashworth",
+          "kind": "late",
+          "since": "2026-12-22T05:59:59.999Z",
+          "action": "Promised by 2026-12-21. Email the customer with the new estimate (2026-12-24).",
+          "detail": "In transit, arriving late"
+        }
+      ],
+      "summary": {
+        "packages": 39,
+        "in_transit": 18,
+        "delivered": 21,
+        "windows_open": 20,
+        "returns_in_progress": 5
+      },
+      "status": 200
+    },
+    {
+      "at": "2026-12-23T14:00:00.000Z",
+      "items": [
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "stuck",
+          "since": "2026-12-19T14:12:00.000Z",
+          "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
+          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "late",
+          "since": "2026-12-22T04:59:59.999Z",
+          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "detail": "Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1011",
+          "package_id": "gid://shopify/Fulfillment/6100010110",
+          "customer": "Lena Ashworth",
+          "kind": "late",
+          "since": "2026-12-22T05:59:59.999Z",
+          "action": "Promised by 2026-12-21. Email the customer with the new estimate (2026-12-24).",
+          "detail": "In transit, arriving late"
+        }
+      ],
+      "summary": {
+        "packages": 40,
+        "in_transit": 17,
+        "delivered": 23,
+        "windows_open": 22,
+        "returns_in_progress": 5
+      },
+      "status": 200
+    },
+    {
+      "at": "2026-12-24T14:00:00.000Z",
+      "items": [
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "stuck",
+          "since": "2026-12-19T14:12:00.000Z",
+          "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
+          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "late",
+          "since": "2026-12-22T04:59:59.999Z",
+          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "detail": "Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1011",
+          "package_id": "gid://shopify/Fulfillment/6100010110",
+          "customer": "Lena Ashworth",
+          "kind": "late",
+          "since": "2026-12-22T05:59:59.999Z",
+          "action": "Promised by 2026-12-21. Email the customer with the new estimate (2026-12-24).",
+          "detail": "Out for delivery"
+        },
+        {
+          "order": "#1007",
+          "package_id": "gid://shopify/Fulfillment/6100010070",
+          "customer": "Owen Ashworth",
+          "kind": "returned",
+          "since": "2026-12-23T18:20:00.000Z",
+          "action": "Back at the roastery: inspect it and refund in Shopify.",
+          "detail": ""
+        },
+        {
+          "order": "#1026",
+          "package_id": "gid://shopify/Fulfillment/6100010260",
+          "customer": "Felix Moreau",
+          "kind": "returned",
+          "since": "2026-12-23T18:20:00.000Z",
+          "action": "Back at the roastery: inspect it and refund in Shopify.",
+          "detail": ""
+        }
+      ],
+      "summary": {
+        "packages": 41,
+        "in_transit": 13,
+        "delivered": 28,
+        "windows_open": 27,
+        "returns_in_progress": 3
+      },
+      "status": 200
+    },
+    {
+      "at": "2026-12-25T14:00:00.000Z",
+      "items": [
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "stuck",
+          "since": "2026-12-19T14:12:00.000Z",
+          "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
+          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "late",
+          "since": "2026-12-22T04:59:59.999Z",
+          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "detail": "Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1020",
+          "package_id": "gid://shopify/Fulfillment/6100010200",
+          "customer": "Silas Quinlan",
+          "kind": "returned",
+          "since": "2026-12-24T18:20:00.000Z",
+          "action": "Back at the roastery: inspect it and refund in Shopify.",
+          "detail": ""
+        }
+      ],
+      "summary": {
+        "packages": 41,
+        "in_transit": 6,
+        "delivered": 35,
+        "windows_open": 33,
+        "returns_in_progress": 2
+      },
+      "status": 200
+    },
+    {
+      "at": "2026-12-26T14:00:00.000Z",
+      "items": [
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "stuck",
+          "since": "2026-12-19T14:12:00.000Z",
+          "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
+          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "late",
+          "since": "2026-12-22T04:59:59.999Z",
+          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "detail": "Arrived at USPS regional facility"
+        }
+      ],
+      "summary": {
+        "packages": 41,
+        "in_transit": 6,
+        "delivered": 35,
+        "windows_open": 33,
+        "returns_in_progress": 3
+      },
+      "status": 200
+    },
+    {
+      "at": "2026-12-27T14:00:00.000Z",
+      "items": [
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "stuck",
+          "since": "2026-12-19T14:12:00.000Z",
+          "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
+          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "late",
+          "since": "2026-12-22T04:59:59.999Z",
+          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "detail": "Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1002",
+          "package_id": "gid://shopify/Fulfillment/6100010020",
+          "customer": "Amara Sato",
+          "kind": "return_overdue",
+          "since": "2026-12-27T05:59:59.999Z",
+          "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
+          "detail": "deadline 2026-12-26"
+        }
+      ],
+      "summary": {
+        "packages": 41,
+        "in_transit": 2,
+        "delivered": 39,
+        "windows_open": 26,
+        "returns_in_progress": 3
+      },
+      "status": 200
+    },
+    {
+      "at": "2026-12-28T14:00:00.000Z",
+      "items": [
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "stuck",
+          "since": "2026-12-19T14:12:00.000Z",
+          "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
+          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "late",
+          "since": "2026-12-22T04:59:59.999Z",
+          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "detail": "Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1002",
+          "package_id": "gid://shopify/Fulfillment/6100010020",
+          "customer": "Amara Sato",
+          "kind": "return_overdue",
+          "since": "2026-12-27T05:59:59.999Z",
+          "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
+          "detail": "deadline 2026-12-26"
+        },
+        {
+          "order": "#1003",
+          "package_id": "gid://shopify/Fulfillment/6100010030",
+          "customer": "Elliot Nakamura",
+          "kind": "returned",
+          "since": "2026-12-27T18:20:00.000Z",
+          "action": "Back at the roastery: inspect it and refund in Shopify.",
+          "detail": ""
+        }
+      ],
+      "summary": {
+        "packages": 41,
+        "in_transit": 2,
+        "delivered": 39,
+        "windows_open": 26,
+        "returns_in_progress": 3
+      },
+      "status": 200
+    },
+    {
+      "at": "2026-12-29T14:00:00.000Z",
+      "items": [
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "stuck",
+          "since": "2026-12-19T14:12:00.000Z",
+          "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
+          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "late",
+          "since": "2026-12-22T04:59:59.999Z",
+          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "detail": "Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1002",
+          "package_id": "gid://shopify/Fulfillment/6100010020",
+          "customer": "Amara Sato",
+          "kind": "return_overdue",
+          "since": "2026-12-27T05:59:59.999Z",
+          "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
+          "detail": "deadline 2026-12-26"
+        }
+      ],
+      "summary": {
+        "packages": 41,
+        "in_transit": 2,
+        "delivered": 39,
+        "windows_open": 18,
+        "returns_in_progress": 3
+      },
+      "status": 200
+    },
+    {
+      "at": "2026-12-30T14:00:00.000Z",
+      "items": [
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "stuck",
+          "since": "2026-12-19T14:12:00.000Z",
+          "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
+          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "late",
+          "since": "2026-12-22T04:59:59.999Z",
+          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "detail": "Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1002",
+          "package_id": "gid://shopify/Fulfillment/6100010020",
+          "customer": "Amara Sato",
+          "kind": "return_overdue",
+          "since": "2026-12-27T05:59:59.999Z",
+          "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
+          "detail": "deadline 2026-12-26"
+        }
+      ],
+      "summary": {
+        "packages": 41,
+        "in_transit": 2,
+        "delivered": 39,
+        "windows_open": 15,
+        "returns_in_progress": 3
+      },
+      "status": 200
+    },
+    {
+      "at": "2026-12-31T14:00:00.000Z",
+      "items": [
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "stuck",
+          "since": "2026-12-19T14:12:00.000Z",
+          "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
+          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "late",
+          "since": "2026-12-22T04:59:59.999Z",
+          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "detail": "Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1002",
+          "package_id": "gid://shopify/Fulfillment/6100010020",
+          "customer": "Amara Sato",
+          "kind": "return_overdue",
+          "since": "2026-12-27T05:59:59.999Z",
+          "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
+          "detail": "deadline 2026-12-26"
+        },
+        {
+          "order": "#1015",
+          "package_id": "gid://shopify/Fulfillment/6100010150",
+          "customer": "Marcus Sato",
+          "kind": "returned",
+          "since": "2026-12-30T18:20:00.000Z",
+          "action": "Back at the roastery: inspect it and refund in Shopify.",
+          "detail": ""
+        }
+      ],
+      "summary": {
+        "packages": 41,
+        "in_transit": 2,
+        "delivered": 39,
+        "windows_open": 11,
+        "returns_in_progress": 2
+      },
+      "status": 200
+    },
+    {
+      "at": "2027-01-01T14:00:00.000Z",
+      "items": [
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "stuck",
+          "since": "2026-12-19T14:12:00.000Z",
+          "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
+          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "late",
+          "since": "2026-12-22T04:59:59.999Z",
+          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "detail": "Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1002",
+          "package_id": "gid://shopify/Fulfillment/6100010020",
+          "customer": "Amara Sato",
+          "kind": "return_overdue",
+          "since": "2026-12-27T05:59:59.999Z",
+          "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
+          "detail": "deadline 2026-12-26"
+        },
+        {
+          "order": "#1004",
+          "package_id": "gid://shopify/Fulfillment/6100010040",
+          "customer": "Jonah Rasmussen",
+          "kind": "return_overdue",
+          "since": "2027-01-01T06:59:59.999Z",
+          "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
+          "detail": "deadline 2026-12-31"
+        }
+      ],
+      "summary": {
+        "packages": 41,
+        "in_transit": 1,
+        "delivered": 40,
+        "windows_open": 5,
+        "returns_in_progress": 2
+      },
+      "status": 200
+    },
+    {
+      "at": "2027-01-02T14:00:00.000Z",
+      "items": [
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "stuck",
+          "since": "2026-12-19T14:12:00.000Z",
+          "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
+          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "late",
+          "since": "2026-12-22T04:59:59.999Z",
+          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "detail": "Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1002",
+          "package_id": "gid://shopify/Fulfillment/6100010020",
+          "customer": "Amara Sato",
+          "kind": "return_overdue",
+          "since": "2026-12-27T05:59:59.999Z",
+          "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
+          "detail": "deadline 2026-12-26"
+        },
+        {
+          "order": "#1004",
+          "package_id": "gid://shopify/Fulfillment/6100010040",
+          "customer": "Jonah Rasmussen",
+          "kind": "return_overdue",
+          "since": "2027-01-01T06:59:59.999Z",
+          "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
+          "detail": "deadline 2026-12-31"
+        }
+      ],
+      "summary": {
+        "packages": 41,
+        "in_transit": 1,
+        "delivered": 40,
+        "windows_open": 5,
+        "returns_in_progress": 2
+      },
+      "status": 200
+    },
+    {
+      "at": "2027-01-03T14:00:00.000Z",
+      "items": [
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "stuck",
+          "since": "2026-12-19T14:12:00.000Z",
+          "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
+          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1010",
+          "package_id": "gid://shopify/Fulfillment/6100010100",
+          "customer": "Owen Quinlan",
+          "kind": "late",
+          "since": "2026-12-22T04:59:59.999Z",
+          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "detail": "Arrived at USPS regional facility"
+        },
+        {
+          "order": "#1002",
+          "package_id": "gid://shopify/Fulfillment/6100010020",
+          "customer": "Amara Sato",
+          "kind": "return_overdue",
+          "since": "2026-12-27T05:59:59.999Z",
+          "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
+          "detail": "deadline 2026-12-26"
+        },
+        {
+          "order": "#1004",
+          "package_id": "gid://shopify/Fulfillment/6100010040",
+          "customer": "Jonah Rasmussen",
+          "kind": "late_return",
+          "since": "2027-01-02T17:20:00.000Z",
+          "action": "Accepted after the deadline. Decide: refund as a courtesy, or store credit per policy.",
+          "detail": "deadline 2026-12-31, first scan 2027-01-02T17:20:00.000Z"
+        }
+      ],
+      "summary": {
+        "packages": 41,
+        "in_transit": 1,
+        "delivered": 40,
+        "windows_open": 1,
+        "returns_in_progress": 2
+      },
+      "status": 200
+    }
+  ]
+}
