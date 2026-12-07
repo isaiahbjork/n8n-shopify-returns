@@ -121,7 +121,9 @@
     const now = d.now;
     const items = d.watch?.items ?? [];
     const flagged = new Map();
-    for (const i of items) if (!flagged.has(i.package_id) || i.kind !== 'returned') flagged.set(i.package_id, i);
+    // One tag per package: the most specific problem (a late return outranks its overdue window).
+    const RANK = ['returned', 'return_overdue', 'late', 'stuck', 'exception', 'label_failed', 'return_stuck', 'late_return'];
+    for (const i of items) { const cur = flagged.get(i.package_id); if (!cur || RANK.indexOf(i.kind) > RANK.indexOf(cur.kind)) flagged.set(i.package_id, i); }
     const days = Math.round((Date.parse(d.end) - Date.parse(d.start)) / 864e5);
     const shade = [];
     for (let i = 0; i < days; i++) {

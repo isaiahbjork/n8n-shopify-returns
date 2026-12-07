@@ -137,6 +137,10 @@
       "type": "string"
     },
     {
+      "name": "line_item_ids",
+      "type": "string"
+    },
+    {
       "name": "rev",
       "type": "string"
     }

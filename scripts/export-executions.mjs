@@ -65,7 +65,7 @@ const fulfillment = await exportWorkflow('Returns · Fulfillment created', (rd, 
   fulfillment: body?.name,
   outcome: seen(rd)?.duplicate ? 'duplicate delivery, blocked' : first(rd, 'Look up the order, start tracking')?.row?.order_name ? 'package saved' : 'failed',
 }));
-const requests = await exportWorkflow('Returns · Return requested', (rd, body) => ({ order_id: body?.order_id, outcome: seen(rd)?.duplicate ? 'duplicate delivery, blocked' : first(rd, 'Mark it requested')?.return_status ?? 'failed' }));
+const requests = await exportWorkflow('Returns · Return requested', (rd, body) => ({ order_id: body?.order_id, outcome: seen(rd)?.duplicate ? 'duplicate delivery, blocked' : first(rd, 'Mark it requested')?.return_requested_at ? 'return requested' : 'failed' }));
 const watch = await exportWorkflow('Returns · Morning watch', (rd, body) => {
   const w = first(rd, 'Who needs a person');
   return { simulated_now: body?.now ?? null, subject: w?.subject, items: (w?.items ?? []).map((i) => `${i.order} ${i.kind}`) };

@@ -206,7 +206,7 @@ const ORDER_QUERY = `query Order($id: ID!) {
     customer { firstName lastName }
     shippingAddress { firstName lastName address1 city provinceCode zip countryCode }
     promisedBy: metafield(namespace: "hearthwood", key: "promised_by") { value }
-    fulfillments(first: 10) { id name createdAt trackingInfo { company number } fulfillmentLineItems(first: 20) { nodes { quantity lineItem { title } } } }
+    fulfillments(first: 10) { id name createdAt trackingInfo { company number } fulfillmentLineItems(first: 20) { nodes { id quantity lineItem { title } } } }
   }
 }`;
 
@@ -282,6 +282,8 @@ return [{ json: { row: {
   ship_zip: a.zip,
   timezone,
   items: JSON.stringify(ful.fulfillmentLineItems.nodes.map((n) => ({ title: n.lineItem.title, quantity: n.quantity }))),
+  // Numeric fulfillment line item ids, as a returns/request webhook names them.
+  line_item_ids: ',' + ful.fulfillmentLineItems.nodes.map((n) => String(n.id).split('/').pop()).join(',') + ',',
   tracking_code: trackingCode,
   carrier: ful.trackingInfo[0]?.company ?? f.tracking_company,
   shipped_at: ful.createdAt,
@@ -298,7 +300,7 @@ return [{ json: { row: {
       'ret_packages',
       [['package_id', 'eq', '={{ $json.row.package_id }}']],
       Object.fromEntries(
-        ['package_id', 'order_id', 'order_name', 'package_index', 'package_count', 'customer_name', 'customer_email', 'ship_city', 'ship_state', 'ship_zip', 'timezone', 'items', 'tracking_code', 'carrier', 'shipped_at', 'promised_by', 'promised_ends_at'].map((c) => [c, `={{ $json.row.${c} }}`]),
+        ['package_id', 'order_id', 'order_name', 'package_index', 'package_count', 'customer_name', 'customer_email', 'ship_city', 'ship_state', 'ship_zip', 'timezone', 'items', 'line_item_ids', 'tracking_code', 'carrier', 'shipped_at', 'promised_by', 'promised_ends_at'].map((c) => [c, `={{ $json.row.${c} }}`]),
       ),
       [6, 0.6],
     ),
@@ -520,7 +522,7 @@ return [{ json: labelEmail({ pkg, deadline: d.deadline, label: d.label, items: J
       `## Send return label
 Claims \`label:<package>\` first, so a replay or a late duplicate can never send a second label.
 
-Deadline: 7 calendar days after delivery in the customer's timezone, moved past a Sunday or USPS holiday (\`lib/deadline.js\`). Label: an EasyPost return shipment; its id is kept so an unused label can be refunded.`,
+Deadline: 7 calendar days after delivery in the customer's timezone, moved past a Sunday or USPS holiday (\`lib/deadline.js\`). Label: an EasyPost return shipment; its id is kept for refunding an unused label (by hand).`,
       [1, -1.5],
       720,
       190,
@@ -548,15 +550,15 @@ function request() {
     code(
       'Which packages',
       `
-// One item per package in the return. Field names follow the returns/request payload this was built
-// against; check them against one real delivery before relying on them (see the README).
+// One item per returned line: Shopify's returns/request names fulfillment line items, and each
+// package row keeps the ids of its own line items.
 const r = $('Webhook').first().json.body;
-const ids = [...new Set((r.return_line_items ?? []).map((l) => l.fulfillment_line_item?.fulfillment_id).filter(Boolean))];
-if (!ids.length) throw new Error('return request ' + r.id + ' names no fulfillment');
-return ids.map((id) => ({ json: { package_id: 'gid://shopify/Fulfillment/' + id, requested_at: r.created_at } }));`,
+const lines = [...new Set((r.return_line_items ?? []).map((l) => l.fulfillment_line_item?.id).filter(Boolean))];
+if (!lines.length) throw new Error('return request ' + r.id + ' names no fulfillment line item');
+return lines.map((id) => ({ json: { line_item_id: String(id), requested_at: r.created_at } }));`,
       [5, 0.6],
     ),
-    dtGet('The package', 'ret_packages', [['package_id', 'eq', '={{ $json.package_id }}']], [6, 0.6]),
+    dtGet('The package', 'ret_packages', [['line_item_ids', 'like', "={{ '%,' + $json.line_item_id + ',%' }}"]], [6, 0.6]),
     code(
       'Mark it requested',
       `
@@ -564,7 +566,7 @@ return ids.map((id) => ({ json: { package_id: 'gid://shopify/Fulfillment/' + id,
 const out = [];
 $input.all().forEach((item, n) => {
   const p = item.json;
-  if (p.id === undefined) throw new Error('no package ' + $('Which packages').all()[n]?.json.package_id + ' for this return request');
+  if (p.id === undefined) throw new Error('no package holds fulfillment line item ' + $('Which packages').all()[n]?.json.line_item_id);
   out.push({ json: { id: p.id, return_requested_at: p.return_requested_at || $('Which packages').all()[n].json.requested_at } });
 });
 return out;`,
@@ -633,7 +635,7 @@ return [{ json: { now: new Date(now).toISOString(), items, summary, ...staffDige
     code('Done', `const w = $('Who needs a person').first().json;\nreturn [{ json: { now: w.now, subject: w.subject, summary: w.summary, items: w.items } }];`, [7, 0]),
     sticky(
       `## Morning watch
-Every package that needs a person today, with what to do: no scan for 72 h, an exception, late against the promise, a requested return with no scan by its deadline, a late return, a return that arrived, a label that failed.`,
+Every package that needs a person today, with what to do: no scan for 72 h, an exception, late against the promise, a requested return with no scan by its deadline, a return that stopped moving, a late return, a return that arrived, a label that failed.`,
       [1, -1.5],
       700,
       170,

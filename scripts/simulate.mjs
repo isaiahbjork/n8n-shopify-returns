@@ -74,7 +74,8 @@ for (const o of orders) {
     };
     const webhookId = crypto.randomUUID();
     const at = Date.parse(f.createdAt);
-    queue.push({ at, kind: 'fulfillment', body, webhookId });
+    // #1033's fulfillment webhook is slow, so its first scans arrive before its package exists.
+    queue.push({ at: o.name === '#1033' ? at + 4 * HOUR : at, kind: 'fulfillment', body, webhookId });
     if (retriesLeft > 0 && rand() < 0.2) {
       retriesLeft--;
       queue.push({ at: at + (1 + Math.floor(rand() * 3)) * HOUR, kind: 'fulfillment', body, webhookId, retry: true });
@@ -137,7 +138,7 @@ function returnEvents(pkgRow, t) {
       order_id: Number(pkgRow.order_id.split('/').pop()),
       status: 'requested',
       created_at: new Date(Math.max(reqAt, delivered + HOUR)).toISOString(),
-      return_line_items: [{ id: 1, quantity: 1, return_reason: 'other', fulfillment_line_item: { fulfillment_id: Number(pkgRow.package_id.split('/').pop()) } }],
+      return_line_items: [{ id: 9200000000 + Number(pkgRow.order_name.slice(1)), quantity: 1, return_reason: 'OTHER', fulfillment_line_item: { id: Number(pkgRow.package_id.split('/').pop() + '1') } }],
     },
   });
   if (rp.ship === false) return out;
@@ -298,7 +299,7 @@ const report = {
     staff_arrival_emails: staffArrivalMails.length,
   },
   labels: { bought: standins.labels.length, printed_to_the_store: labelsToStore, trackers_started: standins.trackers },
-  stale_tracker_updates_ignored: keys.filter((k) => k.scope === 'tracker' && /"stale":true/.test(k.result ?? '')).length,
+  stale_tracker_updates_ignored: keys.filter((k) => k.scope === 'tracker' && /"stale":true/.test(k.result ?? '') && /"action":null/.test(k.result ?? '')).length,
   alerts,
   label_failure: {
     dead_letters: dead.filter((d) => /Send return label/.test(d.node) || /return shipment|label/.test(d.error)).map((d) => ({ id: d.id, node: d.node, error: d.error, status: d.status })),

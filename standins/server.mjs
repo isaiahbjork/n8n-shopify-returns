@@ -52,7 +52,7 @@ function orderFor(id) {
       name: f.name,
       createdAt: f.createdAt,
       trackingInfo: f.trackingInfo.map(({ company, number }) => ({ company, number })),
-      fulfillmentLineItems: { nodes: f.lineItems.map((l) => ({ quantity: l.quantity, lineItem: { title: l.title } })) },
+      fulfillmentLineItems: { nodes: f.lineItems.map((l, i) => ({ id: `gid://shopify/FulfillmentLineItem/${f.id.split('/').pop()}${i + 1}`, quantity: l.quantity, lineItem: { title: l.title } })) },
     })),
   };
 }
@@ -121,11 +121,11 @@ body{margin:0;background:#e8e6e1;font:14px/1.35 Helvetica,Arial,sans-serif;displ
 .l{width:400px;background:#fff;border:2px solid #111;padding:16px}.big{font-size:44px;font-weight:800;line-height:1}
 .row{border-top:2px solid #111;margin-top:12px;padding-top:10px}.bars{display:flex;height:70px;align-items:stretch;margin:8px 0}.bars i{background:#111;display:block}
 .small{font-size:11px;color:#333}</style></head><body><div class="l">
-<div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="big">G</div><div style="text-align:right"><b>USPS GROUND ADVANTAGE</b><br><span class="small">RETURN · PAY ON SCAN</span></div></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="big">G</div><div style="text-align:right"><b>USPS GROUND ADVANTAGE</b><br><span class="small">RETURN · POSTAGE PREPAID</span></div></div>
 <div class="row small">FROM</div><div>${a.name}<br>${a.street1}<br>${a.city}, ${a.state} ${a.zip}</div>
 <div class="row small">TO</div><div style="font-size:16px"><b>${b.name}</b><br>${b.street1}<br>${b.city}, ${b.state} ${b.zip}</div>
 <div class="row small">USPS TRACKING #</div><div class="bars">${bars}</div><div style="text-align:center;letter-spacing:2px">${s.tracking_code.replace(/(\d{4})/g, '$1 ').trim()}</div>
-<div class="row small">Reference ${s.reference ?? ''}. Postage is charged only when USPS scans this label.</div>
+<div class="row small">Reference ${s.reference ?? ''}. Return label for Hearthwood Coffee.</div>
 </div></body></html>`;
 }
 
