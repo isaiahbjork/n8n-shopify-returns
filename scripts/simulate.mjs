@@ -56,7 +56,7 @@ const END = START + plan.days * 24 * HOUR;
 
 // ---------------------------------------------------------------- the outgoing schedule
 const queue = []; // { at, kind, ... }
-const stats = { fulfillment_webhooks: 0, fulfillment_retries: 0, tracker_webhooks: 0, tracker_duplicates: 0, tracker_late: 0, return_requests: 0, watch_runs: 0 };
+const stats = { fulfillment_webhooks: 0, fulfillment_retries: 0, tracker_webhooks: 0, tracker_duplicates: 0, tracker_late: 0, return_requests: 0, watch_runs: 0, sent_twice_so_far: 0 };
 let retriesLeft = 5;
 for (const o of orders) {
   for (const f of o.fulfillments) {
@@ -163,6 +163,7 @@ function returnEvents(pkgRow, t) {
 }
 
 async function fire(item, now) {
+  if (item.duplicate || item.retry) stats.sent_twice_so_far++;
   if (item.kind === 'fulfillment') {
     stats.fulfillment_webhooks++;
     if (item.retry) stats.fulfillment_retries++;
@@ -283,7 +284,7 @@ const report = {
   packages: { total: pk.length, delivered: deliveredPkgs.length, labels: pk.filter((p) => p.label_url).length, returns_requested: pk.filter((p) => p.return_requested_at).length, returned: returnedPkgs.length },
   deadlines: { checked: deadlineRows.length, correct: deadlineRows.length - wrongDeadlines.length, wrong: wrongDeadlines },
   duplicates: {
-    webhooks_sent_twice: stats.tracker_duplicates + stats.fulfillment_retries,
+    webhooks_sent_twice: stats.sent_twice_so_far,
     blocked_by_the_key: keys.filter((k) => k.status === 'duplicate' && k.scope !== 'label').length,
     label_emails: labelMails.length,
     duplicate_label_emails: duplicateLabelEmails,

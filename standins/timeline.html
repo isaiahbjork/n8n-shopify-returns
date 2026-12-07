@@ -161,7 +161,7 @@
     $('s-requested').textContent = pk.filter((p) => p.return_requested_at).length;
     $('s-back').textContent = pk.filter((p) => p.returned_at).length;
     $('s-flags').textContent = items.filter((i) => i.kind !== 'returned').length;
-    $('s-dupes').textContent = (d.sent?.tracker_duplicates ?? 0) + (d.sent?.fulfillment_retries ?? 0);
+    $('s-dupes').textContent = d.sent?.sent_twice_so_far ?? 0;
     const todo = items.filter((i) => i.kind !== 'returned').slice(0, 3);
     $('watch').innerHTML = d.watch
       ? `This morning's watch (${fmt(d.watch.at, { month: 'short', day: 'numeric' })}): ` + (todo.length ? todo.map((i) => `<b>${i.order}</b> ${KIND[i.kind]}`).join(' · ') + (items.length > todo.length + items.filter((i) => i.kind === 'returned').length ? ' · …' : '') : 'nothing needs a person')

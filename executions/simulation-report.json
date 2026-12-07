@@ -3,7 +3,7 @@
     "from": "2026-12-14T07:00:00.000Z",
     "to": "2027-01-04T07:00:00.000Z",
     "days": 21,
-    "real_seconds": 157
+    "real_seconds": 150
   },
   "sent": {
     "fulfillment_webhooks": 46,
@@ -12,7 +12,8 @@
     "tracker_duplicates": 63,
     "tracker_late": 29,
     "return_requests": 7,
-    "watch_runs": 21
+    "watch_runs": 21,
+    "sent_twice_so_far": 68
   },
   "packages": {
     "total": 41,
@@ -34,7 +35,7 @@
     "missing_label_emails": 0,
     "return_received_emails": 5
   },
-  "stale_tracker_updates_ignored": 13,
+  "stale_tracker_updates_ignored": 12,
   "alerts": [
     {
       "order": "#1009",
@@ -66,7 +67,7 @@
       "since": "2026-12-22T05:59:59.999Z",
       "listed_at": "2026-12-22T14:00:00.000Z",
       "hours": 8,
-      "action": "Promised by 2026-12-21. Email the customer with the new estimate (2026-12-22)."
+      "action": "Promised by Mon, Dec 21. Email the customer with the new estimate (Tue, Dec 22)."
     },
     {
       "order": "#1010",
@@ -74,7 +75,7 @@
       "since": "2026-12-22T04:59:59.999Z",
       "listed_at": "2026-12-22T14:00:00.000Z",
       "hours": 9,
-      "action": "Promised by 2026-12-21. Email the customer with the new estimate."
+      "action": "Promised by Mon, Dec 21. Email the customer with the new estimate."
     },
     {
       "order": "#1011",
@@ -82,7 +83,7 @@
       "since": "2026-12-22T05:59:59.999Z",
       "listed_at": "2026-12-22T14:00:00.000Z",
       "hours": 8,
-      "action": "Promised by 2026-12-21. Email the customer with the new estimate (2026-12-24)."
+      "action": "Promised by Mon, Dec 21. Email the customer with the new estimate (Thu, Dec 24)."
     },
     {
       "order": "#1002",
@@ -234,7 +235,7 @@
           "kind": "stuck",
           "since": "2026-12-19T14:12:00.000Z",
           "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
-          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+          "detail": "Last scan Wed, Dec 16, 9:12 AM: Arrived at USPS regional facility"
         },
         {
           "order": "#1012",
@@ -274,7 +275,7 @@
           "kind": "stuck",
           "since": "2026-12-19T14:12:00.000Z",
           "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
-          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+          "detail": "Last scan Wed, Dec 16, 9:12 AM: Arrived at USPS regional facility"
         },
         {
           "order": "#1012",
@@ -305,7 +306,7 @@
           "kind": "stuck",
           "since": "2026-12-19T14:12:00.000Z",
           "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
-          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+          "detail": "Last scan Wed, Dec 16, 9:12 AM: Arrived at USPS regional facility"
         },
         {
           "order": "#1007",
@@ -313,7 +314,7 @@
           "customer": "Owen Ashworth",
           "kind": "late",
           "since": "2026-12-22T05:59:59.999Z",
-          "action": "Promised by 2026-12-21. Email the customer with the new estimate (2026-12-22).",
+          "action": "Promised by Mon, Dec 21. Email the customer with the new estimate (Tue, Dec 22).",
           "detail": "In transit to next facility"
         },
         {
@@ -322,7 +323,7 @@
           "customer": "Owen Quinlan",
           "kind": "late",
           "since": "2026-12-22T04:59:59.999Z",
-          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
         },
         {
@@ -331,7 +332,7 @@
           "customer": "Lena Ashworth",
           "kind": "late",
           "since": "2026-12-22T05:59:59.999Z",
-          "action": "Promised by 2026-12-21. Email the customer with the new estimate (2026-12-24).",
+          "action": "Promised by Mon, Dec 21. Email the customer with the new estimate (Thu, Dec 24).",
           "detail": "In transit, arriving late"
         }
       ],
@@ -354,7 +355,7 @@
           "kind": "stuck",
           "since": "2026-12-19T14:12:00.000Z",
           "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
-          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+          "detail": "Last scan Wed, Dec 16, 9:12 AM: Arrived at USPS regional facility"
         },
         {
           "order": "#1010",
@@ -362,7 +363,7 @@
           "customer": "Owen Quinlan",
           "kind": "late",
           "since": "2026-12-22T04:59:59.999Z",
-          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
         },
         {
@@ -371,7 +372,7 @@
           "customer": "Lena Ashworth",
           "kind": "late",
           "since": "2026-12-22T05:59:59.999Z",
-          "action": "Promised by 2026-12-21. Email the customer with the new estimate (2026-12-24).",
+          "action": "Promised by Mon, Dec 21. Email the customer with the new estimate (Thu, Dec 24).",
           "detail": "In transit, arriving late"
         }
       ],
@@ -394,7 +395,7 @@
           "kind": "stuck",
           "since": "2026-12-19T14:12:00.000Z",
           "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
-          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+          "detail": "Last scan Wed, Dec 16, 9:12 AM: Arrived at USPS regional facility"
         },
         {
           "order": "#1010",
@@ -402,7 +403,7 @@
           "customer": "Owen Quinlan",
           "kind": "late",
           "since": "2026-12-22T04:59:59.999Z",
-          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
         },
         {
@@ -411,7 +412,7 @@
           "customer": "Lena Ashworth",
           "kind": "late",
           "since": "2026-12-22T05:59:59.999Z",
-          "action": "Promised by 2026-12-21. Email the customer with the new estimate (2026-12-24).",
+          "action": "Promised by Mon, Dec 21. Email the customer with the new estimate (Thu, Dec 24).",
           "detail": "Out for delivery"
         },
         {
@@ -452,7 +453,7 @@
           "kind": "stuck",
           "since": "2026-12-19T14:12:00.000Z",
           "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
-          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+          "detail": "Last scan Wed, Dec 16, 9:12 AM: Arrived at USPS regional facility"
         },
         {
           "order": "#1010",
@@ -460,7 +461,7 @@
           "customer": "Owen Quinlan",
           "kind": "late",
           "since": "2026-12-22T04:59:59.999Z",
-          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
         },
         {
@@ -492,7 +493,7 @@
           "kind": "stuck",
           "since": "2026-12-19T14:12:00.000Z",
           "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
-          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+          "detail": "Last scan Wed, Dec 16, 9:12 AM: Arrived at USPS regional facility"
         },
         {
           "order": "#1010",
@@ -500,7 +501,7 @@
           "customer": "Owen Quinlan",
           "kind": "late",
           "since": "2026-12-22T04:59:59.999Z",
-          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
         }
       ],
@@ -523,7 +524,7 @@
           "kind": "stuck",
           "since": "2026-12-19T14:12:00.000Z",
           "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
-          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+          "detail": "Last scan Wed, Dec 16, 9:12 AM: Arrived at USPS regional facility"
         },
         {
           "order": "#1010",
@@ -531,7 +532,7 @@
           "customer": "Owen Quinlan",
           "kind": "late",
           "since": "2026-12-22T04:59:59.999Z",
-          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
         },
         {
@@ -541,7 +542,7 @@
           "kind": "return_overdue",
           "since": "2026-12-27T05:59:59.999Z",
           "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
-          "detail": "deadline 2026-12-26"
+          "detail": "Deadline was Sat, Dec 26"
         }
       ],
       "summary": {
@@ -563,7 +564,7 @@
           "kind": "stuck",
           "since": "2026-12-19T14:12:00.000Z",
           "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
-          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+          "detail": "Last scan Wed, Dec 16, 9:12 AM: Arrived at USPS regional facility"
         },
         {
           "order": "#1010",
@@ -571,7 +572,7 @@
           "customer": "Owen Quinlan",
           "kind": "late",
           "since": "2026-12-22T04:59:59.999Z",
-          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
         },
         {
@@ -581,7 +582,7 @@
           "kind": "return_overdue",
           "since": "2026-12-27T05:59:59.999Z",
           "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
-          "detail": "deadline 2026-12-26"
+          "detail": "Deadline was Sat, Dec 26"
         },
         {
           "order": "#1003",
@@ -612,7 +613,7 @@
           "kind": "stuck",
           "since": "2026-12-19T14:12:00.000Z",
           "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
-          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+          "detail": "Last scan Wed, Dec 16, 9:12 AM: Arrived at USPS regional facility"
         },
         {
           "order": "#1010",
@@ -620,7 +621,7 @@
           "customer": "Owen Quinlan",
           "kind": "late",
           "since": "2026-12-22T04:59:59.999Z",
-          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
         },
         {
@@ -630,7 +631,7 @@
           "kind": "return_overdue",
           "since": "2026-12-27T05:59:59.999Z",
           "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
-          "detail": "deadline 2026-12-26"
+          "detail": "Deadline was Sat, Dec 26"
         }
       ],
       "summary": {
@@ -652,7 +653,7 @@
           "kind": "stuck",
           "since": "2026-12-19T14:12:00.000Z",
           "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
-          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+          "detail": "Last scan Wed, Dec 16, 9:12 AM: Arrived at USPS regional facility"
         },
         {
           "order": "#1010",
@@ -660,7 +661,7 @@
           "customer": "Owen Quinlan",
           "kind": "late",
           "since": "2026-12-22T04:59:59.999Z",
-          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
         },
         {
@@ -670,7 +671,7 @@
           "kind": "return_overdue",
           "since": "2026-12-27T05:59:59.999Z",
           "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
-          "detail": "deadline 2026-12-26"
+          "detail": "Deadline was Sat, Dec 26"
         }
       ],
       "summary": {
@@ -692,7 +693,7 @@
           "kind": "stuck",
           "since": "2026-12-19T14:12:00.000Z",
           "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
-          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+          "detail": "Last scan Wed, Dec 16, 9:12 AM: Arrived at USPS regional facility"
         },
         {
           "order": "#1010",
@@ -700,7 +701,7 @@
           "customer": "Owen Quinlan",
           "kind": "late",
           "since": "2026-12-22T04:59:59.999Z",
-          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
         },
         {
@@ -710,7 +711,7 @@
           "kind": "return_overdue",
           "since": "2026-12-27T05:59:59.999Z",
           "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
-          "detail": "deadline 2026-12-26"
+          "detail": "Deadline was Sat, Dec 26"
         },
         {
           "order": "#1015",
@@ -741,7 +742,7 @@
           "kind": "stuck",
           "since": "2026-12-19T14:12:00.000Z",
           "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
-          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+          "detail": "Last scan Wed, Dec 16, 9:12 AM: Arrived at USPS regional facility"
         },
         {
           "order": "#1010",
@@ -749,7 +750,7 @@
           "customer": "Owen Quinlan",
           "kind": "late",
           "since": "2026-12-22T04:59:59.999Z",
-          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
         },
         {
@@ -759,7 +760,7 @@
           "kind": "return_overdue",
           "since": "2026-12-27T05:59:59.999Z",
           "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
-          "detail": "deadline 2026-12-26"
+          "detail": "Deadline was Sat, Dec 26"
         },
         {
           "order": "#1004",
@@ -768,7 +769,7 @@
           "kind": "return_overdue",
           "since": "2027-01-01T06:59:59.999Z",
           "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
-          "detail": "deadline 2026-12-31"
+          "detail": "Deadline was Thu, Dec 31"
         }
       ],
       "summary": {
@@ -790,7 +791,7 @@
           "kind": "stuck",
           "since": "2026-12-19T14:12:00.000Z",
           "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
-          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+          "detail": "Last scan Wed, Dec 16, 9:12 AM: Arrived at USPS regional facility"
         },
         {
           "order": "#1010",
@@ -798,7 +799,7 @@
           "customer": "Owen Quinlan",
           "kind": "late",
           "since": "2026-12-22T04:59:59.999Z",
-          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
         },
         {
@@ -808,7 +809,7 @@
           "kind": "return_overdue",
           "since": "2026-12-27T05:59:59.999Z",
           "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
-          "detail": "deadline 2026-12-26"
+          "detail": "Deadline was Sat, Dec 26"
         },
         {
           "order": "#1004",
@@ -817,7 +818,7 @@
           "kind": "return_overdue",
           "since": "2027-01-01T06:59:59.999Z",
           "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
-          "detail": "deadline 2026-12-31"
+          "detail": "Deadline was Thu, Dec 31"
         }
       ],
       "summary": {
@@ -839,7 +840,7 @@
           "kind": "stuck",
           "since": "2026-12-19T14:12:00.000Z",
           "action": "Open a trace with the carrier and tell the customer; reship if it is still missing tomorrow.",
-          "detail": "last scan 2026-12-16T14:12:00.000Z: Arrived at USPS regional facility"
+          "detail": "Last scan Wed, Dec 16, 9:12 AM: Arrived at USPS regional facility"
         },
         {
           "order": "#1010",
@@ -847,7 +848,7 @@
           "customer": "Owen Quinlan",
           "kind": "late",
           "since": "2026-12-22T04:59:59.999Z",
-          "action": "Promised by 2026-12-21. Email the customer with the new estimate.",
+          "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
         },
         {
@@ -857,7 +858,7 @@
           "kind": "return_overdue",
           "since": "2026-12-27T05:59:59.999Z",
           "action": "The customer asked to return it, but the window closed with no carrier scan. Ask if it was sent; close or extend the return.",
-          "detail": "deadline 2026-12-26"
+          "detail": "Deadline was Sat, Dec 26"
         },
         {
           "order": "#1004",
@@ -866,7 +867,7 @@
           "kind": "late_return",
           "since": "2027-01-02T17:20:00.000Z",
           "action": "Accepted after the deadline. Decide: refund as a courtesy, or store credit per policy.",
-          "detail": "deadline 2026-12-31, first scan 2027-01-02T17:20:00.000Z"
+          "detail": "Deadline Thu, Dec 31; first carrier scan Sat, Jan 2, 10:20 AM"
         }
       ],
       "summary": {

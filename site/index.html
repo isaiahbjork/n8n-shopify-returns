@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n-shopify-returns · return labels, deadlines and late-parcel alerts</title>
+<meta name="description" content="n8n workflows for a Shopify store: carrier tracking drives pay-on-scan return labels with exact deadlines, and a morning list of stuck, late and failed parcels. 21 simulated days: 40 of 40 deadlines right, 68 repeated webhooks blocked, no duplicate emails.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="n8n-shopify-returns: return labels, deadlines and late-parcel alerts">
+<meta property="og:description" content="Carrier tracking drives return labels with exact deadlines and a morning list of parcels that need a person. 40 of 40 deadlines right over 21 simulated days. Open source, MIT.">
+<meta property="og:image" content="https://isaiahbjork.github.io/n8n-shopify-returns/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://isaiahbjork.github.io/n8n-shopify-returns/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="n8n-shopify-returns: return labels, deadlines and late-parcel alerts">
+<meta name="twitter:description" content="Shopify and USPS tracking through n8n: return labels with exact deadlines, and a morning list for staff.">
+<meta name="twitter:image" content="https://isaiahbjork.github.io/n8n-shopify-returns/og.png">
+<style>
+:root{--bg:#101012;--panel:#17171a;--line:#26262b;--ink:#f2f2f0;--dim:#9a9aa2;--faint:#64646c;--bad:#ff6b5b;--good:#4fd18b;--accent:#ec5c13}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:0 auto;padding:32px 24px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+header img{height:34px;display:block}
+header a{color:var(--dim);text-decoration:none;font-size:14px}
+header a:hover{color:var(--ink)}
+h1{font-size:44px;line-height:1.05;letter-spacing:-.025em;margin:56px 0 12px;font-weight:650}
+.lede{font-size:19px;color:var(--dim);max-width:720px;margin:0}
+video{display:block;width:100%;margin:36px 0 0;border-radius:12px;border:1px solid var(--line);background:#000}
+h2{font-size:22px;letter-spacing:-.01em;margin:56px 0 14px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;font-size:13px}
+td.n{font-size:20px;font-weight:600;white-space:nowrap}
+.bad{color:var(--bad)} .good{color:var(--good)}
+.note{color:var(--faint);font-size:13px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.card b{display:block;margin-bottom:6px;font-weight:600}
+.card p{margin:0;color:var(--dim);font-size:14.5px}
+figure{margin:0}
+figure img{width:100%;display:block;border-radius:10px;border:1px solid var(--line)}
+figcaption{color:var(--faint);font-size:13px;margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px}
+.links a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--faint);padding-bottom:1px}
+.links a:hover{border-color:var(--ink)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:block;overflow-x:auto;color:var(--ink)}
+footer{margin-top:64px;color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:640px){h1{font-size:32px} .lede{font-size:17px} td.n{font-size:17px} th,td{padding:10px 8px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="https://github.com/isaiahbjork"><img src="signature.svg" alt="Isaiah Bjorklund"></a>
+    <a href="https://github.com/isaiahbjork/n8n-shopify-returns">github.com/isaiahbjork/n8n-shopify-returns</a>
+  </header>
+
+  <h1>n8n-shopify-returns</h1>
+  <p class="lede">n8n workflows for a Shopify store where carrier tracking drives returns: a delivered parcel gets a pay-on-scan return label with an exact deadline, and stuck, late and failed parcels land on a morning list for staff, each with what to do.</p>
+
+  <video src="run.mp4" poster="og.png" controls muted playsinline preload="metadata"></video>
+
+  <h2>21 simulated days, 41 packages</h2>
+  <table>
+    <tbody>
+      <tr><td>Return deadlines correct</td><td class="n good">40 of 40</td><td class="note">checked by a separate Python script with its own holiday rules</td></tr>
+      <tr><td>Webhooks delivered twice</td><td class="n">68</td><td class="note">all blocked by their keys</td></tr>
+      <tr><td>Tracker updates that arrived after newer ones</td><td class="n">11</td><td class="note">ignored</td></tr>
+      <tr><td>Label emails</td><td class="n good">40</td><td class="note">for 40 delivered packages, none twice</td></tr>
+      <tr><td>Problems on the next 7 am list</td><td class="n good">6 of 6</td><td class="note">exception, 72 h with no scan, failed label, late, return overdue, late return</td></tr>
+    </tbody>
+  </table>
+  <p class="note">A recorded run on n8n 3.4.4 in Docker. Products are read from the Hearthwood Coffee Shopify dev store; orders, customers and USPS events are sample data shaped after Shopify's and EasyPost's docs, and labels come from a local EasyPost-shaped stand-in.</p>
+
+  <h2>What happens</h2>
+  <div class="grid">
+    <div class="card"><b>Delivered</b><p>The customer gets a return label and the exact deadline: 7 days in their own timezone, past Sundays and USPS holidays. One label per package, even on a replay.</p></div>
+    <div class="card"><b>Every morning at 7</b><p>No scan for 72 hours, an exception, late against the promise, a requested return with no scan by its deadline, a late return, a label that failed. Each line says what to do.</p></div>
+    <div class="card"><b>Retries and races</b><p>Every webhook claims its key; older scans are ignored; writes are compare-and-set, so two scans at once can't undo each other.</p></div>
+  </div>
+
+  <h2>Emails, the list, the deadlines</h2>
+  <div class="grid">
+    <figure><img src="label.png" alt="The customer's return label email with the deadline Saturday, December 26, next to the printable pay-on-scan label" loading="lazy"><figcaption>Delivered on Friday, Dec 18: day 7 is Christmas, so the deadline is Saturday.</figcaption></figure>
+    <figure><img src="digest.png" alt="The morning order watch email listing five packages that need a person" loading="lazy"><figcaption>The morning watch for Thursday, December 24.</figcaption></figure>
+    <figure><img src="deadlines.png" alt="A table of deliveries and their return deadlines with the reason each one moved or didn't" loading="lazy"><figcaption>The cases that trip up date maths.</figcaption></figure>
+  </div>
+
+  <h2>Run it</h2>
+  <code>git clone https://github.com/isaiahbjork/n8n-shopify-returns &amp;&amp; cd n8n-shopify-returns<br>npm run up<br>npm run simulate</code>
+  <p class="note">Docker, Node 20 or later and Python 3. No accounts or keys.</p>
+  <div class="links">
+    <a href="https://github.com/isaiahbjork/n8n-shopify-returns">Source and README</a>
+    <a href="https://github.com/isaiahbjork/n8n-shopify-returns/blob/main/executions/simulation-report.json">Run report</a>
+    <a href="https://github.com/isaiahbjork/n8n-shopify-returns/blob/main/data/deadlines-checked.csv">All 40 deadlines</a>
+    <a href="https://github.com/isaiahbjork/n8n-shopify-returns/blob/main/make-zapier.md">Make and Zapier equivalents</a>
+    <a href="https://github.com/isaiahbjork/n8n-reliability-kit">The reliability kit it uses</a>
+  </div>
+
+  <footer><span>MIT · Built by Isaiah Bjorklund</span><span>n8n 3.4.4 · Shopify · EasyPost</span></footer>
+</main>
+</body>
+</html>
