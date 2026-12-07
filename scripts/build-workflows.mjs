@@ -234,6 +234,8 @@ function claimedWebhook(pathName, keyConfig, scope) {
   ];
   return { nodes, edges, after: 'Accepted' };
 }
+const sendTo = (name, toEmail, pos) =>
+  node(name, 'n8n-nodes-base.emailSend', 2.1, { fromEmail: '={{ $env.RETURNS_FROM }}', toEmail, subject: '={{ $json.subject }}', emailFormat: 'both', text: '={{ $json.text }}', html: '={{ $json.html }}', options: { appendAttribution: false } }, pos);
 const markDone = (pos, result = "={{ JSON.stringify({ done: true }) }}") =>
   dtUpdate('Mark the delivery done', 'kit_keys', [['id', 'eq', "={{ $('Idempotent intake').first().json.claim_id }}"]], { status: 'done', result }, pos);
 
@@ -243,7 +245,7 @@ function fulfillment() {
   const nodes = [
     ...w.nodes,
     code(
-      'Look up the order',
+      'Look up the order, start tracking',
       script(
         ['lib/retry.js', 'lib/http.js', 'lib/zones.js', 'lib/deadline.js'],
         `
@@ -262,6 +264,11 @@ const ful = o.fulfillments[index];
 const a = o.shippingAddress;
 const timezone = zoneFor(a);
 const promised = o.promisedBy?.value || '';
+// EasyPost sends tracker.updated only for trackers in this account: start one per package. Creating
+// it again for the same tracking number returns the existing tracker, so a retry is harmless.
+const easypost = makeCaller(this.helpers, { base: $env.EASYPOST_BASE, headers: $env.EASYPOST_API_KEY ? { Authorization: 'Basic ' + Buffer.from($env.EASYPOST_API_KEY + ':').toString('base64') } : {} });
+const trackingCode = ful.trackingInfo[0]?.number ?? f.tracking_number;
+await easypost.call('POST', '/v2/trackers', { tracker: { tracking_code: trackingCode, carrier: ful.trackingInfo[0]?.company ?? 'USPS' } }, 'start tracker ' + trackingCode);
 return [{ json: { row: {
   package_id: fid,
   order_id: o.id,
@@ -275,7 +282,7 @@ return [{ json: { row: {
   ship_zip: a.zip,
   timezone,
   items: JSON.stringify(ful.fulfillmentLineItems.nodes.map((n) => ({ title: n.lineItem.title, quantity: n.quantity }))),
-  tracking_code: ful.trackingInfo[0]?.number ?? f.tracking_number,
+  tracking_code: trackingCode,
   carrier: ful.trackingInfo[0]?.company ?? f.tracking_company,
   shipped_at: ful.createdAt,
   promised_by: promised,
@@ -298,13 +305,13 @@ return [{ json: { row: {
     markDone([7, 0.6]),
     sticky(
       `## Fulfillment created
-Shopify \`fulfillments/create\` → claim the delivery (\`X-Shopify-Webhook-Id\`) → read the order once (customer, address, promised date) → one row per package. A split shipment is two fulfillments, so two packages with their own deadlines.`,
+Shopify \`fulfillments/create\` → claim the delivery (\`X-Shopify-Webhook-Id\`) → read the order once (customer, address, promised date) and start an EasyPost tracker → one row per package. A split shipment is two fulfillments, so two packages with their own deadlines.`,
       [5, -1.3],
       640,
       150,
     ),
   ];
-  return workflow(WF.fulfillment, nodes, [...w.edges, ['Accepted', 'Look up the order'], ['Look up the order', 'Save the package'], ['Save the package', 'Mark the delivery done']]);
+  return workflow(WF.fulfillment, nodes, [...w.edges, ['Accepted', 'Look up the order, start tracking'], ['Look up the order, start tracking', 'Save the package'], ['Save the package', 'Mark the delivery done']]);
 }
 
 // ------------------------------------------------------------------ 2. tracker update
@@ -356,21 +363,20 @@ return [{ json: { row_id: pkg.id, rev: pkg.rev || '', write: { ...r.update, rev:
     ifTrue('Return label owed?', "={{ $('Apply the event').first().json.action === 'send_return_label' }}", [14, 0.6]),
     setJson('Label input', "={{ JSON.stringify({ package: $('Apply the event').first().json.row, execution_id: String($execution.id) }) }}", [15, 0]),
     callSub('Send return label', WF.label, [16, 0]),
-    ifTrue('Return back at the roastery?', "={{ $('Apply the event').first().json.action === 'return_received' }}", [17, 0.6]),
-    code('Return received email', script(['lib/emails.js'], `return [{ json: returnReceivedEmail({ pkg: $('Apply the event').first().json.row }) }];`), [18, 0]),
-    node(
-      'Email the customer',
-      'n8n-nodes-base.emailSend',
-      2.1,
-      { fromEmail: '={{ $env.RETURNS_FROM }}', toEmail: '={{ $json.to }}', subject: '={{ $json.subject }}', emailFormat: 'both', text: '={{ $json.text }}', html: '={{ $json.html }}', options: { appendAttribution: false } },
-      [19, 0],
-    ),
-    markDone([20, 0.6], "={{ JSON.stringify({ action: $('Apply the event').first().json.action, stale: $('Apply the event').first().json.stale, note: $('Apply the event').first().json.note }) }}"),
+    ifTrue('Return scanned?', "={{ $('Apply the event').first().json.action === 'return_accepted' }}", [17, 0.6]),
+    code('On its way email', script(['lib/emails.js'], `return [{ json: returnAcceptedEmail({ pkg: $('Apply the event').first().json.row }) }];`), [18, 0]),
+    sendTo('Email: return on its way', '={{ $json.to }}', [19, 0]),
+    ifTrue('Back at the roastery?', "={{ $('Apply the event').first().json.action === 'return_received' }}", [20, 0.6]),
+    code('Received email', script(['lib/emails.js'], `return [{ json: returnReceivedEmail({ pkg: $('Apply the event').first().json.row }) }];`), [21, 0]),
+    sendTo('Email: return received', '={{ $json.to }}', [22, 0]),
+    code('Staff email', script(['lib/emails.js'], `return [{ json: returnArrivedStaffEmail({ pkg: $('Apply the event').first().json.row }) }];`), [23, 0]),
+    sendTo('Email the staff', '={{ $env.RETURNS_STAFF_TO }}', [24, 0]),
+    markDone([25, 0.6], "={{ JSON.stringify({ action: $('Apply the event').first().json.action, stale: $('Apply the event').first().json.stale, note: $('Apply the event').first().json.note }) }}"),
     sticky(
       `## Tracker update
 EasyPost \`tracker.updated\` → claim the event id → find the package (outbound or return label) → apply it only if its newest scan is newer than what is stored (retries and late deliveries change nothing). The write is compare-and-set on \`rev\`: if another update got there first, read again.
 
-Delivered → **Send return label**. Return delivered to the roastery → email the customer.`,
+Delivered → **Send return label**. First return scan → email the customer. Return back at the roastery → email the customer and the staff.`,
       [7, -1.4],
       760,
       190,
@@ -393,13 +399,19 @@ Delivered → **Send return label**. Return delivered to the roastery → email 
     ['Written?', 'Changed underneath: read again', 1],
     ['Changed underneath: read again', 'Package by tracking number'],
     ['Return label owed?', 'Label input', 0],
-    ['Return label owed?', 'Return back at the roastery?', 1],
+    ['Return label owed?', 'Return scanned?', 1],
     ['Label input', 'Send return label'],
-    ['Send return label', 'Return back at the roastery?'],
-    ['Return back at the roastery?', 'Return received email', 0],
-    ['Return back at the roastery?', 'Mark the delivery done', 1],
-    ['Return received email', 'Email the customer'],
-    ['Email the customer', 'Mark the delivery done'],
+    ['Send return label', 'Return scanned?'],
+    ['Return scanned?', 'On its way email', 0],
+    ['Return scanned?', 'Back at the roastery?', 1],
+    ['On its way email', 'Email: return on its way'],
+    ['Email: return on its way', 'Back at the roastery?'],
+    ['Back at the roastery?', 'Received email', 0],
+    ['Back at the roastery?', 'Mark the delivery done', 1],
+    ['Received email', 'Email: return received'],
+    ['Email: return received', 'Staff email'],
+    ['Staff email', 'Email the staff'],
+    ['Email the staff', 'Mark the delivery done'],
   ];
   return workflow(WF.tracker, nodes, edges);
 }
@@ -429,7 +441,7 @@ const shopify = makeCaller(this.helpers, { base: $env.SHOPIFY_ADMIN_BASE, header
 const o = (await shopify.call('POST', '/graphql.json', { query: ${JSON.stringify(ORDER_QUERY)}, variables: { id: pkg.order_id } }, 'look up order ' + pkg.order_name)).body.data?.order;
 if (!o) throw new Error('order ' + pkg.order_name + ' not found');
 const a = o.shippingAddress;
-const labels = makeCaller(this.helpers, { base: $env.LABELS_BASE, headers: $env.LABELS_API_KEY ? { Authorization: 'Basic ' + Buffer.from($env.LABELS_API_KEY + ':').toString('base64') } : {} });
+const labels = makeCaller(this.helpers, { base: $env.EASYPOST_BASE, headers: $env.EASYPOST_API_KEY ? { Authorization: 'Basic ' + Buffer.from($env.EASYPOST_API_KEY + ':').toString('base64') } : {} });
 // Keep the label API's own reason ("Address not found ...") in the error the dead letter stores.
 const call = async (...args) => {
   try {
@@ -440,11 +452,12 @@ const call = async (...args) => {
   }
 };
 const shipment = (await call('POST', '/v2/shipments', { shipment: {
+  // EasyPost's return convention: give the outbound addresses (store to customer) with is_return,
+  // and the label is printed the other way round, from the customer to the store.
   is_return: true,
   reference: pkg.order_name + '/' + pkg.package_index,
-  // A return label: from the customer, to the roastery.
-  from_address: { name: [a.firstName, a.lastName].join(' '), street1: a.address1, city: a.city, state: a.provinceCode, zip: a.zip, country: a.countryCode, email: o.email },
-  to_address: STORE.returnsAddress,
+  from_address: STORE.returnsAddress,
+  to_address: { name: [a.firstName, a.lastName].join(' '), street1: a.address1, city: a.city, state: a.provinceCode, zip: a.zip, country: a.countryCode, email: o.email },
   parcel: { weight: 24 },
   options: { label_format: 'PDF' },
 } }, 'create return shipment')).body;
@@ -467,8 +480,8 @@ return [{ json: {
         deadline: '={{ $json.deadline.deadline }}',
         deadline_ends_at: '={{ $json.deadline.ends_at }}',
         label_url: '={{ $json.label.label_url }}',
+        label_shipment_id: '={{ $json.label.shipment_id }}',
         return_tracking: '={{ $json.label.tracking_code }}',
-        return_status: 'label_sent',
       },
       [5, 0.6],
     ),
@@ -501,7 +514,7 @@ return [{ json: labelEmail({ pkg, deadline: d.deadline, label: d.label, items: J
       `## Send return label
 Claims \`label:<package>\` first, so a replay or a late duplicate can never send a second label.
 
-Deadline: 7 calendar days after delivery in the customer's timezone, moved past a Sunday or USPS holiday (\`lib/deadline.js\`). Label: EasyPost return shipment, pay on scan.`,
+Deadline: 7 calendar days after delivery in the customer's timezone, moved past a Sunday or USPS holiday (\`lib/deadline.js\`). Label: an EasyPost return shipment; its id is kept so an unused label can be refunded.`,
       [1, -1.5],
       720,
       190,
@@ -526,27 +539,35 @@ function request() {
   const w = claimedWebhook('shopify-return-request', { eventIdHeader: 'X-Shopify-Webhook-Id' }, 'return-request');
   const nodes = [
     ...w.nodes,
-    dtGet(
-      'The package',
-      'ret_packages',
-      [['package_id', 'eq', "={{ 'gid://shopify/Fulfillment/' + $('Webhook').first().json.body.return_line_items[0].fulfillment_line_item.fulfillment_id }}"]],
+    code(
+      'Which packages',
+      `
+// One item per package in the return. Field names follow the returns/request payload this was built
+// against; check them against one real delivery before relying on them (see the README).
+const r = $('Webhook').first().json.body;
+const ids = [...new Set((r.return_line_items ?? []).map((l) => l.fulfillment_line_item?.fulfillment_id).filter(Boolean))];
+if (!ids.length) throw new Error('return request ' + r.id + ' names no fulfillment');
+return ids.map((id) => ({ json: { package_id: 'gid://shopify/Fulfillment/' + id, requested_at: r.created_at } }));`,
       [5, 0.6],
     ),
+    dtGet('The package', 'ret_packages', [['package_id', 'eq', '={{ $json.package_id }}']], [6, 0.6]),
     code(
       'Mark it requested',
       `
-// The customer asked to return it (Shopify returns/request). From now on, no carrier scan by the
-// deadline is something staff should look at; an unused label otherwise needs nothing.
-const p = $input.first().json;
-if (p.id === undefined) throw new Error('no package for this return request');
-const status = p.return_status === 'label_sent' || !p.return_status ? 'requested' : p.return_status;
-return [{ json: { id: p.id, return_status: status, return_requested_at: p.return_requested_at || $('Webhook').first().json.body.created_at } }];`,
-      [6, 0.6],
+// Only return_requested_at: the return status itself is written by the tracker workflow alone.
+const out = [];
+$input.all().forEach((item, n) => {
+  const p = item.json;
+  if (p.id === undefined) throw new Error('no package ' + $('Which packages').all()[n]?.json.package_id + ' for this return request');
+  out.push({ json: { id: p.id, return_requested_at: p.return_requested_at || $('Which packages').all()[n].json.requested_at } });
+});
+return out;`,
+      [7, 0.6],
     ),
-    dtUpdate('Save', 'ret_packages', [['id', 'eq', '={{ $json.id }}']], { return_status: '={{ $json.return_status }}', return_requested_at: '={{ $json.return_requested_at }}' }, [7, 0.6]),
-    markDone([8, 0.6]),
+    dtUpdate('Save', 'ret_packages', [['id', 'eq', '={{ $json.id }}']], { return_requested_at: '={{ $json.return_requested_at }}' }, [8, 0.6]),
+    markDone([9, 0.6]),
   ];
-  return workflow(WF.request, nodes, [...w.edges, ['Accepted', 'The package'], ['The package', 'Mark it requested'], ['Mark it requested', 'Save'], ['Save', 'Mark the delivery done']]);
+  return workflow(WF.request, nodes, [...w.edges, ['Accepted', 'Which packages'], ['Which packages', 'The package'], ['The package', 'Mark it requested'], ['Mark it requested', 'Save'], ['Save', 'Mark the delivery done']]);
 }
 
 // ------------------------------------------------------------------ 5. morning watch

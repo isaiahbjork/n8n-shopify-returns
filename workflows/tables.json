@@ -133,6 +133,10 @@
       "type": "string"
     },
     {
+      "name": "label_shipment_id",
+      "type": "string"
+    },
+    {
       "name": "rev",
       "type": "string"
     }

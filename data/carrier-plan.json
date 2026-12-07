@@ -1474,7 +1474,7 @@
     "9400111899201022080484": {
       "order": "#1022",
       "fulfillment_id": "gid://shopify/Fulfillment/6100010220",
-      "timezone": "America/New_York",
+      "timezone": "America/Chicago",
       "events": [
         {
           "datetime": "2026-12-19T20:10:00.000Z",
@@ -1493,7 +1493,7 @@
           }
         },
         {
-          "datetime": "2026-12-20T10:30:00.000Z",
+          "datetime": "2026-12-20T11:30:00.000Z",
           "status": "in_transit",
           "message": "In transit to next facility",
           "tracking_location": {
@@ -1501,7 +1501,7 @@
           }
         },
         {
-          "datetime": "2026-12-21T10:30:00.000Z",
+          "datetime": "2026-12-21T11:30:00.000Z",
           "status": "in_transit",
           "message": "In transit to next facility",
           "tracking_location": {
@@ -1509,7 +1509,7 @@
           }
         },
         {
-          "datetime": "2026-12-22T10:30:00.000Z",
+          "datetime": "2026-12-22T11:30:00.000Z",
           "status": "in_transit",
           "message": "In transit to next facility",
           "tracking_location": {
@@ -1517,7 +1517,7 @@
           }
         },
         {
-          "datetime": "2026-12-23T10:30:00.000Z",
+          "datetime": "2026-12-23T11:30:00.000Z",
           "status": "in_transit",
           "message": "In transit to next facility",
           "tracking_location": {
@@ -1525,7 +1525,7 @@
           }
         },
         {
-          "datetime": "2026-12-24T12:25:00.000Z",
+          "datetime": "2026-12-24T13:25:00.000Z",
           "status": "out_for_delivery",
           "message": "Out for delivery",
           "tracking_location": {
@@ -1533,7 +1533,7 @@
           }
         },
         {
-          "datetime": "2026-12-24T15:03:00.000Z",
+          "datetime": "2026-12-24T16:03:00.000Z",
           "status": "delivered",
           "message": "Delivered, front door or porch",
           "tracking_location": {
@@ -1541,7 +1541,7 @@
           }
         }
       ],
-      "delivered_at": "2026-12-24T15:03:00.000Z",
+      "delivered_at": "2026-12-24T16:03:00.000Z",
       "returnPlan": null,
       "labelFails": false,
       "note": ""

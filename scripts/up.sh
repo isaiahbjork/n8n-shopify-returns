@@ -35,7 +35,7 @@ docker run -d --name returns-n8n --network returns -p "$N8N_PORT:5678" \
   -e N8N_DIAGNOSTICS_ENABLED=false -e N8N_PERSONALIZATION_ENABLED=false -e N8N_SECURE_COOKIE=false \
   -e NODE_FUNCTION_ALLOW_BUILTIN=crypto \
   -e SHOPIFY_ADMIN_BASE="${SHOPIFY_ADMIN_BASE:-http://host.docker.internal:$STANDINS_PORT/shopify/admin/api/2026-10}" \
-  -e LABELS_BASE="${LABELS_BASE:-http://host.docker.internal:$STANDINS_PORT/easypost}" \
+  -e EASYPOST_BASE="${EASYPOST_BASE:-http://host.docker.internal:$STANDINS_PORT/easypost}" \
   -e RETURNS_FROM="Hearthwood Coffee <returns@example.com>" \
   -e RETURNS_STAFF_TO=orders@example.com \
   -e KIT_ALERT_TO=orders@example.com -e KIT_ALERT_FROM=returns@example.com \

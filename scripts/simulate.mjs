@@ -88,7 +88,7 @@ for (const o of orders) {
         object: 'Event',
         description: 'tracker.updated',
         created_at: e.datetime,
-        result: { id: 'trk_' + code.slice(-12), object: 'Tracker', tracking_code: code, carrier: 'USPS', status: e.status, est_delivery_date: t.delivered_at, tracking_details: [...history] },
+        result: { id: 'trk_' + code.slice(-12), object: 'Tracker', tracking_code: code, carrier: 'USPS', status: e.status, tracking_details: [...history] },
       };
       // The first scan lands a few hours after the fulfillment webhook, as EasyPost's first update does.
       let when = Math.max(Date.parse(e.datetime), at + 3 * HOUR);
@@ -144,11 +144,11 @@ function returnEvents(pkgRow, t) {
   const accept = rp.acceptAt ? Date.parse(localTimeToUtc(rp.acceptAt[0], rp.acceptAt[1], pkgRow.timezone)) : Date.parse(localTimeToUtc(addDays(local, rp.acceptDays), '16:10', pkgRow.timezone));
   const back = Date.parse(localTimeToUtc(addDays(localDate(new Date(accept).toISOString(), PHX), rp.backDays), '11:20', PHX));
   const code = pkgRow.return_tracking;
-  const scans = [
-    { datetime: new Date(accept).toISOString(), status: 'in_transit', message: 'USPS in possession of item', tracking_location: { city: pkgRow.ship_city } },
-    { datetime: new Date(accept + 14 * HOUR).toISOString(), status: 'in_transit', message: 'In transit to next facility', tracking_location: { city: 'en route' } },
-    { datetime: new Date(back).toISOString(), status: 'delivered', message: 'Delivered to Hearthwood Coffee Returns', tracking_location: { city: 'Phoenix' } },
-  ];
+  const scans = [{ datetime: new Date(accept).toISOString(), status: 'in_transit', message: 'USPS in possession of item', tracking_location: { city: pkgRow.ship_city } }];
+  for (let t = accept + 14 * HOUR; t < back - 6 * HOUR; t += 24 * HOUR) {
+    scans.push({ datetime: new Date(t).toISOString(), status: 'in_transit', message: 'In transit to next facility', tracking_location: { city: 'en route' } });
+  }
+  scans.push({ datetime: new Date(back).toISOString(), status: 'delivered', message: 'Delivered to Hearthwood Coffee Returns', tracking_location: { city: 'Phoenix' } });
   const history = [];
   scans.forEach((s, i) => {
     history.push({ object: 'TrackingDetail', ...s });
@@ -267,6 +267,10 @@ for (const m of labelMails) {
 const duplicateLabelEmails = [...gotLabels].reduce((n, [o, c]) => n + Math.max(0, c - (expectedLabels.get(o) ?? 0)), 0);
 const missingLabelEmails = [...expectedLabels].reduce((n, [o, c]) => n + Math.max(0, c - (gotLabels.get(o) ?? 0)), 0);
 const receivedMails = mail.filter((m) => m.Subject.startsWith("We've got your return"));
+const onItsWayMails = mail.filter((m) => /is on its way$/.test(m.Subject));
+const staffArrivalMails = mail.filter((m) => m.Subject.startsWith('[Returns] '));
+const standins = await (await fetch(`${STANDINS}/_stats`)).json();
+const labelsToStore = standins.labels.filter((l) => l.printed_to === 'Hearthwood Coffee Returns').length;
 const returnedPkgs = pk.filter((p) => p.returned_at);
 
 // Hours from each problem starting to the first morning watch that listed it.
@@ -290,7 +294,10 @@ const report = {
     duplicate_label_emails: duplicateLabelEmails,
     missing_label_emails: missingLabelEmails,
     return_received_emails: receivedMails.length,
+    return_on_its_way_emails: onItsWayMails.length,
+    staff_arrival_emails: staffArrivalMails.length,
   },
+  labels: { bought: standins.labels.length, printed_to_the_store: labelsToStore, trackers_started: standins.trackers },
   stale_tracker_updates_ignored: keys.filter((k) => k.scope === 'tracker' && /"stale":true/.test(k.result ?? '')).length,
   alerts,
   label_failure: {
@@ -306,6 +313,7 @@ fs.writeFileSync(out, JSON.stringify({ ...report, watch: watchRuns }, null, 2) +
 console.log(`\n${report.simulated.days} simulated days in ${report.simulated.real_seconds} s`);
 console.log(`deadlines: ${report.deadlines.correct} of ${report.deadlines.checked} match data/deadlines-checked.csv`);
 console.log(`webhooks sent twice: ${report.duplicates.webhooks_sent_twice}; blocked by the key: ${report.duplicates.blocked_by_the_key}; late tracker updates ignored as stale: ${report.stale_tracker_updates_ignored}`);
+console.log(`labels: ${standins.labels.length} bought, ${labelsToStore} printed to the store; trackers started: ${standins.trackers}`);
 console.log(`label emails: ${report.duplicates.label_emails} for ${deliveredPkgs.length} delivered packages (duplicates ${duplicateLabelEmails}, missing ${missingLabelEmails}); return-received emails: ${receivedMails.length} for ${returnedPkgs.length} returns`);
 for (const a of alerts) console.log(`  ${a.order.padEnd(6)} ${a.kind.padEnd(16)} started ${a.since}  listed ${a.listed_at}  (${a.hours} h)`);
 console.log(`report: ${path.relative(root, out)}`);
@@ -316,6 +324,11 @@ if (ASSERT) {
   if (duplicateLabelEmails) fails.push(`${duplicateLabelEmails} duplicate label emails`);
   if (missingLabelEmails) fails.push(`${missingLabelEmails} missing label emails`);
   if (receivedMails.length !== returnedPkgs.length) fails.push(`${receivedMails.length} return emails for ${returnedPkgs.length} returns`);
+  if (staffArrivalMails.length !== returnedPkgs.length) fails.push(`${staffArrivalMails.length} staff arrival emails for ${returnedPkgs.length} returns`);
+  const accepted = pk.filter((p) => p.return_accepted_at).length;
+  if (onItsWayMails.length !== accepted) fails.push(`${onItsWayMails.length} on-its-way emails for ${accepted} scanned returns`);
+  if (labelsToStore !== standins.labels.length) fails.push(`${standins.labels.length - labelsToStore} labels not addressed to the store`);
+  if (standins.trackers !== pk.length) fails.push(`${standins.trackers} trackers started for ${pk.length} packages`);
   for (const k of ['#1010 stuck', '#1011 late', '#1009 exception', '#1002 return_overdue', '#1004 late_return']) if (!firstSeen.has(k)) fails.push(`never flagged: ${k}`);
   if (fails.length) {
     console.error('FAIL: ' + fails.join(', '));

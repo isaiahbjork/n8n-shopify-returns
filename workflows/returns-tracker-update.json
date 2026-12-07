@@ -211,7 +211,7 @@
         120
       ],
       "parameters": {
-        "jsCode": "// ---- lib/tracking.js (inlined by scripts/build-workflows.mjs; edit the file, not this node)\n// Carrier tracker events (EasyPost's `tracker.updated` shape) applied to one package row.\n//\n// Every event carries the tracker's full history, so the newest scan in it is what counts. Events\n// arrive twice and out of order; one whose newest scan is not newer than what the package already\n// has is stale and changes nothing. A return label's tracker drives the return side of the same row.\n//\n// Self-contained: inlined into Code nodes by build-workflows.mjs and imported by the tests.\n\nconst OUTBOUND = ['pre_transit', 'in_transit', 'out_for_delivery', 'delivered', 'available_for_pickup', 'return_to_sender', 'failure', 'error', 'cancelled', 'unknown'];\n\nfunction newestScan(tracker) {\n  const details = [...(tracker?.tracking_details ?? [])].filter((d) => d?.datetime);\n  if (!details.length) return null;\n  return details.sort((a, b) => Date.parse(a.datetime) - Date.parse(b.datetime)).at(-1);\n}\n\n// pkg: the ret_packages row. event: { id, description, result: tracker }.\n// Returns { stale, side, update, action, note }. action is one of:\n//   'send_return_label'  the outbound parcel was just delivered\n//   'return_accepted'    the customer's return got its first carrier scan\n//   'return_received'    the return reached the roastery\n//   null                 nothing beyond recording the scan\nfunction applyTrackerEvent(pkg, event) {\n  const tracker = event?.result;\n  if (!tracker?.tracking_code) throw new Error('tracker event without result.tracking_code');\n  const side = tracker.tracking_code === pkg.return_tracking ? 'return' : tracker.tracking_code === pkg.tracking_code ? 'outbound' : null;\n  if (!side) throw new Error(`tracking code ${tracker.tracking_code} belongs to neither side of package ${pkg.package_id}`);\n  const scan = newestScan(tracker);\n  if (!scan) return { stale: true, side, update: {}, action: null, note: 'no scans yet' };\n  const lastField = side === 'outbound' ? 'last_event_at' : 'return_last_event_at';\n  const last = pkg[lastField] ? Date.parse(pkg[lastField]) : -Infinity;\n  // Delivered but no label yet (the label step failed and this is its replay): try the label again.\n  // The label step claims its own key, so this can never send a second label.\n  const labelOwed = side === 'outbound' && pkg.delivered_at && !pkg.label_url;\n  if (Date.parse(scan.datetime) <= last) {\n    return { stale: true, side, update: {}, action: labelOwed ? 'send_return_label' : null, note: `older than ${pkg[lastField]}` };\n  }\n  const status = OUTBOUND.includes(tracker.status) ? tracker.status : 'unknown';\n  if (side === 'outbound') {\n    const update = { status, [lastField]: scan.datetime, last_scan_at: scan.datetime, last_message: scan.message ?? '' };\n    if (tracker.est_delivery_date) update.est_delivery_date = tracker.est_delivery_date;\n    let action = labelOwed ? 'send_return_label' : null;\n    if (status === 'delivered' && !pkg.delivered_at) update.delivered_at = scan.datetime;\n    if (status === 'delivered' && !pkg.label_url) action = 'send_return_label';\n    if (status === 'failure' || status === 'return_to_sender' || status === 'error') update.exception_at = pkg.exception_at || scan.datetime;\n    return { stale: false, side, update, action, note: `${status}: ${scan.message ?? ''}`.trim() };\n  }\n  // Return side.\n  const update = { return_status: pkg.return_status, [lastField]: scan.datetime };\n  let action = null;\n  const firstScan = !pkg.return_accepted_at && ['in_transit', 'out_for_delivery', 'delivered'].includes(status);\n  if (firstScan) {\n    update.return_accepted_at = scan.datetime;\n    const late = pkg.deadline_ends_at && Date.parse(scan.datetime) > Date.parse(pkg.deadline_ends_at);\n    update.return_status = late ? 'accepted_late' : 'accepted';\n    action = 'return_accepted';\n  }\n  if (status === 'delivered' && !pkg.returned_at) {\n    update.returned_at = scan.datetime;\n    update.return_status = (update.return_status || pkg.return_status) === 'accepted_late' ? 'received_late' : 'received';\n    action = 'return_received';\n  }\n  return { stale: false, side, update, action, note: `return ${status}: ${scan.message ?? ''}`.trim() };\n}\n\n// ---- this node\n// Runs again (up to 5 times) when another delivery changed the package between our read and write.\nif ($runIndex > 4) throw new Error('package kept changing while this update was applied; gave up after 5 tries');\nconst event = $('Webhook').first().json.body;\nconst rows = [...$('Package by tracking number').all(), ...$('Package by return tracking').all()].map((i) => i.json).filter((r) => r.id !== undefined);\nif (!rows.length) throw new Error('no package has tracking number ' + event.result?.tracking_code);\nconst pkg = rows[0];\nconst r = applyTrackerEvent(pkg, event);\n// Only the fields this event changes, plus rev: the write succeeds only if rev is still what we read.\nreturn [{ json: { row_id: pkg.id, rev: pkg.rev || '', write: { ...r.update, rev: event.id }, row: { ...pkg, ...r.update }, stale: r.stale, side: r.side, action: r.action, note: r.note } }];\n"
+        "jsCode": "// ---- lib/tracking.js (inlined by scripts/build-workflows.mjs; edit the file, not this node)\n// Carrier tracker events (EasyPost's `tracker.updated` shape) applied to one package row.\n//\n// Every event carries the tracker's full history, so the newest scan in it is what counts. Events\n// arrive twice and out of order; one whose newest scan is not newer than what the package already\n// has is stale and changes nothing. A return label's tracker drives the return side of the same row.\n//\n// Self-contained: inlined into Code nodes by build-workflows.mjs and imported by the tests.\n\nconst OUTBOUND = ['pre_transit', 'in_transit', 'out_for_delivery', 'delivered', 'available_for_pickup', 'return_to_sender', 'failure', 'error', 'cancelled', 'unknown'];\n\nfunction newestScan(tracker) {\n  const details = [...(tracker?.tracking_details ?? [])].filter((d) => d?.datetime);\n  if (!details.length) return null;\n  return details.sort((a, b) => Date.parse(a.datetime) - Date.parse(b.datetime)).at(-1);\n}\n\n// pkg: the ret_packages row. event: { id, description, result: tracker }.\n// Returns { stale, side, update, action, note }. action is one of:\n//   'send_return_label'  the outbound parcel was just delivered\n//   'return_accepted'    the customer's return got its first carrier scan\n//   'return_received'    the return reached the roastery\n//   null                 nothing beyond recording the scan\nfunction applyTrackerEvent(pkg, event) {\n  const tracker = event?.result;\n  if (!tracker?.tracking_code) throw new Error('tracker event without result.tracking_code');\n  const side = tracker.tracking_code === pkg.return_tracking ? 'return' : tracker.tracking_code === pkg.tracking_code ? 'outbound' : null;\n  if (!side) throw new Error(`tracking code ${tracker.tracking_code} belongs to neither side of package ${pkg.package_id}`);\n  const scan = newestScan(tracker);\n  if (!scan) return { stale: true, side, update: {}, action: null, note: 'no scans yet' };\n  const lastField = side === 'outbound' ? 'last_event_at' : 'return_last_event_at';\n  const last = pkg[lastField] ? Date.parse(pkg[lastField]) : -Infinity;\n  // Delivered but no label yet (the label step failed and this is its replay): try the label again.\n  // The label step claims its own key, so this can never send a second label.\n  const labelOwed = side === 'outbound' && pkg.delivered_at && !pkg.label_url;\n  if (Date.parse(scan.datetime) <= last) {\n    return { stale: true, side, update: {}, action: labelOwed ? 'send_return_label' : null, note: `older than ${pkg[lastField]}` };\n  }\n  const status = OUTBOUND.includes(tracker.status) ? tracker.status : 'unknown';\n  if (side === 'outbound') {\n    const update = { status, [lastField]: scan.datetime, last_scan_at: scan.datetime, last_message: scan.message ?? '' };\n    if (tracker.est_delivery_date) update.est_delivery_date = tracker.est_delivery_date;\n    let action = labelOwed ? 'send_return_label' : null;\n    if (status === 'delivered' && !pkg.delivered_at) update.delivered_at = scan.datetime;\n    if (status === 'delivered' && !pkg.label_url) action = 'send_return_label';\n    if (status === 'failure' || status === 'return_to_sender' || status === 'error') update.exception_at = pkg.exception_at || scan.datetime;\n    return { stale: false, side, update, action, note: `${status}: ${scan.message ?? ''}`.trim() };\n  }\n  // Return side. return_status is written only when it changes, so this can't undo another writer.\n  const update = { [lastField]: scan.datetime };\n  let action = null;\n  const firstScan = !pkg.return_accepted_at && ['in_transit', 'out_for_delivery', 'delivered'].includes(status);\n  if (firstScan) {\n    update.return_accepted_at = scan.datetime;\n    const late = pkg.deadline_ends_at && Date.parse(scan.datetime) > Date.parse(pkg.deadline_ends_at);\n    update.return_status = late ? 'accepted_late' : 'accepted';\n    action = 'return_accepted';\n  }\n  if (status === 'delivered' && !pkg.returned_at) {\n    update.returned_at = scan.datetime;\n    update.return_status = (update.return_status || pkg.return_status) === 'accepted_late' ? 'received_late' : 'received';\n    if (update.return_status === pkg.return_status) delete update.return_status;\n    action = 'return_received';\n  }\n  return { stale: false, side, update, action, note: `return ${status}: ${scan.message ?? ''}`.trim() };\n}\n\n// ---- this node\n// Runs again (up to 5 times) when another delivery changed the package between our read and write.\nif ($runIndex > 4) throw new Error('package kept changing while this update was applied; gave up after 5 tries');\nconst event = $('Webhook').first().json.body;\nconst rows = [...$('Package by tracking number').all(), ...$('Package by return tracking').all()].map((i) => i.json).filter((r) => r.id !== undefined);\nif (!rows.length) throw new Error('no package has tracking number ' + event.result?.tracking_code);\nconst pkg = rows[0];\nconst r = applyTrackerEvent(pkg, event);\n// Only the fields this event changes, plus rev: the write succeeds only if rev is still what we read.\nreturn [{ json: { row_id: pkg.id, rev: pkg.rev || '', write: { ...r.update, rev: event.id }, row: { ...pkg, ...r.update }, stale: r.stale, side: r.side, action: r.action, note: r.note } }];\n"
       }
     },
     {
@@ -515,8 +515,8 @@
       }
     },
     {
-      "id": "864745f3-1cee-45f9-aa5a-4826fb5f1ee5",
-      "name": "Return back at the roastery?",
+      "id": "2f766ae7-9167-4dd7-ac69-6cbc9f7c5dd2",
+      "name": "Return scanned?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
@@ -533,8 +533,8 @@
           },
           "conditions": [
             {
-              "id": "1e3a5090-26b2-4092-a2fa-e8d2d9da8f5f",
-              "leftValue": "={{ $('Apply the event').first().json.action === 'return_received' }}",
+              "id": "2f8d0edd-c67f-40ef-ac3b-55bd70e21965",
+              "leftValue": "={{ $('Apply the event').first().json.action === 'return_accepted' }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -550,8 +550,8 @@
       }
     },
     {
-      "id": "73e53ba6-8c31-4df4-a65c-5eb099a1e034",
-      "name": "Return received email",
+      "id": "5d77f262-bbbe-47cd-a3db-8a472dd18197",
+      "name": "On its way email",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -559,12 +559,12 @@
         0
       ],
       "parameters": {
-        "jsCode": "// ---- lib/emails.js (inlined by scripts/build-workflows.mjs; edit the file, not this node)\n// The three emails: the customer's return label, \"we've got your return\", and the staff digest.\n//\n// Plain inline-styled HTML that survives email clients, in Hearthwood's colours (paper #F1EEE8,\n// ink #1B1A17, ember #AD4524), with a plain-text part. Self-contained: inlined by\n// build-workflows.mjs and imported by the tests.\n\nconst esc = (s) => String(s ?? '').replace(/[&<>\"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' })[c]);\nconst INK = '#1B1A17';\nconst PAPER = '#F1EEE8';\nconst EMBER = '#AD4524';\nconst SOFT = '#6b665d';\nconst SERIF = \"Besley,'Iowan Old Style',Georgia,serif\";\nconst SANS = \"Archivo,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif\";\n\nfunction frame(inner, footer = 'Hearthwood Coffee · roasted in Phoenix, Arizona') {\n  return `<div style=\"background:${PAPER};padding:28px 0;font-family:${SANS};color:${INK}\">\n<div style=\"max-width:560px;margin:0 auto;background:#fff;border:1px solid #e2ddd2;border-radius:6px;overflow:hidden\">\n<div style=\"padding:22px 28px;border-bottom:1px solid #e2ddd2;font-family:${SERIF};font-size:20px;letter-spacing:.01em\">Hearthwood <span style=\"color:${EMBER}\">Coffee</span></div>\n<div style=\"padding:26px 28px 30px;font-size:15px;line-height:1.55\">${inner}</div>\n</div>\n<p style=\"max-width:560px;margin:14px auto 0;color:${SOFT};font-size:12px;text-align:center\">${esc(footer)}</p>\n</div>`;\n}\n\nconst longDate = (iso, timeZone) =>\n  new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(iso));\n\nfunction labelEmail({ pkg, deadline, label, items = [] }) {\n  const first = String(pkg.customer_name ?? '').split(' ')[0] || 'there';\n  const delivered = longDate(pkg.delivered_at, pkg.timezone);\n  const what = items.length ? items.map((i) => `${i.quantity > 1 ? i.quantity + ' × ' : ''}${i.title}`).join(', ') : 'your order';\n  const subject = `Return label for order ${pkg.order_name}: send it back by ${deadline.deadline_label}`;\n  const steps = [\n    'Put the items back in their bags or box, with anything that came with them.',\n    'Tape the label to the outside of the parcel, over any old labels.',\n    `Drop it at any post office or USPS blue box by the end of ${deadline.deadline_label}.`,\n  ];\n  const html = frame(`\n<p style=\"margin:0 0 14px\">Hi ${esc(first)},</p>\n<p style=\"margin:0 0 14px\">${esc(what)} arrived on ${esc(delivered)}${pkg.package_count > 1 ? ` (package ${esc(pkg.package_index)} of ${esc(pkg.package_count)})` : ''}. If anything isn't right, here is a prepaid return label.</p>\n<div style=\"margin:20px 0;padding:16px 18px;background:${PAPER};border-left:3px solid ${EMBER}\">\n<div style=\"font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:${SOFT}\">Return by</div>\n<div style=\"font-family:${SERIF};font-size:24px;margin-top:2px\">${esc(deadline.deadline_label)}</div>\n<div style=\"font-size:13px;color:${SOFT};margin-top:2px\">Order ${esc(pkg.order_name)} · USPS tracking ${esc(label.tracking_code)}</div>\n</div>\n<p style=\"margin:0 0 18px\"><a href=\"${esc(label.label_url)}\" style=\"display:inline-block;background:${INK};color:#fff;text-decoration:none;padding:11px 18px;border-radius:4px;font-weight:600\">Print the return label</a></p>\n<ol style=\"margin:0 0 18px;padding-left:20px\">${steps.map((s) => `<li style=\"margin:0 0 6px\">${esc(s)}</li>`).join('')}</ol>\n<p style=\"margin:0;color:${SOFT}\">No need to contact us. We'll email you when the carrier scans it, and refund you once it's back at the roastery.</p>`);\n  const text = [\n    `Hi ${first},`,\n    '',\n    `${what} arrived on ${delivered}. If anything isn't right, here is a prepaid return label.`,\n    '',\n    `Return by: ${deadline.deadline_label}`,\n    `Order ${pkg.order_name} · USPS tracking ${label.tracking_code}`,\n    `Label: ${label.label_url}`,\n    '',\n    ...steps.map((s, i) => `${i + 1}. ${s}`),\n    '',\n    \"No need to contact us. We'll email you when the carrier scans it, and refund you once it's back at the roastery.\",\n  ].join('\\n');\n  return { to: pkg.customer_email, subject, html, text };\n}\n\nfunction returnReceivedEmail({ pkg }) {\n  const first = String(pkg.customer_name ?? '').split(' ')[0] || 'there';\n  const subject = `We've got your return for order ${pkg.order_name}`;\n  const html = frame(`\n<p style=\"margin:0 0 14px\">Hi ${esc(first)},</p>\n<p style=\"margin:0 0 14px\">Your return for order ${esc(pkg.order_name)} reached the roastery today. We'll check it and send your refund to the original payment method within two business days.</p>\n<p style=\"margin:0;color:${SOFT}\">Nothing else to do on your side.</p>`);\n  const text = `Hi ${first},\\n\\nYour return for order ${pkg.order_name} reached the roastery today. We'll check it and send your refund to the original payment method within two business days.\\n\\nNothing else to do on your side.\\n`;\n  return { to: pkg.customer_email, subject, html, text };\n}\n\nconst KIND_LABEL = {\n  exception: 'Delivery exception',\n  stuck: 'No scan for 72 hours',\n  not_handed_over: 'Never handed to the carrier',\n  late: 'Late against the promised date',\n  label_failed: 'Return label failed',\n  return_overdue: 'Return window closed, no scan',\n  late_return: 'Return accepted after the deadline',\n  returned: 'Return arrived',\n};\n\nfunction staffDigest(items, { now, timeZone = 'America/Phoenix', summary = null }) {\n  const day = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(now));\n  const subject = items.length\n    ? `[Orders] ${day}: ${items.length} package${items.length === 1 ? '' : 's'} need${items.length === 1 ? 's' : ''} a person`\n    : `[Orders] ${day}: nothing needs a person`;\n  const rows = items\n    .map(\n      (i) => `<tr>\n<td style=\"padding:9px 10px 9px 0;border-top:1px solid #e2ddd2;vertical-align:top;white-space:nowrap;font-weight:600\">${esc(i.order)}</td>\n<td style=\"padding:9px 10px 9px 0;border-top:1px solid #e2ddd2;vertical-align:top;color:${i.kind === 'returned' ? '#56653F' : EMBER};white-space:nowrap\">${esc(KIND_LABEL[i.kind] ?? i.kind)}</td>\n<td style=\"padding:9px 0;border-top:1px solid #e2ddd2;vertical-align:top\">${esc(i.action)}${i.detail ? `<div style=\"color:${SOFT};font-size:12.5px;margin-top:2px\">${esc(i.detail)}</div>` : ''}</td>\n</tr>`,\n    )\n    .join('');\n  const html = frame(\n    `<p style=\"margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:${SOFT}\">Morning order watch · ${esc(day)}</p>\n<h2 style=\"margin:0 0 14px;font-family:${SERIF};font-weight:500;font-size:22px\">${items.length ? `${items.length} package${items.length === 1 ? '' : 's'} need${items.length === 1 ? 's' : ''} a person` : 'Nothing needs a person today'}</h2>\n${summary ? `<p style=\"margin:0 0 14px;color:${SOFT};font-size:13px\">${summary.in_transit} in transit · ${summary.delivered} delivered · ${summary.windows_open} return windows open · ${summary.returns_in_progress} returns on their way</p>` : ''}\n${items.length ? `<table style=\"border-collapse:collapse;width:100%;font-size:14px\">${rows}</table>` : ''}`,\n    'Sent by the order watch in n8n. Each line says what to do; nothing here has been done for you.',\n  );\n  const text = [subject, '', ...items.map((i) => `${i.order}  ${KIND_LABEL[i.kind] ?? i.kind}: ${i.action}${i.detail ? ` (${i.detail})` : ''}`)].join('\\n');\n  return { subject, html, text };\n}\n\n// ---- this node\nreturn [{ json: returnReceivedEmail({ pkg: $('Apply the event').first().json.row }) }];\n"
+        "jsCode": "// ---- lib/emails.js (inlined by scripts/build-workflows.mjs; edit the file, not this node)\n// The three emails: the customer's return label, \"we've got your return\", and the staff digest.\n//\n// Plain inline-styled HTML that survives email clients, in Hearthwood's colours (paper #F1EEE8,\n// ink #1B1A17, ember #AD4524), with a plain-text part. Self-contained: inlined by\n// build-workflows.mjs and imported by the tests.\n\nconst esc = (s) => String(s ?? '').replace(/[&<>\"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' })[c]);\nconst INK = '#1B1A17';\nconst PAPER = '#F1EEE8';\nconst EMBER = '#AD4524';\nconst SOFT = '#6b665d';\nconst SERIF = \"Besley,'Iowan Old Style',Georgia,serif\";\nconst SANS = \"Archivo,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif\";\n\nfunction frame(inner, footer = 'Hearthwood Coffee · roasted in Phoenix, Arizona') {\n  return `<div style=\"background:${PAPER};padding:28px 0;font-family:${SANS};color:${INK}\">\n<div style=\"max-width:560px;margin:0 auto;background:#fff;border:1px solid #e2ddd2;border-radius:6px;overflow:hidden\">\n<div style=\"padding:22px 28px;border-bottom:1px solid #e2ddd2;font-family:${SERIF};font-size:20px;letter-spacing:.01em\">Hearthwood <span style=\"color:${EMBER}\">Coffee</span></div>\n<div style=\"padding:26px 28px 30px;font-size:15px;line-height:1.55\">${inner}</div>\n</div>\n<p style=\"max-width:560px;margin:14px auto 0;color:${SOFT};font-size:12px;text-align:center\">${esc(footer)}</p>\n</div>`;\n}\n\nconst longDate = (iso, timeZone) =>\n  new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(iso));\n\nfunction labelEmail({ pkg, deadline, label, items = [] }) {\n  const first = String(pkg.customer_name ?? '').split(' ')[0] || 'there';\n  const delivered = longDate(pkg.delivered_at, pkg.timezone);\n  const what = items.length ? items.map((i) => `${i.quantity > 1 ? i.quantity + ' × ' : ''}${i.title}`).join(', ') : 'your order';\n  const subject = `Return label for order ${pkg.order_name}: send it back by ${deadline.deadline_label}`;\n  const steps = [\n    'Put the items back in their bags or box, with anything that came with them.',\n    'Tape the label to the outside of the parcel, over any old labels.',\n    `Drop it at any post office or USPS blue box by the end of ${deadline.deadline_label}.`,\n  ];\n  const html = frame(`\n<p style=\"margin:0 0 14px\">Hi ${esc(first)},</p>\n<p style=\"margin:0 0 14px\">${esc(what)} arrived on ${esc(delivered)}${pkg.package_count > 1 ? ` (package ${esc(pkg.package_index)} of ${esc(pkg.package_count)})` : ''}. If anything isn't right, here is a prepaid return label.</p>\n<div style=\"margin:20px 0;padding:16px 18px;background:${PAPER};border-left:3px solid ${EMBER}\">\n<div style=\"font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:${SOFT}\">Return by</div>\n<div style=\"font-family:${SERIF};font-size:24px;margin-top:2px\">${esc(deadline.deadline_label)}</div>\n<div style=\"font-size:13px;color:${SOFT};margin-top:2px\">Order ${esc(pkg.order_name)} · USPS tracking ${esc(label.tracking_code)}</div>\n</div>\n<p style=\"margin:0 0 18px\"><a href=\"${esc(label.label_url)}\" style=\"display:inline-block;background:${INK};color:#fff;text-decoration:none;padding:11px 18px;border-radius:4px;font-weight:600\">Print the return label</a></p>\n<ol style=\"margin:0 0 18px;padding-left:20px\">${steps.map((s) => `<li style=\"margin:0 0 6px\">${esc(s)}</li>`).join('')}</ol>\n<p style=\"margin:0;color:${SOFT}\">No need to contact us. We'll email you when the carrier scans it, and refund you once it's back at the roastery.</p>`);\n  const text = [\n    `Hi ${first},`,\n    '',\n    `${what} arrived on ${delivered}. If anything isn't right, here is a prepaid return label.`,\n    '',\n    `Return by: ${deadline.deadline_label}`,\n    `Order ${pkg.order_name} · USPS tracking ${label.tracking_code}`,\n    `Label: ${label.label_url}`,\n    '',\n    ...steps.map((s, i) => `${i + 1}. ${s}`),\n    '',\n    \"No need to contact us. We'll email you when the carrier scans it, and refund you once it's back at the roastery.\",\n  ].join('\\n');\n  return { to: pkg.customer_email, subject, html, text };\n}\n\nfunction returnAcceptedEmail({ pkg }) {\n  const first = String(pkg.customer_name ?? '').split(' ')[0] || 'there';\n  const when = longDate(pkg.return_accepted_at, pkg.timezone);\n  const subject = `Your return for order ${pkg.order_name} is on its way`;\n  const html = frame(`\n<p style=\"margin:0 0 14px\">Hi ${esc(first)},</p>\n<p style=\"margin:0 0 14px\">USPS scanned your return for order ${esc(pkg.order_name)} on ${esc(when)}. We'll refund you once it reaches the roastery.</p>\n<p style=\"margin:0;color:${SOFT}\">Tracking ${esc(pkg.return_tracking)}</p>`);\n  const text = `Hi ${first},\\n\\nUSPS scanned your return for order ${pkg.order_name} on ${when}. We'll refund you once it reaches the roastery.\\n\\nTracking ${pkg.return_tracking}\\n`;\n  return { to: pkg.customer_email, subject, html, text };\n}\n\n// For staff, the moment a return reaches the roastery (the morning watch lists it again).\nfunction returnArrivedStaffEmail({ pkg }) {\n  const subject = `[Returns] ${pkg.order_name} is back at the roastery: inspect and refund`;\n  const late = pkg.return_status === 'received_late';\n  const html = frame(`\n<p style=\"margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:${SOFT}\">Return arrived</p>\n<h2 style=\"margin:0 0 12px;font-family:${SERIF};font-weight:500;font-size:22px\">${esc(pkg.order_name)} · ${esc(pkg.customer_name)}</h2>\n<p style=\"margin:0 0 10px\">${esc(JSON.parse(pkg.items || '[]').map((i) => `${i.quantity > 1 ? i.quantity + ' × ' : ''}${i.title}`).join(', ') || 'Items')}</p>\n<p style=\"margin:0\">${late ? `<b style=\"color:${EMBER}\">First scanned after the ${esc(pkg.deadline)} deadline.</b> Refund as a courtesy or offer store credit.` : 'Returned on time. Inspect it and refund in Shopify.'}</p>`, 'Sent by n8n when USPS delivered the return.');\n  const text = `${subject}\\n${late ? 'First scanned after the deadline.' : 'Returned on time.'}\\n`;\n  return { subject, html, text };\n}\n\nfunction returnReceivedEmail({ pkg }) {\n  const first = String(pkg.customer_name ?? '').split(' ')[0] || 'there';\n  const subject = `We've got your return for order ${pkg.order_name}`;\n  const html = frame(`\n<p style=\"margin:0 0 14px\">Hi ${esc(first)},</p>\n<p style=\"margin:0 0 14px\">Your return for order ${esc(pkg.order_name)} reached the roastery today. We'll check it and send your refund to the original payment method within two business days.</p>\n<p style=\"margin:0;color:${SOFT}\">Nothing else to do on your side.</p>`);\n  const text = `Hi ${first},\\n\\nYour return for order ${pkg.order_name} reached the roastery today. We'll check it and send your refund to the original payment method within two business days.\\n\\nNothing else to do on your side.\\n`;\n  return { to: pkg.customer_email, subject, html, text };\n}\n\nconst KIND_LABEL = {\n  exception: 'Delivery exception',\n  stuck: 'No scan for 72 hours',\n  not_handed_over: 'Never handed to the carrier',\n  late: 'Late against the promised date',\n  label_failed: 'Return label failed',\n  return_overdue: 'Return window closed, no scan',\n  late_return: 'Return accepted after the deadline',\n  return_stuck: 'Return not moving',\n  failed_run: 'A webhook run failed',\n  returned: 'Return arrived',\n};\n\nfunction staffDigest(items, { now, timeZone = 'America/Phoenix', summary = null }) {\n  const day = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(now));\n  const subject = items.length\n    ? `[Orders] ${day}: ${items.length} package${items.length === 1 ? '' : 's'} need${items.length === 1 ? 's' : ''} a person`\n    : `[Orders] ${day}: nothing needs a person`;\n  const rows = items\n    .map(\n      (i) => `<tr>\n<td style=\"padding:9px 10px 9px 0;border-top:1px solid #e2ddd2;vertical-align:top;white-space:nowrap;font-weight:600\">${esc(i.order)}</td>\n<td style=\"padding:9px 10px 9px 0;border-top:1px solid #e2ddd2;vertical-align:top;color:${i.kind === 'returned' ? '#56653F' : EMBER};white-space:nowrap\">${esc(KIND_LABEL[i.kind] ?? i.kind)}</td>\n<td style=\"padding:9px 0;border-top:1px solid #e2ddd2;vertical-align:top\">${esc(i.action)}${i.detail ? `<div style=\"color:${SOFT};font-size:12.5px;margin-top:2px\">${esc(i.detail)}</div>` : ''}</td>\n</tr>`,\n    )\n    .join('');\n  const html = frame(\n    `<p style=\"margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:${SOFT}\">Morning order watch · ${esc(day)}</p>\n<h2 style=\"margin:0 0 14px;font-family:${SERIF};font-weight:500;font-size:22px\">${items.length ? `${items.length} package${items.length === 1 ? '' : 's'} need${items.length === 1 ? 's' : ''} a person` : 'Nothing needs a person today'}</h2>\n${summary ? `<p style=\"margin:0 0 14px;color:${SOFT};font-size:13px\">${summary.in_transit} in transit · ${summary.delivered} delivered · ${summary.windows_open} return windows open · ${summary.returns_in_progress} returns on their way</p>` : ''}\n${items.length ? `<table style=\"border-collapse:collapse;width:100%;font-size:14px\">${rows}</table>` : ''}`,\n    'Sent by the order watch in n8n. Each line says what to do; nothing here has been done for you.',\n  );\n  const text = [subject, '', ...items.map((i) => `${i.order}  ${KIND_LABEL[i.kind] ?? i.kind}: ${i.action}${i.detail ? ` (${i.detail})` : ''}`)].join('\\n');\n  return { subject, html, text };\n}\n\n// ---- this node\nreturn [{ json: returnAcceptedEmail({ pkg: $('Apply the event').first().json.row }) }];\n"
       }
     },
     {
-      "id": "e4c58cc5-bac7-4363-a8f6-63d335bfe065",
-      "name": "Email the customer",
+      "id": "4ad930cf-31f3-4a31-a2b6-cbaa98bd55cb",
+      "name": "Email: return on its way",
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
       "position": [
@@ -584,12 +584,115 @@
       }
     },
     {
+      "id": "8b7816dc-ead2-41c0-a751-67e59fb89ccb",
+      "name": "Back at the roastery?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        5600,
+        120
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b2cc6473-5666-4eee-a2b4-d4ba78ae8c26",
+              "leftValue": "={{ $('Apply the event').first().json.action === 'return_received' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "92c1c9e7-586a-45ce-aee5-42d2640d9787",
+      "name": "Received email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5880,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// ---- lib/emails.js (inlined by scripts/build-workflows.mjs; edit the file, not this node)\n// The three emails: the customer's return label, \"we've got your return\", and the staff digest.\n//\n// Plain inline-styled HTML that survives email clients, in Hearthwood's colours (paper #F1EEE8,\n// ink #1B1A17, ember #AD4524), with a plain-text part. Self-contained: inlined by\n// build-workflows.mjs and imported by the tests.\n\nconst esc = (s) => String(s ?? '').replace(/[&<>\"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' })[c]);\nconst INK = '#1B1A17';\nconst PAPER = '#F1EEE8';\nconst EMBER = '#AD4524';\nconst SOFT = '#6b665d';\nconst SERIF = \"Besley,'Iowan Old Style',Georgia,serif\";\nconst SANS = \"Archivo,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif\";\n\nfunction frame(inner, footer = 'Hearthwood Coffee · roasted in Phoenix, Arizona') {\n  return `<div style=\"background:${PAPER};padding:28px 0;font-family:${SANS};color:${INK}\">\n<div style=\"max-width:560px;margin:0 auto;background:#fff;border:1px solid #e2ddd2;border-radius:6px;overflow:hidden\">\n<div style=\"padding:22px 28px;border-bottom:1px solid #e2ddd2;font-family:${SERIF};font-size:20px;letter-spacing:.01em\">Hearthwood <span style=\"color:${EMBER}\">Coffee</span></div>\n<div style=\"padding:26px 28px 30px;font-size:15px;line-height:1.55\">${inner}</div>\n</div>\n<p style=\"max-width:560px;margin:14px auto 0;color:${SOFT};font-size:12px;text-align:center\">${esc(footer)}</p>\n</div>`;\n}\n\nconst longDate = (iso, timeZone) =>\n  new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(iso));\n\nfunction labelEmail({ pkg, deadline, label, items = [] }) {\n  const first = String(pkg.customer_name ?? '').split(' ')[0] || 'there';\n  const delivered = longDate(pkg.delivered_at, pkg.timezone);\n  const what = items.length ? items.map((i) => `${i.quantity > 1 ? i.quantity + ' × ' : ''}${i.title}`).join(', ') : 'your order';\n  const subject = `Return label for order ${pkg.order_name}: send it back by ${deadline.deadline_label}`;\n  const steps = [\n    'Put the items back in their bags or box, with anything that came with them.',\n    'Tape the label to the outside of the parcel, over any old labels.',\n    `Drop it at any post office or USPS blue box by the end of ${deadline.deadline_label}.`,\n  ];\n  const html = frame(`\n<p style=\"margin:0 0 14px\">Hi ${esc(first)},</p>\n<p style=\"margin:0 0 14px\">${esc(what)} arrived on ${esc(delivered)}${pkg.package_count > 1 ? ` (package ${esc(pkg.package_index)} of ${esc(pkg.package_count)})` : ''}. If anything isn't right, here is a prepaid return label.</p>\n<div style=\"margin:20px 0;padding:16px 18px;background:${PAPER};border-left:3px solid ${EMBER}\">\n<div style=\"font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:${SOFT}\">Return by</div>\n<div style=\"font-family:${SERIF};font-size:24px;margin-top:2px\">${esc(deadline.deadline_label)}</div>\n<div style=\"font-size:13px;color:${SOFT};margin-top:2px\">Order ${esc(pkg.order_name)} · USPS tracking ${esc(label.tracking_code)}</div>\n</div>\n<p style=\"margin:0 0 18px\"><a href=\"${esc(label.label_url)}\" style=\"display:inline-block;background:${INK};color:#fff;text-decoration:none;padding:11px 18px;border-radius:4px;font-weight:600\">Print the return label</a></p>\n<ol style=\"margin:0 0 18px;padding-left:20px\">${steps.map((s) => `<li style=\"margin:0 0 6px\">${esc(s)}</li>`).join('')}</ol>\n<p style=\"margin:0;color:${SOFT}\">No need to contact us. We'll email you when the carrier scans it, and refund you once it's back at the roastery.</p>`);\n  const text = [\n    `Hi ${first},`,\n    '',\n    `${what} arrived on ${delivered}. If anything isn't right, here is a prepaid return label.`,\n    '',\n    `Return by: ${deadline.deadline_label}`,\n    `Order ${pkg.order_name} · USPS tracking ${label.tracking_code}`,\n    `Label: ${label.label_url}`,\n    '',\n    ...steps.map((s, i) => `${i + 1}. ${s}`),\n    '',\n    \"No need to contact us. We'll email you when the carrier scans it, and refund you once it's back at the roastery.\",\n  ].join('\\n');\n  return { to: pkg.customer_email, subject, html, text };\n}\n\nfunction returnAcceptedEmail({ pkg }) {\n  const first = String(pkg.customer_name ?? '').split(' ')[0] || 'there';\n  const when = longDate(pkg.return_accepted_at, pkg.timezone);\n  const subject = `Your return for order ${pkg.order_name} is on its way`;\n  const html = frame(`\n<p style=\"margin:0 0 14px\">Hi ${esc(first)},</p>\n<p style=\"margin:0 0 14px\">USPS scanned your return for order ${esc(pkg.order_name)} on ${esc(when)}. We'll refund you once it reaches the roastery.</p>\n<p style=\"margin:0;color:${SOFT}\">Tracking ${esc(pkg.return_tracking)}</p>`);\n  const text = `Hi ${first},\\n\\nUSPS scanned your return for order ${pkg.order_name} on ${when}. We'll refund you once it reaches the roastery.\\n\\nTracking ${pkg.return_tracking}\\n`;\n  return { to: pkg.customer_email, subject, html, text };\n}\n\n// For staff, the moment a return reaches the roastery (the morning watch lists it again).\nfunction returnArrivedStaffEmail({ pkg }) {\n  const subject = `[Returns] ${pkg.order_name} is back at the roastery: inspect and refund`;\n  const late = pkg.return_status === 'received_late';\n  const html = frame(`\n<p style=\"margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:${SOFT}\">Return arrived</p>\n<h2 style=\"margin:0 0 12px;font-family:${SERIF};font-weight:500;font-size:22px\">${esc(pkg.order_name)} · ${esc(pkg.customer_name)}</h2>\n<p style=\"margin:0 0 10px\">${esc(JSON.parse(pkg.items || '[]').map((i) => `${i.quantity > 1 ? i.quantity + ' × ' : ''}${i.title}`).join(', ') || 'Items')}</p>\n<p style=\"margin:0\">${late ? `<b style=\"color:${EMBER}\">First scanned after the ${esc(pkg.deadline)} deadline.</b> Refund as a courtesy or offer store credit.` : 'Returned on time. Inspect it and refund in Shopify.'}</p>`, 'Sent by n8n when USPS delivered the return.');\n  const text = `${subject}\\n${late ? 'First scanned after the deadline.' : 'Returned on time.'}\\n`;\n  return { subject, html, text };\n}\n\nfunction returnReceivedEmail({ pkg }) {\n  const first = String(pkg.customer_name ?? '').split(' ')[0] || 'there';\n  const subject = `We've got your return for order ${pkg.order_name}`;\n  const html = frame(`\n<p style=\"margin:0 0 14px\">Hi ${esc(first)},</p>\n<p style=\"margin:0 0 14px\">Your return for order ${esc(pkg.order_name)} reached the roastery today. We'll check it and send your refund to the original payment method within two business days.</p>\n<p style=\"margin:0;color:${SOFT}\">Nothing else to do on your side.</p>`);\n  const text = `Hi ${first},\\n\\nYour return for order ${pkg.order_name} reached the roastery today. We'll check it and send your refund to the original payment method within two business days.\\n\\nNothing else to do on your side.\\n`;\n  return { to: pkg.customer_email, subject, html, text };\n}\n\nconst KIND_LABEL = {\n  exception: 'Delivery exception',\n  stuck: 'No scan for 72 hours',\n  not_handed_over: 'Never handed to the carrier',\n  late: 'Late against the promised date',\n  label_failed: 'Return label failed',\n  return_overdue: 'Return window closed, no scan',\n  late_return: 'Return accepted after the deadline',\n  return_stuck: 'Return not moving',\n  failed_run: 'A webhook run failed',\n  returned: 'Return arrived',\n};\n\nfunction staffDigest(items, { now, timeZone = 'America/Phoenix', summary = null }) {\n  const day = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(now));\n  const subject = items.length\n    ? `[Orders] ${day}: ${items.length} package${items.length === 1 ? '' : 's'} need${items.length === 1 ? 's' : ''} a person`\n    : `[Orders] ${day}: nothing needs a person`;\n  const rows = items\n    .map(\n      (i) => `<tr>\n<td style=\"padding:9px 10px 9px 0;border-top:1px solid #e2ddd2;vertical-align:top;white-space:nowrap;font-weight:600\">${esc(i.order)}</td>\n<td style=\"padding:9px 10px 9px 0;border-top:1px solid #e2ddd2;vertical-align:top;color:${i.kind === 'returned' ? '#56653F' : EMBER};white-space:nowrap\">${esc(KIND_LABEL[i.kind] ?? i.kind)}</td>\n<td style=\"padding:9px 0;border-top:1px solid #e2ddd2;vertical-align:top\">${esc(i.action)}${i.detail ? `<div style=\"color:${SOFT};font-size:12.5px;margin-top:2px\">${esc(i.detail)}</div>` : ''}</td>\n</tr>`,\n    )\n    .join('');\n  const html = frame(\n    `<p style=\"margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:${SOFT}\">Morning order watch · ${esc(day)}</p>\n<h2 style=\"margin:0 0 14px;font-family:${SERIF};font-weight:500;font-size:22px\">${items.length ? `${items.length} package${items.length === 1 ? '' : 's'} need${items.length === 1 ? 's' : ''} a person` : 'Nothing needs a person today'}</h2>\n${summary ? `<p style=\"margin:0 0 14px;color:${SOFT};font-size:13px\">${summary.in_transit} in transit · ${summary.delivered} delivered · ${summary.windows_open} return windows open · ${summary.returns_in_progress} returns on their way</p>` : ''}\n${items.length ? `<table style=\"border-collapse:collapse;width:100%;font-size:14px\">${rows}</table>` : ''}`,\n    'Sent by the order watch in n8n. Each line says what to do; nothing here has been done for you.',\n  );\n  const text = [subject, '', ...items.map((i) => `${i.order}  ${KIND_LABEL[i.kind] ?? i.kind}: ${i.action}${i.detail ? ` (${i.detail})` : ''}`)].join('\\n');\n  return { subject, html, text };\n}\n\n// ---- this node\nreturn [{ json: returnReceivedEmail({ pkg: $('Apply the event').first().json.row }) }];\n"
+      }
+    },
+    {
+      "id": "24f8762d-825d-4d0e-ab5d-e66569e19672",
+      "name": "Email: return received",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        6160,
+        0
+      ],
+      "parameters": {
+        "fromEmail": "={{ $env.RETURNS_FROM }}",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "both",
+        "text": "={{ $json.text }}",
+        "html": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "27615940-45d8-4d75-a913-bfd1860dc4e1",
+      "name": "Staff email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6440,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// ---- lib/emails.js (inlined by scripts/build-workflows.mjs; edit the file, not this node)\n// The three emails: the customer's return label, \"we've got your return\", and the staff digest.\n//\n// Plain inline-styled HTML that survives email clients, in Hearthwood's colours (paper #F1EEE8,\n// ink #1B1A17, ember #AD4524), with a plain-text part. Self-contained: inlined by\n// build-workflows.mjs and imported by the tests.\n\nconst esc = (s) => String(s ?? '').replace(/[&<>\"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' })[c]);\nconst INK = '#1B1A17';\nconst PAPER = '#F1EEE8';\nconst EMBER = '#AD4524';\nconst SOFT = '#6b665d';\nconst SERIF = \"Besley,'Iowan Old Style',Georgia,serif\";\nconst SANS = \"Archivo,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif\";\n\nfunction frame(inner, footer = 'Hearthwood Coffee · roasted in Phoenix, Arizona') {\n  return `<div style=\"background:${PAPER};padding:28px 0;font-family:${SANS};color:${INK}\">\n<div style=\"max-width:560px;margin:0 auto;background:#fff;border:1px solid #e2ddd2;border-radius:6px;overflow:hidden\">\n<div style=\"padding:22px 28px;border-bottom:1px solid #e2ddd2;font-family:${SERIF};font-size:20px;letter-spacing:.01em\">Hearthwood <span style=\"color:${EMBER}\">Coffee</span></div>\n<div style=\"padding:26px 28px 30px;font-size:15px;line-height:1.55\">${inner}</div>\n</div>\n<p style=\"max-width:560px;margin:14px auto 0;color:${SOFT};font-size:12px;text-align:center\">${esc(footer)}</p>\n</div>`;\n}\n\nconst longDate = (iso, timeZone) =>\n  new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(iso));\n\nfunction labelEmail({ pkg, deadline, label, items = [] }) {\n  const first = String(pkg.customer_name ?? '').split(' ')[0] || 'there';\n  const delivered = longDate(pkg.delivered_at, pkg.timezone);\n  const what = items.length ? items.map((i) => `${i.quantity > 1 ? i.quantity + ' × ' : ''}${i.title}`).join(', ') : 'your order';\n  const subject = `Return label for order ${pkg.order_name}: send it back by ${deadline.deadline_label}`;\n  const steps = [\n    'Put the items back in their bags or box, with anything that came with them.',\n    'Tape the label to the outside of the parcel, over any old labels.',\n    `Drop it at any post office or USPS blue box by the end of ${deadline.deadline_label}.`,\n  ];\n  const html = frame(`\n<p style=\"margin:0 0 14px\">Hi ${esc(first)},</p>\n<p style=\"margin:0 0 14px\">${esc(what)} arrived on ${esc(delivered)}${pkg.package_count > 1 ? ` (package ${esc(pkg.package_index)} of ${esc(pkg.package_count)})` : ''}. If anything isn't right, here is a prepaid return label.</p>\n<div style=\"margin:20px 0;padding:16px 18px;background:${PAPER};border-left:3px solid ${EMBER}\">\n<div style=\"font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:${SOFT}\">Return by</div>\n<div style=\"font-family:${SERIF};font-size:24px;margin-top:2px\">${esc(deadline.deadline_label)}</div>\n<div style=\"font-size:13px;color:${SOFT};margin-top:2px\">Order ${esc(pkg.order_name)} · USPS tracking ${esc(label.tracking_code)}</div>\n</div>\n<p style=\"margin:0 0 18px\"><a href=\"${esc(label.label_url)}\" style=\"display:inline-block;background:${INK};color:#fff;text-decoration:none;padding:11px 18px;border-radius:4px;font-weight:600\">Print the return label</a></p>\n<ol style=\"margin:0 0 18px;padding-left:20px\">${steps.map((s) => `<li style=\"margin:0 0 6px\">${esc(s)}</li>`).join('')}</ol>\n<p style=\"margin:0;color:${SOFT}\">No need to contact us. We'll email you when the carrier scans it, and refund you once it's back at the roastery.</p>`);\n  const text = [\n    `Hi ${first},`,\n    '',\n    `${what} arrived on ${delivered}. If anything isn't right, here is a prepaid return label.`,\n    '',\n    `Return by: ${deadline.deadline_label}`,\n    `Order ${pkg.order_name} · USPS tracking ${label.tracking_code}`,\n    `Label: ${label.label_url}`,\n    '',\n    ...steps.map((s, i) => `${i + 1}. ${s}`),\n    '',\n    \"No need to contact us. We'll email you when the carrier scans it, and refund you once it's back at the roastery.\",\n  ].join('\\n');\n  return { to: pkg.customer_email, subject, html, text };\n}\n\nfunction returnAcceptedEmail({ pkg }) {\n  const first = String(pkg.customer_name ?? '').split(' ')[0] || 'there';\n  const when = longDate(pkg.return_accepted_at, pkg.timezone);\n  const subject = `Your return for order ${pkg.order_name} is on its way`;\n  const html = frame(`\n<p style=\"margin:0 0 14px\">Hi ${esc(first)},</p>\n<p style=\"margin:0 0 14px\">USPS scanned your return for order ${esc(pkg.order_name)} on ${esc(when)}. We'll refund you once it reaches the roastery.</p>\n<p style=\"margin:0;color:${SOFT}\">Tracking ${esc(pkg.return_tracking)}</p>`);\n  const text = `Hi ${first},\\n\\nUSPS scanned your return for order ${pkg.order_name} on ${when}. We'll refund you once it reaches the roastery.\\n\\nTracking ${pkg.return_tracking}\\n`;\n  return { to: pkg.customer_email, subject, html, text };\n}\n\n// For staff, the moment a return reaches the roastery (the morning watch lists it again).\nfunction returnArrivedStaffEmail({ pkg }) {\n  const subject = `[Returns] ${pkg.order_name} is back at the roastery: inspect and refund`;\n  const late = pkg.return_status === 'received_late';\n  const html = frame(`\n<p style=\"margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:${SOFT}\">Return arrived</p>\n<h2 style=\"margin:0 0 12px;font-family:${SERIF};font-weight:500;font-size:22px\">${esc(pkg.order_name)} · ${esc(pkg.customer_name)}</h2>\n<p style=\"margin:0 0 10px\">${esc(JSON.parse(pkg.items || '[]').map((i) => `${i.quantity > 1 ? i.quantity + ' × ' : ''}${i.title}`).join(', ') || 'Items')}</p>\n<p style=\"margin:0\">${late ? `<b style=\"color:${EMBER}\">First scanned after the ${esc(pkg.deadline)} deadline.</b> Refund as a courtesy or offer store credit.` : 'Returned on time. Inspect it and refund in Shopify.'}</p>`, 'Sent by n8n when USPS delivered the return.');\n  const text = `${subject}\\n${late ? 'First scanned after the deadline.' : 'Returned on time.'}\\n`;\n  return { subject, html, text };\n}\n\nfunction returnReceivedEmail({ pkg }) {\n  const first = String(pkg.customer_name ?? '').split(' ')[0] || 'there';\n  const subject = `We've got your return for order ${pkg.order_name}`;\n  const html = frame(`\n<p style=\"margin:0 0 14px\">Hi ${esc(first)},</p>\n<p style=\"margin:0 0 14px\">Your return for order ${esc(pkg.order_name)} reached the roastery today. We'll check it and send your refund to the original payment method within two business days.</p>\n<p style=\"margin:0;color:${SOFT}\">Nothing else to do on your side.</p>`);\n  const text = `Hi ${first},\\n\\nYour return for order ${pkg.order_name} reached the roastery today. We'll check it and send your refund to the original payment method within two business days.\\n\\nNothing else to do on your side.\\n`;\n  return { to: pkg.customer_email, subject, html, text };\n}\n\nconst KIND_LABEL = {\n  exception: 'Delivery exception',\n  stuck: 'No scan for 72 hours',\n  not_handed_over: 'Never handed to the carrier',\n  late: 'Late against the promised date',\n  label_failed: 'Return label failed',\n  return_overdue: 'Return window closed, no scan',\n  late_return: 'Return accepted after the deadline',\n  return_stuck: 'Return not moving',\n  failed_run: 'A webhook run failed',\n  returned: 'Return arrived',\n};\n\nfunction staffDigest(items, { now, timeZone = 'America/Phoenix', summary = null }) {\n  const day = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(now));\n  const subject = items.length\n    ? `[Orders] ${day}: ${items.length} package${items.length === 1 ? '' : 's'} need${items.length === 1 ? 's' : ''} a person`\n    : `[Orders] ${day}: nothing needs a person`;\n  const rows = items\n    .map(\n      (i) => `<tr>\n<td style=\"padding:9px 10px 9px 0;border-top:1px solid #e2ddd2;vertical-align:top;white-space:nowrap;font-weight:600\">${esc(i.order)}</td>\n<td style=\"padding:9px 10px 9px 0;border-top:1px solid #e2ddd2;vertical-align:top;color:${i.kind === 'returned' ? '#56653F' : EMBER};white-space:nowrap\">${esc(KIND_LABEL[i.kind] ?? i.kind)}</td>\n<td style=\"padding:9px 0;border-top:1px solid #e2ddd2;vertical-align:top\">${esc(i.action)}${i.detail ? `<div style=\"color:${SOFT};font-size:12.5px;margin-top:2px\">${esc(i.detail)}</div>` : ''}</td>\n</tr>`,\n    )\n    .join('');\n  const html = frame(\n    `<p style=\"margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:${SOFT}\">Morning order watch · ${esc(day)}</p>\n<h2 style=\"margin:0 0 14px;font-family:${SERIF};font-weight:500;font-size:22px\">${items.length ? `${items.length} package${items.length === 1 ? '' : 's'} need${items.length === 1 ? 's' : ''} a person` : 'Nothing needs a person today'}</h2>\n${summary ? `<p style=\"margin:0 0 14px;color:${SOFT};font-size:13px\">${summary.in_transit} in transit · ${summary.delivered} delivered · ${summary.windows_open} return windows open · ${summary.returns_in_progress} returns on their way</p>` : ''}\n${items.length ? `<table style=\"border-collapse:collapse;width:100%;font-size:14px\">${rows}</table>` : ''}`,\n    'Sent by the order watch in n8n. Each line says what to do; nothing here has been done for you.',\n  );\n  const text = [subject, '', ...items.map((i) => `${i.order}  ${KIND_LABEL[i.kind] ?? i.kind}: ${i.action}${i.detail ? ` (${i.detail})` : ''}`)].join('\\n');\n  return { subject, html, text };\n}\n\n// ---- this node\nreturn [{ json: returnArrivedStaffEmail({ pkg: $('Apply the event').first().json.row }) }];\n"
+      }
+    },
+    {
+      "id": "cb9f71d9-9471-43c1-af63-6106ad48bba3",
+      "name": "Email the staff",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        6720,
+        0
+      ],
+      "parameters": {
+        "fromEmail": "={{ $env.RETURNS_FROM }}",
+        "toEmail": "={{ $env.RETURNS_STAFF_TO }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "both",
+        "text": "={{ $json.text }}",
+        "html": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
       "id": "8f1be784-6794-4849-a97b-50e24edbf89a",
       "name": "Mark the delivery done",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        5600,
+        7000,
         120
       ],
       "parameters": {
@@ -655,7 +758,7 @@
         -280
       ],
       "parameters": {
-        "content": "## Tracker update\nEasyPost `tracker.updated` → claim the event id → find the package (outbound or return label) → apply it only if its newest scan is newer than what is stored (retries and late deliveries change nothing). The write is compare-and-set on `rev`: if another update got there first, read again.\n\nDelivered → **Send return label**. Return delivered to the roastery → email the customer.",
+        "content": "## Tracker update\nEasyPost `tracker.updated` → claim the event id → find the package (outbound or return label) → apply it only if its newest scan is newer than what is stored (retries and late deliveries change nothing). The write is compare-and-set on `rev`: if another update got there first, read again.\n\nDelivered → **Send return label**. First return scan → email the customer. Return back at the roastery → email the customer and the staff.",
         "width": 760,
         "height": 190,
         "color": 7
@@ -867,7 +970,7 @@
         ],
         [
           {
-            "node": "Return back at the roastery?",
+            "node": "Return scanned?",
             "type": "main",
             "index": 0
           }
@@ -889,18 +992,58 @@
       "main": [
         [
           {
-            "node": "Return back at the roastery?",
+            "node": "Return scanned?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Return back at the roastery?": {
+    "Return scanned?": {
       "main": [
         [
           {
-            "node": "Return received email",
+            "node": "On its way email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Back at the roastery?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On its way email": {
+      "main": [
+        [
+          {
+            "node": "Email: return on its way",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email: return on its way": {
+      "main": [
+        [
+          {
+            "node": "Back at the roastery?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Back at the roastery?": {
+      "main": [
+        [
+          {
+            "node": "Received email",
             "type": "main",
             "index": 0
           }
@@ -914,18 +1057,40 @@
         ]
       ]
     },
-    "Return received email": {
+    "Received email": {
       "main": [
         [
           {
-            "node": "Email the customer",
+            "node": "Email: return received",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Email the customer": {
+    "Email: return received": {
+      "main": [
+        [
+          {
+            "node": "Staff email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Staff email": {
+      "main": [
+        [
+          {
+            "node": "Email the staff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email the staff": {
       "main": [
         [
           {

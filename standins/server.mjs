@@ -2,6 +2,7 @@
 //
 //   POST /shopify/admin/api/2026-10/graphql.json   the one order query the workflows send, answered
 //                                                 from data/orders.json (Admin GraphQL shape)
+//   POST /easypost/v2/trackers                     start tracking a package (EasyPost shape)
 //   POST /easypost/v2/shipments                    create a return shipment (EasyPost shape)
 //   POST /easypost/v2/shipments/:id/buy            buy its label: tracking code and label URL
 //   GET  /labels/:id                               the printable label
@@ -9,8 +10,9 @@
 //   POST /_timeline, GET /timeline.json, GET /     the simulation's order timeline page
 //   GET  /_stats, POST /_reset
 //
-// Labels fail with EasyPost's address error when the return-from street has no house number, the
-// way a real label API rejects an address it can't verify.
+// Labels fail with EasyPost's address error when the customer's street has no house number, the
+// way a real label API rejects an address it can't verify. As EasyPost does for is_return, the label
+// swaps the shipment's addresses: printed from the customer (to_address) to the store (from_address).
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,7 +26,7 @@ const orders = JSON.parse(fs.readFileSync(path.join(root, 'data/orders.json'), '
 
 let state;
 function reset() {
-  state = { fixed: new Set(), shipments: new Map(), labels: [], lookups: 0, labelErrors: 0, timeline: null };
+  state = { fixed: new Set(), shipments: new Map(), labels: [], trackers: new Map(), lookups: 0, labelErrors: 0, timeline: null };
 }
 reset();
 
@@ -73,8 +75,9 @@ function easypostError(status, code, message) {
 function createShipment(body) {
   const s = body?.shipment;
   if (!s?.to_address || !s?.from_address || !s?.parcel) return easypostError(422, 'PARAMETER.REQUIRED', 'to_address, from_address and parcel are required');
-  if (!/\d/.test(String(s.from_address.street1 ?? ''))) {
-    return easypostError(422, 'ADDRESS.VERIFY.FAILURE', `Address not found: "${s.from_address.street1}" has no house number`);
+  const customer = s.is_return ? s.to_address : s.from_address;
+  if (!/\d/.test(String(customer.street1 ?? ''))) {
+    return easypostError(422, 'ADDRESS.VERIFY.FAILURE', `Address not found: "${customer.street1}" has no house number`);
   }
   const id = 'shp_' + crypto.randomBytes(8).toString('hex');
   const shipment = {
@@ -100,16 +103,19 @@ function buyShipment(id, body) {
   s.selected_rate = rate;
   s.tracking_code = tracking;
   s.postage_label = { label_url: `http://localhost:${PORT}/labels/${id}`, label_file_type: 'text/html' };
-  state.labels.push({ shipment: id, reference: s.reference, tracking_code: tracking, created_at: new Date().toISOString() });
+  const printedTo = s.is_return ? s.from_address : s.to_address;
+  state.labels.push({ shipment: id, reference: s.reference, tracking_code: tracking, printed_from: (s.is_return ? s.to_address : s.from_address).name, printed_to: printedTo.name, created_at: new Date().toISOString() });
   return { status: 200, body: s };
 }
 
 function labelPage(id) {
   const s = state.shipments.get(id);
   if (!s?.postage_label) return null;
-  const a = s.from_address;
-  const b = s.to_address;
-  const bars = Array.from(s.tracking_code).map((c, i) => `<i style="width:${(Number(c) % 3) + 1}px;margin-right:${(i % 2) + 1}px"></i>`).join('');
+  // A return label is printed the other way round from the shipment's addresses.
+  const a = s.is_return ? s.to_address : s.from_address;
+  const b = s.is_return ? s.from_address : s.to_address;
+  const digits = Array.from(s.tracking_code + s.tracking_code.split('').reverse().join('') + s.tracking_code);
+  const bars = digits.map((c, i) => `<i style="width:${(Number(c) % 3) + 1}px;margin-right:${((Number(c) + i) % 3) + 1}px"></i>`).join('');
   return `<!doctype html><html><head><meta charset="utf-8"><title>Return label ${s.tracking_code}</title><style>
 body{margin:0;background:#e8e6e1;font:14px/1.35 Helvetica,Arial,sans-serif;display:flex;justify-content:center;padding:32px}
 .l{width:400px;background:#fff;border:2px solid #111;padding:16px}.big{font-size:44px;font-weight:800;line-height:1}
@@ -145,7 +151,16 @@ const server = http.createServer(async (req, res) => {
     const p = url.pathname;
     if (req.method === 'GET' && (p === '/' || p === '/timeline')) return send(200, fs.readFileSync(path.join(here, 'timeline.html')), 'text/html; charset=utf-8');
     if (p === '/timeline.json') return send(200, state.timeline ?? {});
-    if (p === '/_stats') return send(200, { lookups: state.lookups, labels: state.labels, label_errors: state.labelErrors, fixed: [...state.fixed] });
+    if (p === '/_stats') return send(200, { lookups: state.lookups, trackers: state.trackers.size, labels: state.labels, label_errors: state.labelErrors, fixed: [...state.fixed] });
+    if (p === '/easypost/v2/trackers' && req.method === 'POST') {
+      const b = (await readBody(req)) ?? {};
+      const code = b.tracker?.tracking_code;
+      if (!code) return send(422, { error: { code: 'PARAMETER.REQUIRED', message: 'tracker.tracking_code is required' } });
+      const existing = state.trackers.get(code);
+      const t = existing ?? { id: 'trk_' + crypto.randomBytes(8).toString('hex'), object: 'Tracker', tracking_code: code, carrier: b.tracker.carrier ?? 'USPS', status: 'pre_transit', created_at: new Date().toISOString() };
+      state.trackers.set(code, t);
+      return send(existing ? 200 : 201, t);
+    }
     if (p === '/_reset' && req.method === 'POST') return reset(), send(200, { ok: true });
     if (p === '/_fixed' && req.method === 'POST') {
       const b = (await readBody(req)) ?? {};

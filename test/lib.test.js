@@ -6,7 +6,7 @@ import { returnDeadline, localDate, endOfDay, localTimeToUtc, USPS_CLOSED } from
 import { zoneFor } from '../lib/zones.js';
 import { applyTrackerEvent, newestScan } from '../lib/tracking.js';
 import { watchItems, watchSummary } from '../lib/watch.js';
-import { labelEmail, returnReceivedEmail, staffDigest } from '../lib/emails.js';
+import { labelEmail, returnReceivedEmail, returnAcceptedEmail, returnArrivedStaffEmail, staffDigest } from '../lib/emails.js';
 
 const csv = fs
   .readFileSync(new URL('../data/deadlines-checked.csv', import.meta.url), 'utf8')
@@ -57,6 +57,9 @@ test('deadline: ends at local midnight, and refuses years the holiday table does
   assert.equal(localTimeToUtc('2026-12-19', '18:40', 'America/Los_Angeles'), '2026-12-20T02:40:00.000Z');
   assert.equal(localDate('2026-12-20T02:40:00Z', 'America/Los_Angeles'), '2026-12-19');
   assert.throws(() => returnDeadline('2029-03-01T12:00:00Z', 'America/Chicago'), /holiday table covers 2026 and 2027/);
+  assert.throws(() => returnDeadline('2025-12-18T20:00:00Z', 'America/Chicago'), /add 2025/, 'Christmas 2025 is not in the table');
+  assert.throws(() => returnDeadline('2027-12-24T18:00:00Z', 'America/New_York'), /add 2028/, 'Dec 31, 2027 is closed, so the deadline reaches 2028');
+  assert.equal(returnDeadline('2027-12-23T18:00:00Z', 'America/New_York').deadline, '2027-12-30');
   assert.throws(() => returnDeadline('2026-03-01T12:00:00Z', ''), /timezone/);
 });
 
@@ -65,7 +68,11 @@ test('zones: state, with the split states that matter', () => {
   assert.equal(zoneFor({ provinceCode: 'TX', zip: '79902' }), 'America/Denver');
   assert.equal(zoneFor({ provinceCode: 'TX', zip: '78704' }), 'America/Chicago');
   assert.equal(zoneFor({ provinceCode: 'FL', zip: '32501' }), 'America/Chicago');
-  assert.equal(zoneFor({ provinceCode: 'TN', zip: '37902' }), 'America/New_York');
+  assert.equal(zoneFor({ provinceCode: 'TN', zip: '37902' }), 'America/New_York', 'Knoxville');
+  assert.equal(zoneFor({ provinceCode: 'TN', zip: '37206' }), 'America/Chicago', 'Nashville');
+  assert.equal(zoneFor({ provinceCode: 'TN', zip: '37402' }), 'America/New_York', 'Chattanooga');
+  assert.equal(zoneFor({ provinceCode: 'KY', zip: '42701' }), 'America/New_York', 'Elizabethtown');
+  assert.equal(zoneFor({ provinceCode: 'KY', zip: '42001' }), 'America/Chicago', 'Paducah');
   assert.equal(zoneFor({ province_code: 'HI', zip: '96814' }), 'Pacific/Honolulu');
   assert.throws(() => zoneFor({ provinceCode: 'ON', countryCode: 'CA' }), /country/);
 });
@@ -125,20 +132,21 @@ test('watch: stuck, exception, late, overdue return, late return, arrivals', () 
     [
       { order_name: '#1010', package_id: 'a', status: 'in_transit', shipped_at: '2026-12-14T17:00:00Z', last_scan_at: '2026-12-16T14:12:00Z', promised_by: '2026-12-21', promised_ends_at: '2026-12-22T04:59:59Z' },
       { order_name: '#1009', package_id: 'b', status: 'failure', shipped_at: '2026-12-14T17:00:00Z', last_scan_at: '2026-12-21T21:20:00Z', exception_at: '2026-12-21T21:20:00Z', last_message: 'insufficient address' },
-      { order_name: '#1002', package_id: 'c', status: 'delivered', delivered_at: 'x', shipped_at: 'x', return_status: 'requested', deadline: '2026-12-21', deadline_ends_at: '2026-12-22T05:59:59Z' },
+      { order_name: '#1002', package_id: 'c', status: 'delivered', delivered_at: 'x', shipped_at: 'x', label_url: 'l', return_requested_at: '2026-12-19T15:00:00Z', deadline: '2026-12-21', deadline_ends_at: '2026-12-22T05:59:59Z' },
       { order_name: '#1004', package_id: 'd', status: 'delivered', delivered_at: 'x', shipped_at: 'x', return_status: 'label_sent', deadline: '2026-12-21', deadline_ends_at: '2026-12-22T05:59:59Z' },
       { order_name: '#1003', package_id: 'e', status: 'delivered', delivered_at: 'x', shipped_at: 'x', return_status: 'received', returned_at: '2026-12-22T10:00:00Z' },
-      { order_name: '#1020', package_id: 'f', status: 'delivered', delivered_at: 'x', shipped_at: 'x', return_status: 'accepted_late', return_accepted_at: '2026-12-22T09:00:00Z', deadline: '2026-12-21' },
+      { order_name: '#1020', package_id: 'f', status: 'delivered', delivered_at: 'x', shipped_at: 'x', return_status: 'accepted_late', return_accepted_at: '2026-12-22T09:00:00Z', return_last_event_at: '2026-12-22T09:00:00Z', deadline: '2026-12-21' },
+      { order_name: '#1026', package_id: 'g', status: 'delivered', delivered_at: 'x', shipped_at: 'x', return_status: 'accepted', return_accepted_at: '2026-12-18T09:00:00Z', return_last_event_at: '2026-12-18T20:00:00Z' },
     ],
-    { now, since: '2026-12-21T14:00:00Z', deadLetters: [{ order: '#1012', error: 'HTTP 422', createdAt: '2026-12-20T00:00:00Z' }] },
+    { now, since: '2026-12-21T14:00:00Z', deadLetters: [{ order: '#1012', node: 'Send return label', error: 'HTTP 422', createdAt: '2026-12-20T00:00:00Z' }, { order: '(unknown)', node: 'Look up the order', workflow: 'Returns · Fulfillment created', error: 'timeout' }] },
   );
   assert.deepEqual(
     items.map((i) => `${i.order} ${i.kind}`),
-    ['#1009 exception', '#1010 stuck', '#1010 late', '#1012 label_failed', '#1002 return_overdue', '#1020 late_return', '#1003 returned'],
+    ['#1009 exception', '#1010 stuck', '#1010 late', '#1012 label_failed', '(unknown) failed_run', '#1002 return_overdue', '#1026 return_stuck', '#1020 late_return', '#1003 returned'],
   );
   assert.equal(items.find((i) => i.kind === 'stuck').since, '2026-12-19T14:12:00.000Z');
   assert.ok(!items.some((i) => i.order === '#1004'), 'an unused label is not a to-do');
-  assert.deepEqual(watchSummary([{ delivered_at: 'x', return_status: 'label_sent', deadline_ends_at: '2026-12-26T00:00:00Z' }, {}], { now }), { packages: 2, in_transit: 1, delivered: 1, windows_open: 1, returns_in_progress: 0 });
+  assert.deepEqual(watchSummary([{ delivered_at: 'x', label_url: 'l', deadline_ends_at: '2026-12-26T00:00:00Z' }, {}], { now }), { packages: 2, in_transit: 1, delivered: 1, windows_open: 1, returns_in_progress: 0 });
 });
 
 test('emails: the label email states the exact deadline and the tracking number', () => {
@@ -149,5 +157,7 @@ test('emails: the label email states the exact deadline and the tracking number'
   assert.match(e.text, /arrived on Friday, December 18/);
   assert.match(e.html, /No need to contact us/);
   assert.match(returnReceivedEmail({ pkg: p }).subject, /#1002/);
+  assert.equal(returnAcceptedEmail({ pkg: { ...p, return_accepted_at: '2026-12-21T22:10:00Z', return_tracking: '9202' } }).subject, 'Your return for order #1002 is on its way');
+  assert.match(returnArrivedStaffEmail({ pkg: { ...p, items: '[]', return_status: 'received_late', deadline: '2026-12-26' } }).html, /after the 2026-12-26 deadline/);
   assert.match(staffDigest([], { now: '2026-12-22T14:00:00Z' }).subject, /nothing needs a person/);
 });

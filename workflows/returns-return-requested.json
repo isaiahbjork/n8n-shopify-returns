@@ -133,12 +133,25 @@
       }
     },
     {
+      "id": "e188b33e-7ed9-4419-a498-017609ad77a6",
+      "name": "Which packages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        120
+      ],
+      "parameters": {
+        "jsCode": "\n// One item per package in the return. Field names follow the returns/request payload this was built\n// against; check them against one real delivery before relying on them (see the README).\nconst r = $('Webhook').first().json.body;\nconst ids = [...new Set((r.return_line_items ?? []).map((l) => l.fulfillment_line_item?.fulfillment_id).filter(Boolean))];\nif (!ids.length) throw new Error('return request ' + r.id + ' names no fulfillment');\nreturn ids.map((id) => ({ json: { package_id: 'gid://shopify/Fulfillment/' + id, requested_at: r.created_at } }));"
+      }
+    },
+    {
       "id": "37e19a47-19dc-43af-ad47-3ccc5caea4d8",
       "name": "The package",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        1400,
+        1680,
         120
       ],
       "parameters": {
@@ -155,7 +168,7 @@
             {
               "keyName": "package_id",
               "condition": "eq",
-              "keyValue": "={{ 'gid://shopify/Fulfillment/' + $('Webhook').first().json.body.return_line_items[0].fulfillment_line_item.fulfillment_id }}"
+              "keyValue": "={{ $json.package_id }}"
             }
           ]
         },
@@ -172,11 +185,11 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1680,
+        1960,
         120
       ],
       "parameters": {
-        "jsCode": "\n// The customer asked to return it (Shopify returns/request). From now on, no carrier scan by the\n// deadline is something staff should look at; an unused label otherwise needs nothing.\nconst p = $input.first().json;\nif (p.id === undefined) throw new Error('no package for this return request');\nconst status = p.return_status === 'label_sent' || !p.return_status ? 'requested' : p.return_status;\nreturn [{ json: { id: p.id, return_status: status, return_requested_at: p.return_requested_at || $('Webhook').first().json.body.created_at } }];"
+        "jsCode": "\n// Only return_requested_at: the return status itself is written by the tracker workflow alone.\nconst out = [];\n$input.all().forEach((item, n) => {\n  const p = item.json;\n  if (p.id === undefined) throw new Error('no package ' + $('Which packages').all()[n]?.json.package_id + ' for this return request');\n  out.push({ json: { id: p.id, return_requested_at: p.return_requested_at || $('Which packages').all()[n].json.requested_at } });\n});\nreturn out;"
       }
     },
     {
@@ -185,7 +198,7 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        1960,
+        2240,
         120
       ],
       "parameters": {
@@ -209,21 +222,10 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "return_status": "={{ $json.return_status }}",
             "return_requested_at": "={{ $json.return_requested_at }}"
           },
           "matchingColumns": [],
           "schema": [
-            {
-              "id": "return_status",
-              "displayName": "return_status",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
             {
               "id": "return_requested_at",
               "displayName": "return_requested_at",
@@ -247,7 +249,7 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        2240,
+        2520,
         120
       ],
       "parameters": {
@@ -357,6 +359,17 @@
       ]
     },
     "Accepted": {
+      "main": [
+        [
+          {
+            "node": "Which packages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Which packages": {
       "main": [
         [
           {

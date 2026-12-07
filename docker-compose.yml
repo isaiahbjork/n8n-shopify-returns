@@ -22,7 +22,7 @@ services:
       N8N_SECURE_COOKIE: "false"
       NODE_FUNCTION_ALLOW_BUILTIN: crypto
       SHOPIFY_ADMIN_BASE: http://host.docker.internal:45710/shopify/admin/api/2026-10
-      LABELS_BASE: http://host.docker.internal:45710/easypost
+      EASYPOST_BASE: http://host.docker.internal:45710/easypost
       RETURNS_FROM: Hearthwood Coffee <returns@example.com>
       RETURNS_STAFF_TO: orders@example.com
       KIT_ALERT_TO: orders@example.com
