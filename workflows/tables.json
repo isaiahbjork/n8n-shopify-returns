@@ -1,0 +1,136 @@
+{
+  "ret_packages": [
+    {
+      "name": "package_id",
+      "type": "string"
+    },
+    {
+      "name": "order_id",
+      "type": "string"
+    },
+    {
+      "name": "order_name",
+      "type": "string"
+    },
+    {
+      "name": "package_index",
+      "type": "number"
+    },
+    {
+      "name": "package_count",
+      "type": "number"
+    },
+    {
+      "name": "customer_name",
+      "type": "string"
+    },
+    {
+      "name": "customer_email",
+      "type": "string"
+    },
+    {
+      "name": "ship_city",
+      "type": "string"
+    },
+    {
+      "name": "ship_state",
+      "type": "string"
+    },
+    {
+      "name": "ship_zip",
+      "type": "string"
+    },
+    {
+      "name": "timezone",
+      "type": "string"
+    },
+    {
+      "name": "items",
+      "type": "string"
+    },
+    {
+      "name": "tracking_code",
+      "type": "string"
+    },
+    {
+      "name": "carrier",
+      "type": "string"
+    },
+    {
+      "name": "shipped_at",
+      "type": "string"
+    },
+    {
+      "name": "promised_by",
+      "type": "string"
+    },
+    {
+      "name": "promised_ends_at",
+      "type": "string"
+    },
+    {
+      "name": "status",
+      "type": "string"
+    },
+    {
+      "name": "last_event_at",
+      "type": "string"
+    },
+    {
+      "name": "last_scan_at",
+      "type": "string"
+    },
+    {
+      "name": "last_message",
+      "type": "string"
+    },
+    {
+      "name": "est_delivery_date",
+      "type": "string"
+    },
+    {
+      "name": "exception_at",
+      "type": "string"
+    },
+    {
+      "name": "delivered_at",
+      "type": "string"
+    },
+    {
+      "name": "deadline",
+      "type": "string"
+    },
+    {
+      "name": "deadline_ends_at",
+      "type": "string"
+    },
+    {
+      "name": "label_url",
+      "type": "string"
+    },
+    {
+      "name": "return_tracking",
+      "type": "string"
+    },
+    {
+      "name": "return_status",
+      "type": "string"
+    },
+    {
+      "name": "return_requested_at",
+      "type": "string"
+    },
+    {
+      "name": "return_last_event_at",
+      "type": "string"
+    },
+    {
+      "name": "return_accepted_at",
+      "type": "string"
+    },
+    {
+      "name": "returned_at",
+      "type": "string"
+    }
+  ]
+}

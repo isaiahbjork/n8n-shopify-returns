@@ -101,7 +101,12 @@ test('tracking: delivery sends the label once; a return scan after the deadline 
   assert.equal(d.action, 'send_return_label');
   assert.equal(d.update.delivered_at, '2026-12-18T20:05:00Z');
   const again = applyTrackerEvent(pkg({ delivered_at: '2026-12-18T20:05:00Z', last_event_at: '2026-12-18T20:05:00Z' }), ev('9400', 'delivered', '2026-12-18T20:06:00Z'));
-  assert.equal(again.action, null, 'already delivered: no second label');
+  assert.equal(again.action, 'send_return_label', 'delivered with no label yet: the label is still owed');
+  const done = applyTrackerEvent(pkg({ delivered_at: 'x', label_url: 'https://l', last_event_at: '2026-12-18T20:05:00Z' }), ev('9400', 'delivered', '2026-12-18T20:05:00Z'));
+  assert.equal(done.action, null, 'label already sent: nothing to do');
+  const replayed = applyTrackerEvent(pkg({ delivered_at: 'x', last_event_at: '2026-12-18T20:05:00Z' }), ev('9400', 'delivered', '2026-12-18T20:05:00Z'));
+  assert.equal(replayed.stale, true);
+  assert.equal(replayed.action, 'send_return_label', 'a replay after a failed label still sends it');
   const base = pkg({ delivered_at: 'x', return_status: 'requested', deadline_ends_at: '2026-12-27T05:59:59.999Z', return_last_event_at: null });
   const late = applyTrackerEvent(base, ev('9405', 'in_transit', '2026-12-28T15:00:00Z'));
   assert.equal(late.update.return_status, 'accepted_late');
