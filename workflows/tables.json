@@ -131,6 +131,10 @@
     {
       "name": "returned_at",
       "type": "string"
+    },
+    {
+      "name": "rev",
+      "type": "string"
     }
   ]
 }

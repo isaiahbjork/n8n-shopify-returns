@@ -33,7 +33,7 @@ const PLACES = [
   ['Seattle', 'WA', '98103', '3410 Fremont Ave N', 3], ['Honolulu', 'HI', '96814', '1450 Ala Moana Blvd', 5],
   ['Austin', 'TX', '78704', '1600 S Congress Ave', 3], ['Phoenix', 'AZ', '85004', '702 N 1st St', 1],
   ['Miami', 'FL', '33139', '1424 Alton Rd', 5], ['Boston', 'MA', '02130', '3710 Washington St', 5],
-  ['Minneapolis', 'MN', '55408', '3001 Hennepin Ave', 4], ['Knoxville', 'TN', '37902', 'Market Square', 4],
+  ['Minneapolis', 'MN', '55408', '3001 Hennepin Ave', 4], ['Knoxville', 'TN', '37902', '24 Market Square', 4],
   ['San Diego', 'CA', '92104', '3015 University Ave', 2], ['Portland', 'OR', '97214', '1028 SE Water Ave', 3],
   ['Salt Lake City', 'UT', '84102', '1050 E 900 S', 2], ['Tucson', 'AZ', '85719', '2526 E 6th St', 1],
   ['Albuquerque', 'NM', '87102', '414 Central Ave SE', 2], ['Dallas', 'TX', '75201', '1920 McKinney Ave', 3],

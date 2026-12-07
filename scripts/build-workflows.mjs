@@ -210,11 +210,6 @@ const ORDER_QUERY = `query Order($id: ID!) {
   }
 }`;
 
-const PKG_COLS = JSON.parse(fs.readFileSync(path.join(root, 'workflows/tables.json'), 'utf8')).ret_packages.map((c) => c.name);
-// Writes every column from $json.row (the full row after a change), so nothing is half-updated.
-const fullRow = (expr = '$json.row') =>
-  Object.fromEntries(PKG_COLS.filter((c) => c !== 'package_id').map((c) => [c, `={{ ${expr}.${c} ?? '' }}`]).map(([c, v]) => (['package_index', 'package_count'].includes(c) ? [c, `={{ ${expr}.${c} ?? 1 }}`] : [c, v])));
-
 // A webhook that claims its delivery through the kit, answers 200 either way, and goes on only for a
 // new delivery. Returns [nodes, edges, name of the first node after the answer].
 function claimedWebhook(pathName, keyConfig, scope) {
@@ -325,33 +320,55 @@ function tracker() {
       script(
         ['lib/tracking.js'],
         `
+// Runs again (up to 5 times) when another delivery changed the package between our read and write.
+if ($runIndex > 4) throw new Error('package kept changing while this update was applied; gave up after 5 tries');
 const event = $('Webhook').first().json.body;
 const rows = [...$('Package by tracking number').all(), ...$('Package by return tracking').all()].map((i) => i.json).filter((r) => r.id !== undefined);
 if (!rows.length) throw new Error('no package has tracking number ' + event.result?.tracking_code);
 const pkg = rows[0];
 const r = applyTrackerEvent(pkg, event);
-return [{ json: { row_id: pkg.id, row: { ...pkg, ...r.update }, stale: r.stale, side: r.side, action: r.action, note: r.note } }];`,
+// Only the fields this event changes, plus rev: the write succeeds only if rev is still what we read.
+return [{ json: { row_id: pkg.id, rev: pkg.rev || '', write: { ...r.update, rev: event.id }, row: { ...pkg, ...r.update }, stale: r.stale, side: r.side, action: r.action, note: r.note } }];`,
       ),
       [7, 0.6],
     ),
     ifTrue('Newer than what we have?', '={{ !$json.stale }}', [8, 0.6]),
-    dtUpdate('Save the scan', 'ret_packages', [['id', 'eq', "={{ $('Apply the event').first().json.row_id }}"]], fullRow("$('Apply the event').first().json.row"), [9, 0]),
-    ifTrue('Return label owed?', "={{ $('Apply the event').first().json.action === 'send_return_label' }}", [10, 0.6]),
-    setJson('Label input', "={{ JSON.stringify({ package: $('Apply the event').first().json.row, execution_id: String($execution.id) }) }}", [11, 0]),
-    callSub('Send return label', WF.label, [12, 0]),
-    ifTrue('Return back at the roastery?', "={{ $('Apply the event').first().json.action === 'return_received' }}", [13, 0.6]),
-    code('Return received email', script(['lib/emails.js'], `return [{ json: returnReceivedEmail({ pkg: $('Apply the event').first().json.row }) }];`), [14, 0]),
+    setJson('Fields to write', '={{ JSON.stringify($json.write) }}', [9, -0.2]),
+    ifTrue('First write?', "={{ $('Apply the event').first().json.rev === '' }}", [10, -0.2]),
+    node(
+      'Save if still unwritten',
+      'n8n-nodes-base.dataTable',
+      1.1,
+      { resource: 'row', operation: 'update', dataTableId: tableRef('ret_packages'), matchType: 'allConditions', filters: filters([['id', 'eq', "={{ $('Apply the event').first().json.row_id }}"], ['rev', 'isEmpty', '']]), columns: { mappingMode: 'autoMapInputData', value: {}, matchingColumns: [], schema: [] }, options: {} },
+      [11, -0.7],
+      { alwaysOutputData: true },
+    ),
+    node(
+      'Save if unchanged since read',
+      'n8n-nodes-base.dataTable',
+      1.1,
+      { resource: 'row', operation: 'update', dataTableId: tableRef('ret_packages'), matchType: 'allConditions', filters: filters([['id', 'eq', "={{ $('Apply the event').first().json.row_id }}"], ['rev', 'eq', "={{ $('Apply the event').first().json.rev }}"]]), columns: { mappingMode: 'autoMapInputData', value: {}, matchingColumns: [], schema: [] }, options: {} },
+      [11, 0.3],
+      { alwaysOutputData: true },
+    ),
+    ifTrue('Written?', '={{ $json.id !== undefined }}', [12, -0.2]),
+    node('Changed underneath: read again', 'n8n-nodes-base.wait', 1.1, { resume: 'timeInterval', amount: 0.3, unit: 'seconds' }, [13, -1.2], { webhookId: uuid() }),
+    ifTrue('Return label owed?', "={{ $('Apply the event').first().json.action === 'send_return_label' }}", [14, 0.6]),
+    setJson('Label input', "={{ JSON.stringify({ package: $('Apply the event').first().json.row, execution_id: String($execution.id) }) }}", [15, 0]),
+    callSub('Send return label', WF.label, [16, 0]),
+    ifTrue('Return back at the roastery?', "={{ $('Apply the event').first().json.action === 'return_received' }}", [17, 0.6]),
+    code('Return received email', script(['lib/emails.js'], `return [{ json: returnReceivedEmail({ pkg: $('Apply the event').first().json.row }) }];`), [18, 0]),
     node(
       'Email the customer',
       'n8n-nodes-base.emailSend',
       2.1,
       { fromEmail: '={{ $env.RETURNS_FROM }}', toEmail: '={{ $json.to }}', subject: '={{ $json.subject }}', emailFormat: 'both', text: '={{ $json.text }}', html: '={{ $json.html }}', options: { appendAttribution: false } },
-      [15, 0],
+      [19, 0],
     ),
-    markDone([16, 0.6], "={{ JSON.stringify({ action: $('Apply the event').first().json.action, stale: $('Apply the event').first().json.stale, note: $('Apply the event').first().json.note }) }}"),
+    markDone([20, 0.6], "={{ JSON.stringify({ action: $('Apply the event').first().json.action, stale: $('Apply the event').first().json.stale, note: $('Apply the event').first().json.note }) }}"),
     sticky(
       `## Tracker update
-EasyPost \`tracker.updated\` → claim the event id → find the package (outbound or return label) → apply it only if its newest scan is newer than what is stored (retries and late deliveries change nothing).
+EasyPost \`tracker.updated\` → claim the event id → find the package (outbound or return label) → apply it only if its newest scan is newer than what is stored (retries and late deliveries change nothing). The write is compare-and-set on \`rev\`: if another update got there first, read again.
 
 Delivered → **Send return label**. Return delivered to the roastery → email the customer.`,
       [7, -1.4],
@@ -365,9 +382,16 @@ Delivered → **Send return label**. Return delivered to the roastery → email 
     ['Package by tracking number', 'Package by return tracking'],
     ['Package by return tracking', 'Apply the event'],
     ['Apply the event', 'Newer than what we have?'],
-    ['Newer than what we have?', 'Save the scan', 0],
+    ['Newer than what we have?', 'Fields to write', 0],
     ['Newer than what we have?', 'Return label owed?', 1],
-    ['Save the scan', 'Return label owed?'],
+    ['Fields to write', 'First write?'],
+    ['First write?', 'Save if still unwritten', 0],
+    ['First write?', 'Save if unchanged since read', 1],
+    ['Save if still unwritten', 'Written?'],
+    ['Save if unchanged since read', 'Written?'],
+    ['Written?', 'Return label owed?', 0],
+    ['Written?', 'Changed underneath: read again', 1],
+    ['Changed underneath: read again', 'Package by tracking number'],
     ['Return label owed?', 'Label input', 0],
     ['Return label owed?', 'Return back at the roastery?', 1],
     ['Label input', 'Send return label'],
@@ -555,9 +579,14 @@ const packages = rows('All packages');
 // A failed label's dead letter holds the tracker event; its tracking number names the package.
 const deadLetters = rows('Open dead letters').map((d) => {
   let code = '';
-  try { code = JSON.parse(d.payload || '{}').result?.tracking_code ?? ''; } catch {}
+  let since = d.createdAt;
+  try {
+    const result = JSON.parse(d.payload || '{}').result ?? {};
+    code = result.tracking_code ?? '';
+    since = result.tracking_details?.at(-1)?.datetime ?? since;
+  } catch {}
   const p = packages.find((x) => x.tracking_code === code);
-  return { ...d, order: p?.order_name ?? '(unknown)', package_id: p?.package_id ?? '' };
+  return { ...d, since, order: p?.order_name ?? '(unknown)', package_id: p?.package_id ?? '' };
 });
 const items = watchItems(packages, { now, since: new Date(now - 24 * 3600 * 1000).toISOString(), deadLetters });
 const summary = watchSummary(packages, { now });

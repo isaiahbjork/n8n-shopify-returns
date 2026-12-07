@@ -211,7 +211,7 @@
         120
       ],
       "parameters": {
-        "jsCode": "// ---- lib/tracking.js (inlined by scripts/build-workflows.mjs; edit the file, not this node)\n// Carrier tracker events (EasyPost's `tracker.updated` shape) applied to one package row.\n//\n// Every event carries the tracker's full history, so the newest scan in it is what counts. Events\n// arrive twice and out of order; one whose newest scan is not newer than what the package already\n// has is stale and changes nothing. A return label's tracker drives the return side of the same row.\n//\n// Self-contained: inlined into Code nodes by build-workflows.mjs and imported by the tests.\n\nconst OUTBOUND = ['pre_transit', 'in_transit', 'out_for_delivery', 'delivered', 'available_for_pickup', 'return_to_sender', 'failure', 'error', 'cancelled', 'unknown'];\n\nfunction newestScan(tracker) {\n  const details = [...(tracker?.tracking_details ?? [])].filter((d) => d?.datetime);\n  if (!details.length) return null;\n  return details.sort((a, b) => Date.parse(a.datetime) - Date.parse(b.datetime)).at(-1);\n}\n\n// pkg: the ret_packages row. event: { id, description, result: tracker }.\n// Returns { stale, side, update, action, note }. action is one of:\n//   'send_return_label'  the outbound parcel was just delivered\n//   'return_accepted'    the customer's return got its first carrier scan\n//   'return_received'    the return reached the roastery\n//   null                 nothing beyond recording the scan\nfunction applyTrackerEvent(pkg, event) {\n  const tracker = event?.result;\n  if (!tracker?.tracking_code) throw new Error('tracker event without result.tracking_code');\n  const side = tracker.tracking_code === pkg.return_tracking ? 'return' : tracker.tracking_code === pkg.tracking_code ? 'outbound' : null;\n  if (!side) throw new Error(`tracking code ${tracker.tracking_code} belongs to neither side of package ${pkg.package_id}`);\n  const scan = newestScan(tracker);\n  if (!scan) return { stale: true, side, update: {}, action: null, note: 'no scans yet' };\n  const lastField = side === 'outbound' ? 'last_event_at' : 'return_last_event_at';\n  const last = pkg[lastField] ? Date.parse(pkg[lastField]) : -Infinity;\n  // Delivered but no label yet (the label step failed and this is its replay): try the label again.\n  // The label step claims its own key, so this can never send a second label.\n  const labelOwed = side === 'outbound' && pkg.delivered_at && !pkg.label_url;\n  if (Date.parse(scan.datetime) <= last) {\n    return { stale: true, side, update: {}, action: labelOwed ? 'send_return_label' : null, note: `older than ${pkg[lastField]}` };\n  }\n  const status = OUTBOUND.includes(tracker.status) ? tracker.status : 'unknown';\n  if (side === 'outbound') {\n    const update = { status, [lastField]: scan.datetime, last_scan_at: scan.datetime, last_message: scan.message ?? '' };\n    if (tracker.est_delivery_date) update.est_delivery_date = tracker.est_delivery_date;\n    let action = labelOwed ? 'send_return_label' : null;\n    if (status === 'delivered' && !pkg.delivered_at) update.delivered_at = scan.datetime;\n    if (status === 'delivered' && !pkg.label_url) action = 'send_return_label';\n    if (status === 'failure' || status === 'return_to_sender' || status === 'error') update.exception_at = pkg.exception_at || scan.datetime;\n    return { stale: false, side, update, action, note: `${status}: ${scan.message ?? ''}`.trim() };\n  }\n  // Return side.\n  const update = { return_status: pkg.return_status, [lastField]: scan.datetime };\n  let action = null;\n  const firstScan = !pkg.return_accepted_at && ['in_transit', 'out_for_delivery', 'delivered'].includes(status);\n  if (firstScan) {\n    update.return_accepted_at = scan.datetime;\n    const late = pkg.deadline_ends_at && Date.parse(scan.datetime) > Date.parse(pkg.deadline_ends_at);\n    update.return_status = late ? 'accepted_late' : 'accepted';\n    action = 'return_accepted';\n  }\n  if (status === 'delivered' && !pkg.returned_at) {\n    update.returned_at = scan.datetime;\n    update.return_status = (update.return_status || pkg.return_status) === 'accepted_late' ? 'received_late' : 'received';\n    action = 'return_received';\n  }\n  return { stale: false, side, update, action, note: `return ${status}: ${scan.message ?? ''}`.trim() };\n}\n\n// ---- this node\nconst event = $('Webhook').first().json.body;\nconst rows = [...$('Package by tracking number').all(), ...$('Package by return tracking').all()].map((i) => i.json).filter((r) => r.id !== undefined);\nif (!rows.length) throw new Error('no package has tracking number ' + event.result?.tracking_code);\nconst pkg = rows[0];\nconst r = applyTrackerEvent(pkg, event);\nreturn [{ json: { row_id: pkg.id, row: { ...pkg, ...r.update }, stale: r.stale, side: r.side, action: r.action, note: r.note } }];\n"
+        "jsCode": "// ---- lib/tracking.js (inlined by scripts/build-workflows.mjs; edit the file, not this node)\n// Carrier tracker events (EasyPost's `tracker.updated` shape) applied to one package row.\n//\n// Every event carries the tracker's full history, so the newest scan in it is what counts. Events\n// arrive twice and out of order; one whose newest scan is not newer than what the package already\n// has is stale and changes nothing. A return label's tracker drives the return side of the same row.\n//\n// Self-contained: inlined into Code nodes by build-workflows.mjs and imported by the tests.\n\nconst OUTBOUND = ['pre_transit', 'in_transit', 'out_for_delivery', 'delivered', 'available_for_pickup', 'return_to_sender', 'failure', 'error', 'cancelled', 'unknown'];\n\nfunction newestScan(tracker) {\n  const details = [...(tracker?.tracking_details ?? [])].filter((d) => d?.datetime);\n  if (!details.length) return null;\n  return details.sort((a, b) => Date.parse(a.datetime) - Date.parse(b.datetime)).at(-1);\n}\n\n// pkg: the ret_packages row. event: { id, description, result: tracker }.\n// Returns { stale, side, update, action, note }. action is one of:\n//   'send_return_label'  the outbound parcel was just delivered\n//   'return_accepted'    the customer's return got its first carrier scan\n//   'return_received'    the return reached the roastery\n//   null                 nothing beyond recording the scan\nfunction applyTrackerEvent(pkg, event) {\n  const tracker = event?.result;\n  if (!tracker?.tracking_code) throw new Error('tracker event without result.tracking_code');\n  const side = tracker.tracking_code === pkg.return_tracking ? 'return' : tracker.tracking_code === pkg.tracking_code ? 'outbound' : null;\n  if (!side) throw new Error(`tracking code ${tracker.tracking_code} belongs to neither side of package ${pkg.package_id}`);\n  const scan = newestScan(tracker);\n  if (!scan) return { stale: true, side, update: {}, action: null, note: 'no scans yet' };\n  const lastField = side === 'outbound' ? 'last_event_at' : 'return_last_event_at';\n  const last = pkg[lastField] ? Date.parse(pkg[lastField]) : -Infinity;\n  // Delivered but no label yet (the label step failed and this is its replay): try the label again.\n  // The label step claims its own key, so this can never send a second label.\n  const labelOwed = side === 'outbound' && pkg.delivered_at && !pkg.label_url;\n  if (Date.parse(scan.datetime) <= last) {\n    return { stale: true, side, update: {}, action: labelOwed ? 'send_return_label' : null, note: `older than ${pkg[lastField]}` };\n  }\n  const status = OUTBOUND.includes(tracker.status) ? tracker.status : 'unknown';\n  if (side === 'outbound') {\n    const update = { status, [lastField]: scan.datetime, last_scan_at: scan.datetime, last_message: scan.message ?? '' };\n    if (tracker.est_delivery_date) update.est_delivery_date = tracker.est_delivery_date;\n    let action = labelOwed ? 'send_return_label' : null;\n    if (status === 'delivered' && !pkg.delivered_at) update.delivered_at = scan.datetime;\n    if (status === 'delivered' && !pkg.label_url) action = 'send_return_label';\n    if (status === 'failure' || status === 'return_to_sender' || status === 'error') update.exception_at = pkg.exception_at || scan.datetime;\n    return { stale: false, side, update, action, note: `${status}: ${scan.message ?? ''}`.trim() };\n  }\n  // Return side.\n  const update = { return_status: pkg.return_status, [lastField]: scan.datetime };\n  let action = null;\n  const firstScan = !pkg.return_accepted_at && ['in_transit', 'out_for_delivery', 'delivered'].includes(status);\n  if (firstScan) {\n    update.return_accepted_at = scan.datetime;\n    const late = pkg.deadline_ends_at && Date.parse(scan.datetime) > Date.parse(pkg.deadline_ends_at);\n    update.return_status = late ? 'accepted_late' : 'accepted';\n    action = 'return_accepted';\n  }\n  if (status === 'delivered' && !pkg.returned_at) {\n    update.returned_at = scan.datetime;\n    update.return_status = (update.return_status || pkg.return_status) === 'accepted_late' ? 'received_late' : 'received';\n    action = 'return_received';\n  }\n  return { stale: false, side, update, action, note: `return ${status}: ${scan.message ?? ''}`.trim() };\n}\n\n// ---- this node\n// Runs again (up to 5 times) when another delivery changed the package between our read and write.\nif ($runIndex > 4) throw new Error('package kept changing while this update was applied; gave up after 5 tries');\nconst event = $('Webhook').first().json.body;\nconst rows = [...$('Package by tracking number').all(), ...$('Package by return tracking').all()].map((i) => i.json).filter((r) => r.id !== undefined);\nif (!rows.length) throw new Error('no package has tracking number ' + event.result?.tracking_code);\nconst pkg = rows[0];\nconst r = applyTrackerEvent(pkg, event);\n// Only the fields this event changes, plus rev: the write succeeds only if rev is still what we read.\nreturn [{ json: { row_id: pkg.id, rev: pkg.rev || '', write: { ...r.update, rev: event.id }, row: { ...pkg, ...r.update }, stale: r.stale, side: r.side, action: r.action, note: r.note } }];\n"
       }
     },
     {
@@ -250,13 +250,63 @@
       }
     },
     {
-      "id": "ab0ba022-4ce8-4bc7-ac17-af54bb855b31",
-      "name": "Save the scan",
+      "id": "58601cad-7571-4f49-a513-17681d4ad7d3",
+      "name": "Fields to write",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2520,
+        -40
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify($json.write) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "942f8e06-0b35-45ee-a000-19e2975996c8",
+      "name": "First write?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2800,
+        -40
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7ab2b52b-9e35-4388-a5a7-29c7fc4072f7",
+              "leftValue": "={{ $('Apply the event').first().json.rev === '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "dbfdaa0a-c4c8-4478-a85a-b2670fe4f826",
+      "name": "Save if still unwritten",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        2520,
-        0
+        3080,
+        -140
       ],
       "parameters": {
         "resource": "row",
@@ -273,373 +323,116 @@
               "keyName": "id",
               "condition": "eq",
               "keyValue": "={{ $('Apply the event').first().json.row_id }}"
+            },
+            {
+              "keyName": "rev",
+              "condition": "isEmpty",
+              "keyValue": ""
             }
           ]
         },
         "columns": {
-          "mappingMode": "defineBelow",
-          "value": {
-            "order_id": "={{ $('Apply the event').first().json.row.order_id ?? '' }}",
-            "order_name": "={{ $('Apply the event').first().json.row.order_name ?? '' }}",
-            "package_index": "={{ $('Apply the event').first().json.row.package_index ?? 1 }}",
-            "package_count": "={{ $('Apply the event').first().json.row.package_count ?? 1 }}",
-            "customer_name": "={{ $('Apply the event').first().json.row.customer_name ?? '' }}",
-            "customer_email": "={{ $('Apply the event').first().json.row.customer_email ?? '' }}",
-            "ship_city": "={{ $('Apply the event').first().json.row.ship_city ?? '' }}",
-            "ship_state": "={{ $('Apply the event').first().json.row.ship_state ?? '' }}",
-            "ship_zip": "={{ $('Apply the event').first().json.row.ship_zip ?? '' }}",
-            "timezone": "={{ $('Apply the event').first().json.row.timezone ?? '' }}",
-            "items": "={{ $('Apply the event').first().json.row.items ?? '' }}",
-            "tracking_code": "={{ $('Apply the event').first().json.row.tracking_code ?? '' }}",
-            "carrier": "={{ $('Apply the event').first().json.row.carrier ?? '' }}",
-            "shipped_at": "={{ $('Apply the event').first().json.row.shipped_at ?? '' }}",
-            "promised_by": "={{ $('Apply the event').first().json.row.promised_by ?? '' }}",
-            "promised_ends_at": "={{ $('Apply the event').first().json.row.promised_ends_at ?? '' }}",
-            "status": "={{ $('Apply the event').first().json.row.status ?? '' }}",
-            "last_event_at": "={{ $('Apply the event').first().json.row.last_event_at ?? '' }}",
-            "last_scan_at": "={{ $('Apply the event').first().json.row.last_scan_at ?? '' }}",
-            "last_message": "={{ $('Apply the event').first().json.row.last_message ?? '' }}",
-            "est_delivery_date": "={{ $('Apply the event').first().json.row.est_delivery_date ?? '' }}",
-            "exception_at": "={{ $('Apply the event').first().json.row.exception_at ?? '' }}",
-            "delivered_at": "={{ $('Apply the event').first().json.row.delivered_at ?? '' }}",
-            "deadline": "={{ $('Apply the event').first().json.row.deadline ?? '' }}",
-            "deadline_ends_at": "={{ $('Apply the event').first().json.row.deadline_ends_at ?? '' }}",
-            "label_url": "={{ $('Apply the event').first().json.row.label_url ?? '' }}",
-            "return_tracking": "={{ $('Apply the event').first().json.row.return_tracking ?? '' }}",
-            "return_status": "={{ $('Apply the event').first().json.row.return_status ?? '' }}",
-            "return_requested_at": "={{ $('Apply the event').first().json.row.return_requested_at ?? '' }}",
-            "return_last_event_at": "={{ $('Apply the event').first().json.row.return_last_event_at ?? '' }}",
-            "return_accepted_at": "={{ $('Apply the event').first().json.row.return_accepted_at ?? '' }}",
-            "returned_at": "={{ $('Apply the event').first().json.row.returned_at ?? '' }}"
-          },
+          "mappingMode": "autoMapInputData",
+          "value": {},
           "matchingColumns": [],
-          "schema": [
-            {
-              "id": "order_id",
-              "displayName": "order_id",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "order_name",
-              "displayName": "order_name",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "package_index",
-              "displayName": "package_index",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "number",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "package_count",
-              "displayName": "package_count",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "number",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "customer_name",
-              "displayName": "customer_name",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "customer_email",
-              "displayName": "customer_email",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "ship_city",
-              "displayName": "ship_city",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "ship_state",
-              "displayName": "ship_state",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "ship_zip",
-              "displayName": "ship_zip",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "timezone",
-              "displayName": "timezone",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "items",
-              "displayName": "items",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "tracking_code",
-              "displayName": "tracking_code",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "carrier",
-              "displayName": "carrier",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "shipped_at",
-              "displayName": "shipped_at",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "promised_by",
-              "displayName": "promised_by",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "promised_ends_at",
-              "displayName": "promised_ends_at",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "status",
-              "displayName": "status",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "last_event_at",
-              "displayName": "last_event_at",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "last_scan_at",
-              "displayName": "last_scan_at",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "last_message",
-              "displayName": "last_message",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "est_delivery_date",
-              "displayName": "est_delivery_date",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "exception_at",
-              "displayName": "exception_at",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "delivered_at",
-              "displayName": "delivered_at",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "deadline",
-              "displayName": "deadline",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "deadline_ends_at",
-              "displayName": "deadline_ends_at",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "label_url",
-              "displayName": "label_url",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "return_tracking",
-              "displayName": "return_tracking",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "return_status",
-              "displayName": "return_status",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "return_requested_at",
-              "displayName": "return_requested_at",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "return_last_event_at",
-              "displayName": "return_last_event_at",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "return_accepted_at",
-              "displayName": "return_accepted_at",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            },
-            {
-              "id": "returned_at",
-              "displayName": "returned_at",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "readOnly": false,
-              "removed": false
-            }
-          ],
-          "attemptToConvertTypes": false,
-          "convertFieldsToString": false
+          "schema": []
         },
         "options": {}
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "c63dd849-bab2-4486-a96e-3278c573a468",
+      "name": "Save if unchanged since read",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3080,
+        60
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "ret_packages"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Apply the event').first().json.row_id }}"
+            },
+            {
+              "keyName": "rev",
+              "condition": "eq",
+              "keyValue": "={{ $('Apply the event').first().json.rev }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "3bebd370-0ed4-4cb0-ada4-1d630b8ab312",
+      "name": "Written?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3360,
+        -40
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "376d3ba0-723c-43d6-a2ef-34b4983d8ef9",
+              "leftValue": "={{ $json.id !== undefined }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
       }
+    },
+    {
+      "id": "46ca9107-f7ff-4f0e-aa08-5b2d1f3944d5",
+      "name": "Changed underneath: read again",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3640,
+        -240
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 0.3,
+        "unit": "seconds"
+      },
+      "webhookId": "8050f584-088d-4fff-ade0-dbf507061118"
     },
     {
       "id": "c89d82b8-e466-46f8-a614-758739fba709",
@@ -647,7 +440,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2800,
+        3920,
         120
       ],
       "parameters": {
@@ -682,7 +475,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        3080,
+        4200,
         0
       ],
       "parameters": {
@@ -697,7 +490,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        3360,
+        4480,
         0
       ],
       "parameters": {
@@ -727,7 +520,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3640,
+        4760,
         120
       ],
       "parameters": {
@@ -762,7 +555,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3920,
+        5040,
         0
       ],
       "parameters": {
@@ -775,7 +568,7 @@
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
       "position": [
-        4200,
+        5320,
         0
       ],
       "parameters": {
@@ -796,7 +589,7 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        4480,
+        5600,
         120
       ],
       "parameters": {
@@ -862,7 +655,7 @@
         -280
       ],
       "parameters": {
-        "content": "## Tracker update\nEasyPost `tracker.updated` → claim the event id → find the package (outbound or return label) → apply it only if its newest scan is newer than what is stored (retries and late deliveries change nothing).\n\nDelivered → **Send return label**. Return delivered to the roastery → email the customer.",
+        "content": "## Tracker update\nEasyPost `tracker.updated` → claim the event id → find the package (outbound or return label) → apply it only if its newest scan is newer than what is stored (retries and late deliveries change nothing). The write is compare-and-set on `rev`: if another update got there first, read again.\n\nDelivered → **Send return label**. Return delivered to the roastery → email the customer.",
         "width": 760,
         "height": 190,
         "color": 7
@@ -969,7 +762,7 @@
       "main": [
         [
           {
-            "node": "Save the scan",
+            "node": "Fields to write",
             "type": "main",
             "index": 0
           }
@@ -983,11 +776,80 @@
         ]
       ]
     },
-    "Save the scan": {
+    "Fields to write": {
+      "main": [
+        [
+          {
+            "node": "First write?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "First write?": {
+      "main": [
+        [
+          {
+            "node": "Save if still unwritten",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save if unchanged since read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save if still unwritten": {
+      "main": [
+        [
+          {
+            "node": "Written?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save if unchanged since read": {
+      "main": [
+        [
+          {
+            "node": "Written?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Written?": {
       "main": [
         [
           {
             "node": "Return label owed?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Changed underneath: read again",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Changed underneath: read again": {
+      "main": [
+        [
+          {
+            "node": "Package by tracking number",
             "type": "main",
             "index": 0
           }
