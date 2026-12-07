@@ -58,11 +58,12 @@ const tracker = await exportWorkflow('Returns · Tracker update', (rd, body) => 
     outcome: seen(rd)?.duplicate ? 'duplicate delivery, blocked' : a ? (a.stale ? 'older than what was stored, ignored' : a.note) : 'failed',
     action: a?.action ?? null,
     rereads: (rd['Changed underneath: read again'] ?? []).length,
+    waited_for_package: (rd['Not saved yet: wait 5 s'] ?? []).length,
   };
 });
 const fulfillment = await exportWorkflow('Returns · Fulfillment created', (rd, body) => ({
   fulfillment: body?.name,
-  outcome: seen(rd)?.duplicate ? 'duplicate delivery, blocked' : first(rd, 'Look up the order')?.row?.order_name ? 'package saved' : 'failed',
+  outcome: seen(rd)?.duplicate ? 'duplicate delivery, blocked' : first(rd, 'Look up the order, start tracking')?.row?.order_name ? 'package saved' : 'failed',
 }));
 const requests = await exportWorkflow('Returns · Return requested', (rd, body) => ({ order_id: body?.order_id, outcome: seen(rd)?.duplicate ? 'duplicate delivery, blocked' : first(rd, 'Mark it requested')?.return_status ?? 'failed' }));
 const watch = await exportWorkflow('Returns · Morning watch', (rd, body) => {
@@ -80,7 +81,7 @@ const summary = {
   exported_at: new Date().toISOString(),
   n8n: '3.4.4',
   note: 'Real executions from a local n8n run of scripts/simulate.mjs (simulated clock, Dec 14 2026 to Jan 4 2027). Per-node times are n8n\'s own executionTime; an Execute Workflow node\'s time includes its sub-workflow.',
-  tracker_update: { runs: tracker.length, outcomes: count(tracker, (r) => (r.action ? 'action: ' + r.action : r.outcome.startsWith('duplicate') || r.outcome.startsWith('older') || r.outcome === 'failed' ? r.outcome : 'scan saved')), rereads_after_a_concurrent_write: tracker.reduce((n, r) => n + r.rereads, 0) },
+  tracker_update: { runs: tracker.length, outcomes: count(tracker, (r) => (r.action ? 'action: ' + r.action : r.outcome.startsWith('duplicate') || r.outcome.startsWith('older') || r.outcome === 'failed' ? r.outcome : 'scan saved')), rereads_after_a_concurrent_write: tracker.reduce((n, r) => n + r.rereads, 0), waits_for_a_package_not_saved_yet: tracker.reduce((n, r) => n + r.waited_for_package, 0) },
   fulfillment_created: { runs: fulfillment.length, outcomes: count(fulfillment, (r) => r.outcome) },
   return_requested: { runs: requests.length },
   morning_watch: { runs: watch.length },

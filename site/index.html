@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>n8n-shopify-returns · return labels, deadlines and late-parcel alerts</title>
-<meta name="description" content="n8n workflows for a Shopify store: carrier tracking drives pay-on-scan return labels with exact deadlines, and a morning list of stuck, late and failed parcels. 21 simulated days: 40 of 40 deadlines right, 68 repeated webhooks blocked, no duplicate emails.">
+<meta name="description" content="n8n workflows for a Shopify store: carrier tracking drives prepaid return labels with exact deadlines, and a morning list of stuck, late and failed parcels. 21 simulated days: 40 of 40 deadlines right, 68 repeated webhooks blocked, no duplicate emails.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="n8n-shopify-returns: return labels, deadlines and late-parcel alerts">
 <meta property="og:description" content="Carrier tracking drives return labels with exact deadlines and a morning list of parcels that need a person. 40 of 40 deadlines right over 21 simulated days. Open source, MIT.">
@@ -58,7 +58,7 @@ footer{margin-top:64px;color:var(--faint);font-size:13px;display:flex;justify-co
   </header>
 
   <h1>n8n-shopify-returns</h1>
-  <p class="lede">n8n workflows for a Shopify store where carrier tracking drives returns: a delivered parcel gets a pay-on-scan return label with an exact deadline, and stuck, late and failed parcels land on a morning list for staff, each with what to do.</p>
+  <p class="lede">n8n workflows for a Shopify store where carrier tracking drives returns: a delivered parcel gets a prepaid return label with an exact deadline, and stuck, late and failed parcels land on a morning list for staff, each with what to do.</p>
 
   <video src="run.mp4" poster="og.png" controls muted playsinline preload="metadata"></video>
 
@@ -76,14 +76,14 @@ footer{margin-top:64px;color:var(--faint);font-size:13px;display:flex;justify-co
 
   <h2>What happens</h2>
   <div class="grid">
-    <div class="card"><b>Delivered</b><p>The customer gets a return label and the exact deadline: 7 days in their own timezone, past Sundays and USPS holidays. One label per package, even on a replay.</p></div>
-    <div class="card"><b>Every morning at 7</b><p>No scan for 72 hours, an exception, late against the promise, a requested return with no scan by its deadline, a late return, a label that failed. Each line says what to do.</p></div>
+    <div class="card"><b>Delivered</b><p>The customer gets a return label and the exact deadline: 7 days in their own timezone, past Sundays and USPS holidays. One label per package, even on a replay. The return is then followed scan by scan.</p></div>
+    <div class="card"><b>Every morning at 7</b><p>No scan for 72 hours, an exception, late against the promise, a requested return with no scan by its deadline, a return that stopped moving, a late return, a label that failed. Each line says what to do.</p></div>
     <div class="card"><b>Retries and races</b><p>Every webhook claims its key; older scans are ignored; writes are compare-and-set, so two scans at once can't undo each other.</p></div>
   </div>
 
   <h2>Emails, the list, the deadlines</h2>
   <div class="grid">
-    <figure><img src="label.png" alt="The customer's return label email with the deadline Saturday, December 26, next to the printable pay-on-scan label" loading="lazy"><figcaption>Delivered on Friday, Dec 18: day 7 is Christmas, so the deadline is Saturday.</figcaption></figure>
+    <figure><img src="label.png" alt="The customer's return label email with the deadline Saturday, December 26, next to the printable label" loading="lazy"><figcaption>Delivered on Friday, Dec 18: day 7 is Christmas, so the deadline is Saturday.</figcaption></figure>
     <figure><img src="digest.png" alt="The morning order watch email listing five packages that need a person" loading="lazy"><figcaption>The morning watch for Thursday, December 24.</figcaption></figure>
     <figure><img src="deadlines.png" alt="A table of deliveries and their return deadlines with the reason each one moved or didn't" loading="lazy"><figcaption>The cases that trip up date maths.</figcaption></figure>
   </div>

@@ -211,8 +211,59 @@
         120
       ],
       "parameters": {
-        "jsCode": "// ---- lib/tracking.js (inlined by scripts/build-workflows.mjs; edit the file, not this node)\n// Carrier tracker events (EasyPost's `tracker.updated` shape) applied to one package row.\n//\n// Every event carries the tracker's full history, so the newest scan in it is what counts. Events\n// arrive twice and out of order; one whose newest scan is not newer than what the package already\n// has is stale and changes nothing. A return label's tracker drives the return side of the same row.\n//\n// Self-contained: inlined into Code nodes by build-workflows.mjs and imported by the tests.\n\nconst OUTBOUND = ['pre_transit', 'in_transit', 'out_for_delivery', 'delivered', 'available_for_pickup', 'return_to_sender', 'failure', 'error', 'cancelled', 'unknown'];\n\nfunction newestScan(tracker) {\n  const details = [...(tracker?.tracking_details ?? [])].filter((d) => d?.datetime);\n  if (!details.length) return null;\n  return details.sort((a, b) => Date.parse(a.datetime) - Date.parse(b.datetime)).at(-1);\n}\n\n// pkg: the ret_packages row. event: { id, description, result: tracker }.\n// Returns { stale, side, update, action, note }. action is one of:\n//   'send_return_label'  the outbound parcel was just delivered\n//   'return_accepted'    the customer's return got its first carrier scan\n//   'return_received'    the return reached the roastery\n//   null                 nothing beyond recording the scan\nfunction applyTrackerEvent(pkg, event) {\n  const tracker = event?.result;\n  if (!tracker?.tracking_code) throw new Error('tracker event without result.tracking_code');\n  const side = tracker.tracking_code === pkg.return_tracking ? 'return' : tracker.tracking_code === pkg.tracking_code ? 'outbound' : null;\n  if (!side) throw new Error(`tracking code ${tracker.tracking_code} belongs to neither side of package ${pkg.package_id}`);\n  const scan = newestScan(tracker);\n  if (!scan) return { stale: true, side, update: {}, action: null, note: 'no scans yet' };\n  const lastField = side === 'outbound' ? 'last_event_at' : 'return_last_event_at';\n  const last = pkg[lastField] ? Date.parse(pkg[lastField]) : -Infinity;\n  // Delivered but no label yet (the label step failed and this is its replay): try the label again.\n  // The label step claims its own key, so this can never send a second label.\n  const labelOwed = side === 'outbound' && pkg.delivered_at && !pkg.label_url;\n  if (Date.parse(scan.datetime) <= last) {\n    return { stale: true, side, update: {}, action: labelOwed ? 'send_return_label' : null, note: `older than ${pkg[lastField]}` };\n  }\n  const status = OUTBOUND.includes(tracker.status) ? tracker.status : 'unknown';\n  if (side === 'outbound') {\n    const update = { status, [lastField]: scan.datetime, last_scan_at: scan.datetime, last_message: scan.message ?? '' };\n    if (tracker.est_delivery_date) update.est_delivery_date = tracker.est_delivery_date;\n    let action = labelOwed ? 'send_return_label' : null;\n    if (status === 'delivered' && !pkg.delivered_at) update.delivered_at = scan.datetime;\n    if (status === 'delivered' && !pkg.label_url) action = 'send_return_label';\n    if (status === 'failure' || status === 'return_to_sender' || status === 'error') update.exception_at = pkg.exception_at || scan.datetime;\n    return { stale: false, side, update, action, note: `${status}: ${scan.message ?? ''}`.trim() };\n  }\n  // Return side. return_status is written only when it changes, so this can't undo another writer.\n  const update = { [lastField]: scan.datetime };\n  let action = null;\n  const firstScan = !pkg.return_accepted_at && ['in_transit', 'out_for_delivery', 'delivered'].includes(status);\n  if (firstScan) {\n    update.return_accepted_at = scan.datetime;\n    const late = pkg.deadline_ends_at && Date.parse(scan.datetime) > Date.parse(pkg.deadline_ends_at);\n    update.return_status = late ? 'accepted_late' : 'accepted';\n    action = 'return_accepted';\n  }\n  if (status === 'delivered' && !pkg.returned_at) {\n    update.returned_at = scan.datetime;\n    update.return_status = (update.return_status || pkg.return_status) === 'accepted_late' ? 'received_late' : 'received';\n    if (update.return_status === pkg.return_status) delete update.return_status;\n    action = 'return_received';\n  }\n  return { stale: false, side, update, action, note: `return ${status}: ${scan.message ?? ''}`.trim() };\n}\n\n// ---- this node\n// Runs again (up to 5 times) when another delivery changed the package between our read and write.\nif ($runIndex > 4) throw new Error('package kept changing while this update was applied; gave up after 5 tries');\nconst event = $('Webhook').first().json.body;\nconst rows = [...$('Package by tracking number').all(), ...$('Package by return tracking').all()].map((i) => i.json).filter((r) => r.id !== undefined);\nif (!rows.length) throw new Error('no package has tracking number ' + event.result?.tracking_code);\nconst pkg = rows[0];\nconst r = applyTrackerEvent(pkg, event);\n// Only the fields this event changes, plus rev: the write succeeds only if rev is still what we read.\nreturn [{ json: { row_id: pkg.id, rev: pkg.rev || '', write: { ...r.update, rev: event.id }, row: { ...pkg, ...r.update }, stale: r.stale, side: r.side, action: r.action, note: r.note } }];\n"
+        "jsCode": "// ---- lib/tracking.js (inlined by scripts/build-workflows.mjs; edit the file, not this node)\n// Carrier tracker events (EasyPost's `tracker.updated` shape) applied to one package row.\n//\n// Every event carries the tracker's full history, so the newest scan in it is what counts. Events\n// arrive twice and out of order; one whose newest scan is not newer than what the package already\n// has is stale and changes nothing. A return label's tracker drives the return side of the same row.\n//\n// Self-contained: inlined into Code nodes by build-workflows.mjs and imported by the tests.\n\nconst OUTBOUND = ['pre_transit', 'in_transit', 'out_for_delivery', 'delivered', 'available_for_pickup', 'return_to_sender', 'failure', 'error', 'cancelled', 'unknown'];\n\nfunction newestScan(tracker) {\n  const details = [...(tracker?.tracking_details ?? [])].filter((d) => d?.datetime);\n  if (!details.length) return null;\n  return details.sort((a, b) => Date.parse(a.datetime) - Date.parse(b.datetime)).at(-1);\n}\n\n// pkg: the ret_packages row. event: { id, description, result: tracker }.\n// Returns { stale, side, update, action, note }. action is one of:\n//   'send_return_label'  the outbound parcel was just delivered\n//   'return_accepted'    the customer's return got its first carrier scan\n//   'return_received'    the return reached the roastery\n//   null                 nothing beyond recording the scan\nfunction applyTrackerEvent(pkg, event) {\n  const tracker = event?.result;\n  if (!tracker?.tracking_code) throw new Error('tracker event without result.tracking_code');\n  const side = tracker.tracking_code === pkg.return_tracking ? 'return' : tracker.tracking_code === pkg.tracking_code ? 'outbound' : null;\n  if (!side) throw new Error(`tracking code ${tracker.tracking_code} belongs to neither side of package ${pkg.package_id}`);\n  const scan = newestScan(tracker);\n  if (!scan) return { stale: true, side, update: {}, action: null, note: 'no scans yet' };\n  const lastField = side === 'outbound' ? 'last_event_at' : 'return_last_event_at';\n  const last = pkg[lastField] ? Date.parse(pkg[lastField]) : -Infinity;\n  // Delivered but no label yet (the label step failed and this is its replay): try the label again.\n  // The label step claims its own key, so this can never send a second label.\n  const labelOwed = side === 'outbound' && pkg.delivered_at && !pkg.label_url;\n  if (Date.parse(scan.datetime) <= last) {\n    return { stale: true, side, update: {}, action: labelOwed ? 'send_return_label' : null, note: `older than ${pkg[lastField]}` };\n  }\n  const status = OUTBOUND.includes(tracker.status) ? tracker.status : 'unknown';\n  if (side === 'outbound') {\n    const update = { status, [lastField]: scan.datetime, last_scan_at: scan.datetime, last_message: scan.message ?? '' };\n    if (tracker.est_delivery_date) update.est_delivery_date = tracker.est_delivery_date;\n    let action = labelOwed ? 'send_return_label' : null;\n    if (status === 'delivered' && !pkg.delivered_at) update.delivered_at = scan.datetime;\n    if (status === 'delivered' && !pkg.label_url) action = 'send_return_label';\n    if (status === 'failure' || status === 'return_to_sender' || status === 'error') update.exception_at = pkg.exception_at || scan.datetime;\n    return { stale: false, side, update, action, note: `${status}: ${scan.message ?? ''}`.trim() };\n  }\n  // Return side. return_status is written only when it changes, so this can't undo another writer.\n  const update = { [lastField]: scan.datetime };\n  let action = null;\n  const firstScan = !pkg.return_accepted_at && ['in_transit', 'out_for_delivery', 'delivered'].includes(status);\n  if (firstScan) {\n    update.return_accepted_at = scan.datetime;\n    const late = pkg.deadline_ends_at && Date.parse(scan.datetime) > Date.parse(pkg.deadline_ends_at);\n    update.return_status = late ? 'accepted_late' : 'accepted';\n    action = 'return_accepted';\n  }\n  if (status === 'delivered' && !pkg.returned_at) {\n    update.returned_at = scan.datetime;\n    update.return_status = (update.return_status || pkg.return_status) === 'accepted_late' ? 'received_late' : 'received';\n    if (update.return_status === pkg.return_status) delete update.return_status;\n    action = 'return_received';\n  }\n  return { stale: false, side, update, action, note: `return ${status}: ${scan.message ?? ''}`.trim() };\n}\n\n// ---- this node\n// Runs again when the package isn't saved yet (the fulfillment webhook can arrive after the first\n// scan), or when another update changed it between our read and write. Gives up after 8 rounds.\nif ($runIndex > 7) throw new Error('package ' + $('Webhook').first().json.body.result?.tracking_code + ' still missing or changing after 8 reads');\nconst event = $('Webhook').first().json.body;\nconst rows = [...$('Package by tracking number').all(), ...$('Package by return tracking').all()].map((i) => i.json).filter((r) => r.id !== undefined);\nif (!rows.length) return [{ json: { unknown: true, tracking_code: event.result?.tracking_code } }];\nconst pkg = rows[0];\nconst r = applyTrackerEvent(pkg, event);\n// Only the fields this event changes, plus rev: the write succeeds only if rev is still what we read.\nreturn [{ json: { row_id: pkg.id, rev: pkg.rev || '', write: { ...r.update, rev: event.id }, row: { ...pkg, ...r.update }, stale: r.stale, side: r.side, action: r.action, note: r.note } }];\n"
       }
+    },
+    {
+      "id": "87e2753e-5c76-4d08-a265-50d606c11623",
+      "name": "Package known yet?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2240,
+        120
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2ba7434d-e90c-4a16-a56f-f828aaca88ed",
+              "leftValue": "={{ !$json.unknown }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "5494bb15-43fe-4e91-a8bd-3d388b62dbae",
+      "name": "Not saved yet: wait 5 s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2520,
+        400
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 5,
+        "unit": "seconds"
+      },
+      "webhookId": "5ef9c6f6-caec-4d1b-a33c-06dbfed53125"
     },
     {
       "id": "f88e8eab-181a-4810-aa74-51928ba53f2f",
@@ -220,7 +271,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2240,
+        2408,
         120
       ],
       "parameters": {
@@ -854,7 +905,36 @@
       "main": [
         [
           {
+            "node": "Package known yet?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Package known yet?": {
+      "main": [
+        [
+          {
             "node": "Newer than what we have?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Not saved yet: wait 5 s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Not saved yet: wait 5 s": {
+      "main": [
+        [
+          {
+            "node": "Package by tracking number",
             "type": "main",
             "index": 0
           }

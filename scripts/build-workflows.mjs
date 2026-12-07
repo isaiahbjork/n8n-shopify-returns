@@ -327,11 +327,12 @@ function tracker() {
       script(
         ['lib/tracking.js'],
         `
-// Runs again (up to 5 times) when another delivery changed the package between our read and write.
-if ($runIndex > 4) throw new Error('package kept changing while this update was applied; gave up after 5 tries');
+// Runs again when the package isn't saved yet (the fulfillment webhook can arrive after the first
+// scan), or when another update changed it between our read and write. Gives up after 8 rounds.
+if ($runIndex > 7) throw new Error('package ' + $('Webhook').first().json.body.result?.tracking_code + ' still missing or changing after 8 reads');
 const event = $('Webhook').first().json.body;
 const rows = [...$('Package by tracking number').all(), ...$('Package by return tracking').all()].map((i) => i.json).filter((r) => r.id !== undefined);
-if (!rows.length) throw new Error('no package has tracking number ' + event.result?.tracking_code);
+if (!rows.length) return [{ json: { unknown: true, tracking_code: event.result?.tracking_code } }];
 const pkg = rows[0];
 const r = applyTrackerEvent(pkg, event);
 // Only the fields this event changes, plus rev: the write succeeds only if rev is still what we read.
@@ -339,7 +340,9 @@ return [{ json: { row_id: pkg.id, rev: pkg.rev || '', write: { ...r.update, rev:
       ),
       [7, 0.6],
     ),
-    ifTrue('Newer than what we have?', '={{ !$json.stale }}', [8, 0.6]),
+    ifTrue('Package known yet?', '={{ !$json.unknown }}', [8, 0.6]),
+    node('Not saved yet: wait 5 s', 'n8n-nodes-base.wait', 1.1, { resume: 'timeInterval', amount: 5, unit: 'seconds' }, [9, 2], { webhookId: uuid() }),
+    ifTrue('Newer than what we have?', '={{ !$json.stale }}', [8.6, 0.6]),
     setJson('Fields to write', '={{ JSON.stringify($json.write) }}', [9, -0.2]),
     ifTrue('First write?', "={{ $('Apply the event').first().json.rev === '' }}", [10, -0.2]),
     node(
@@ -387,7 +390,10 @@ Delivered → **Send return label**. First return scan → email the customer. R
     ['Accepted', 'Package by tracking number'],
     ['Package by tracking number', 'Package by return tracking'],
     ['Package by return tracking', 'Apply the event'],
-    ['Apply the event', 'Newer than what we have?'],
+    ['Apply the event', 'Package known yet?'],
+    ['Package known yet?', 'Newer than what we have?', 0],
+    ['Package known yet?', 'Not saved yet: wait 5 s', 1],
+    ['Not saved yet: wait 5 s', 'Package by tracking number'],
     ['Newer than what we have?', 'Fields to write', 0],
     ['Newer than what we have?', 'Return label owed?', 1],
     ['Fields to write', 'First write?'],
