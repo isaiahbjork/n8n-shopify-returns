@@ -3,7 +3,7 @@
     "from": "2026-12-14T07:00:00.000Z",
     "to": "2027-01-04T07:00:00.000Z",
     "days": 21,
-    "real_seconds": 157
+    "real_seconds": 152
   },
   "sent": {
     "fulfillment_webhooks": 46,
@@ -42,7 +42,7 @@
     "printed_to_the_store": 40,
     "trackers_started": 41
   },
-  "stale_tracker_updates_ignored": 12,
+  "stale_tracker_updates_ignored": 14,
   "alerts": [
     {
       "order": "#1009",
@@ -93,22 +93,6 @@
       "action": "Promised by Mon, Dec 21. Email the customer with the new estimate."
     },
     {
-      "order": "(unknown)",
-      "kind": "failed_run",
-      "since": "2026-12-22T12:30:00.000Z",
-      "listed_at": "2026-12-22T14:00:00.000Z",
-      "hours": 1.5,
-      "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed."
-    },
-    {
-      "order": "#1016",
-      "kind": "failed_run",
-      "since": "2026-12-22T12:30:00.000Z",
-      "listed_at": "2026-12-23T14:00:00.000Z",
-      "hours": 25.5,
-      "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed."
-    },
-    {
       "order": "#1002",
       "kind": "return_overdue",
       "since": "2026-12-27T05:59:59.999Z",
@@ -143,36 +127,12 @@
       }
     ],
     "replay": {
-      "replayed": 5,
+      "replayed": 1,
       "still_open": 0,
       "sent": [
         {
           "id": 1,
           "key": "evt:evt_8ef05e68e4dc705ab52add0b",
-          "status": 200,
-          "ok": true
-        },
-        {
-          "id": 2,
-          "key": "evt:evt_78efffeb5db28a14ff4cc123",
-          "status": 200,
-          "ok": true
-        },
-        {
-          "id": 3,
-          "key": "evt:evt_78efffeb5db28a14ff4cc123",
-          "status": 200,
-          "ok": true
-        },
-        {
-          "id": 4,
-          "key": "evt:evt_bfdb508de3c5f3ac65f0469b",
-          "status": 200,
-          "ok": true
-        },
-        {
-          "id": 5,
-          "key": "evt:evt_02a6a6692911f95cf30a51bc",
           "status": 200,
           "ok": true
         }
@@ -381,40 +341,13 @@
           "since": "2026-12-22T05:59:59.999Z",
           "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "In transit, arriving late"
-        },
-        {
-          "order": "(unknown)",
-          "package_id": "",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T12:30:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "(unknown)",
-          "package_id": "",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T01:40:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "(unknown)",
-          "package_id": "",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-21T17:37:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
         }
       ],
       "summary": {
-        "packages": 38,
-        "in_transit": 17,
+        "packages": 39,
+        "in_transit": 18,
         "delivered": 21,
-        "windows_open": 21,
+        "windows_open": 20,
         "returns_in_progress": 5
       },
       "status": 200
@@ -448,33 +381,6 @@
           "since": "2026-12-22T05:59:59.999Z",
           "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "In transit, arriving late"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T12:30:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T01:40:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-21T17:37:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
         }
       ],
       "summary": {
@@ -515,33 +421,6 @@
           "since": "2026-12-22T05:59:59.999Z",
           "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Out for delivery"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T12:30:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T01:40:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-21T17:37:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
         },
         {
           "order": "#1007",
@@ -593,33 +472,6 @@
           "detail": "Arrived at USPS regional facility"
         },
         {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T12:30:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T01:40:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-21T17:37:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
           "order": "#1020",
           "package_id": "gid://shopify/Fulfillment/6100010200",
           "customer": "Silas Quinlan",
@@ -658,33 +510,6 @@
           "since": "2026-12-22T04:59:59.999Z",
           "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T12:30:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T01:40:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-21T17:37:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
         }
       ],
       "summary": {
@@ -716,33 +541,6 @@
           "since": "2026-12-22T04:59:59.999Z",
           "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T12:30:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T01:40:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-21T17:37:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
         },
         {
           "order": "#1002",
@@ -783,33 +581,6 @@
           "since": "2026-12-22T04:59:59.999Z",
           "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T12:30:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T01:40:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-21T17:37:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
         },
         {
           "order": "#1002",
@@ -861,33 +632,6 @@
           "detail": "Arrived at USPS regional facility"
         },
         {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T12:30:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T01:40:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-21T17:37:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
           "order": "#1002",
           "package_id": "gid://shopify/Fulfillment/6100010020",
           "customer": "Amara Sato",
@@ -928,33 +672,6 @@
           "detail": "Arrived at USPS regional facility"
         },
         {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T12:30:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T01:40:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-21T17:37:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
           "order": "#1002",
           "package_id": "gid://shopify/Fulfillment/6100010020",
           "customer": "Amara Sato",
@@ -993,33 +710,6 @@
           "since": "2026-12-22T04:59:59.999Z",
           "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T12:30:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T01:40:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-21T17:37:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
         },
         {
           "order": "#1002",
@@ -1071,33 +761,6 @@
           "detail": "Arrived at USPS regional facility"
         },
         {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T12:30:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T01:40:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-21T17:37:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
           "order": "#1002",
           "package_id": "gid://shopify/Fulfillment/6100010020",
           "customer": "Amara Sato",
@@ -1147,33 +810,6 @@
           "detail": "Arrived at USPS regional facility"
         },
         {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T12:30:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T01:40:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-21T17:37:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
           "order": "#1002",
           "package_id": "gid://shopify/Fulfillment/6100010020",
           "customer": "Amara Sato",
@@ -1221,33 +857,6 @@
           "since": "2026-12-22T04:59:59.999Z",
           "action": "Promised by Mon, Dec 21. Email the customer with the new estimate.",
           "detail": "Arrived at USPS regional facility"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T12:30:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-22T01:40:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
-        },
-        {
-          "order": "#1016",
-          "package_id": "gid://shopify/Fulfillment/6100010160",
-          "customer": "",
-          "kind": "failed_run",
-          "since": "2026-12-21T17:37:00.000Z",
-          "action": "Returns · Tracker update failed after its retries. Open the dead letter; replay it once the cause is fixed.",
-          "detail": "no package has tracking number 9400111899201016045010"
         },
         {
           "order": "#1002",
